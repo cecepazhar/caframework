@@ -27,6 +27,7 @@
   import { getPalette } from '$lib/stores/commandPalette.svelte';
   import AmbientGlow from '$lib/components/AmbientGlow.svelte';
   import { getAmbientStore } from '$lib/stores/ambient.svelte';
+  import { finishBoot } from '$lib/boot';
   import { getPro } from '$lib/stores/pro.svelte';
   import { refreshSessionPermissions, resetSessionPermissions } from '$lib/stores/session.svelte';
   import { getAppAccent } from '$lib/accent';
@@ -79,6 +80,7 @@
 
   onMount(() => {
     initTheme();
+    void finishBoot();
     checkVaultUnlocked()
       .then((unlocked) => {
         isVaultUnlocked = unlocked;

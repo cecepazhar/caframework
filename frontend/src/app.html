@@ -15,9 +15,94 @@
         }
       } catch (e) {}
     </script>
+    <style>
+      /* Boot splash: plain HTML/CSS so it paints in the very first frame, before any JS bundle. */
+      html, body { margin: 0; background: #0b0f17; }
+      html:not(.dark) { background: #fbfbfb; }
+      #boot-splash {
+        position: fixed; inset: 0; z-index: 2147483647;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px;
+        background:
+          radial-gradient(40% 45% at 30% 35%, rgba(14,165,233,.18), transparent 70%),
+          radial-gradient(35% 40% at 72% 65%, rgba(99,102,241,.14), transparent 70%),
+          #0b0f17;
+        color: #f8fafc;
+        font: 13px/1.4 "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+        transition: opacity 300ms ease, visibility 300ms ease;
+        -webkit-app-region: drag; user-select: none; cursor: default;
+      }
+      html:not(.dark) #boot-splash {
+        background:
+          radial-gradient(40% 45% at 30% 35%, rgba(14,165,233,.12), transparent 70%),
+          radial-gradient(35% 40% at 72% 65%, rgba(99,102,241,.10), transparent 70%),
+          #fbfbfb;
+        color: #0f172a;
+      }
+      #boot-splash.is-done { opacity: 0; visibility: hidden; }
+      #boot-splash .bs-logo-wrap { position: relative; width: 84px; height: 84px; display: flex; align-items: center; justify-content: center; }
+      #boot-splash .bs-ring { position: absolute; inset: 0; border-radius: 26px; background: #0ea5e9; animation: bs-breathe 3.2s ease-in-out infinite; }
+      #boot-splash .bs-logo { position: relative; width: 84px; height: 84px; border-radius: 24px; object-fit: contain; }
+      #boot-splash .bs-name { font-size: 22px; font-weight: 600; letter-spacing: -0.01em; text-align: center; }
+      #boot-splash .bs-sub { margin-top: 2px; font-size: 12px; color: #94a3b8; text-align: center; }
+      #boot-splash .bs-track { width: 240px; height: 4px; border-radius: 4px; overflow: hidden; background: rgba(127,127,127,.18); }
+      #boot-splash .bs-bar { height: 100%; width: 0%; border-radius: 4px; background: linear-gradient(90deg, #0ea5e9, #38bdf8); transition: width 180ms ease-out; }
+      #boot-splash .bs-step { min-height: 16px; font-size: 11.5px; color: #94a3b8; }
+      #boot-splash .bs-by { position: absolute; bottom: 22px; font-size: 11px; color: #94a3b8; }
+      @keyframes bs-breathe { 0%, 100% { transform: scale(1); opacity: .35; } 50% { transform: scale(1.28); opacity: .05; } }
+      @media (prefers-reduced-motion: reduce) { #boot-splash .bs-ring { animation: none; opacity: .15; } }
+    </style>
     %sveltekit.head%
   </head>
   <body data-sveltekit-preload-data="hover">
+    <div id="boot-splash" role="status" aria-live="polite" aria-label="Loading CAFramework">
+      <div class="bs-logo-wrap">
+        <span class="bs-ring" aria-hidden="true"></span>
+        <img class="bs-logo" src="%sveltekit.assets%/logo.png" alt="" />
+      </div>
+      <div>
+        <div class="bs-name">CAFramework</div>
+        <div class="bs-sub" id="boot-sub">CA Ecosystem Dashboard</div>
+      </div>
+      <div class="bs-track"><div class="bs-bar" id="boot-bar"></div></div>
+      <div class="bs-step" id="boot-step">Starting…</div>
+      <div class="bs-by" id="boot-by">by Cecep Azhar · Fathforce</div>
+    </div>
+    <script>
+      (function () {
+        var bar = document.getElementById('boot-bar');
+        var label = document.getElementById('boot-step');
+        var splash = document.getElementById('boot-splash');
+        var sub = document.getElementById('boot-sub');
+        var by = document.getElementById('boot-by');
+        try {
+          var lang = localStorage.getItem('caframework_locale') || (navigator.language || '').slice(0, 2);
+          if (lang === 'id') {
+            if (sub) sub.textContent = 'Dasbor Ecosystem CA';
+            if (by) by.textContent = 'oleh Cecep Azhar · Fathforce';
+            if (label) label.textContent = 'Memulai…';
+          }
+        } catch (e) {}
+        var pct = 0, finished = false;
+        function set(p) { pct = Math.max(pct, Math.min(100, p)); if (bar) bar.style.width = pct + '%'; }
+        var timer = setInterval(function () { if (pct < 90) set(pct + Math.max(0.6, (90 - pct) * 0.05)); }, 60);
+        function done() {
+          if (finished) return;
+          finished = true;
+          clearInterval(timer);
+          set(100);
+          setTimeout(function () {
+            if (splash) splash.classList.add('is-done');
+            setTimeout(function () { if (splash && splash.parentNode) splash.parentNode.removeChild(splash); }, 340);
+          }, 160);
+        }
+        window.__caframeworkBoot = {
+          start: performance.now(),
+          step: function (text, p) { if (label && text) label.textContent = text; if (typeof p === 'number') set(p); },
+          done: done
+        };
+        setTimeout(done, 4000);
+      })();
+    </script>
     <div style="display: contents">%sveltekit.body%</div>
   </body>
 </html>

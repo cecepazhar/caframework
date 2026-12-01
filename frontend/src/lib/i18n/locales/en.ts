@@ -3,6 +3,11 @@
 // silent fallback discovered by a user. Add a new language by adding one file here shaped like
 // this one, then registering it in `../index.svelte.ts`'s `LOCALES` list.
 const en = {
+  boot: {
+    prefs: 'Loading preferences…',
+    fonts: 'Loading fonts…',
+    ready: 'Ready',
+  },
   time: {
     justNow: 'just now',
     minutesAgo: '{{n}}m ago',

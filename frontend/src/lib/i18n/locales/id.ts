@@ -4,6 +4,11 @@ import type { Dictionary } from './en';
 // file can never silently fall behind `en.ts` — see the comment there for how to add another
 // language.
 const id: Dictionary = {
+  boot: {
+    prefs: 'Memuat preferensi…',
+    fonts: 'Memuat font…',
+    ready: 'Siap',
+  },
   time: {
     justNow: 'baru saja',
     minutesAgo: '{{n}}mnt lalu',
