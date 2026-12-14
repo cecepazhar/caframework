@@ -57,6 +57,7 @@
     pricingUrl,
     KOFI_URL,
   } from "$lib/appInfo";
+  import { APP_CONFIG } from "$lib/generated/app";
   import {
     PRO_PRICING,
     formatUsd,
@@ -104,7 +105,7 @@
     "border border-neutral-200 dark:border-neutral-800 rounded-lg p-5 bg-neutral-50 dark:bg-neutral-950";
   const MUTED = "text-neutral-500 dark:text-neutral-400";
 
-  // ---- CATerm Pro account (Subscription tab) ----------------------------------------------
+  // ---- Pro account (Subscription tab) ----------------------------------------------
   const pro = getPro();
   let showProLogin = $state(false);
   let proDevices = $state<ProDevice[] | null>(null);
@@ -358,7 +359,7 @@
     }
   });
 
-  // Subscription only makes sense once the user has a CATerm account (Cloud): a purely local
+  // Subscription only makes sense once the user has a product account (Cloud): a purely local
   // vault has nothing to subscribe to. Hidden until sign-in, shown for both free-cloud and Pro.
   $effect(() => {
     if (activeTab === "subscription" && pro.status && !pro.status.signedIn)
@@ -400,7 +401,7 @@
 
   onMount(() => {
     try {
-      const stored = localStorage.getItem("caterm_max_audit_records");
+      const stored = localStorage.getItem("caf_max_audit_records");
       if (stored) maxAuditRecords = parseInt(stored, 10) || 1000;
     } catch {}
     getPerformancePrefs()
@@ -473,7 +474,7 @@
     e.preventDefault();
     try {
       localStorage.setItem(
-        "caterm_max_audit_records",
+        "caf_max_audit_records",
         maxAuditRecords.toString(),
       );
       showToast(
@@ -514,7 +515,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `caterm-backup-${new Date().toISOString().split("T")[0]}.catb`;
+      a.download = `${APP_CONFIG.slug}-backup-${new Date().toISOString().split("T")[0]}.catb`;
       a.click();
       URL.revokeObjectURL(url);
 
@@ -1281,7 +1282,7 @@
         </p>
       </div>
 
-      <!-- CATerm Pro account on this device -->
+      <!-- Pro account on this device -->
       <div class="{SUBCARD} space-y-3">
         {#if !pro.status?.signedIn}
           <div
@@ -1430,8 +1431,8 @@
                 class="text-xl font-bold text-neutral-900 dark:text-white mt-1"
               >
                 {pro.status?.license?.plan?.toUpperCase() === "LIFETIME"
-                  ? "CATerm Pro — Founder Lifetime"
-                  : "CATerm Pro Edition"}
+                  ? `${APP_CONFIG.name} Pro — Founder Lifetime`
+                  : `${APP_CONFIG.name} Pro Edition`}
               </h3>
               <p class="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
                 Zero-knowledge encrypted cloud synchronization & AI Copilot

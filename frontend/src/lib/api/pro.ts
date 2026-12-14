@@ -11,7 +11,7 @@ import {
   cmdProLogout
 } from '$lib/generated/commands';
 
-// Mirrors caterm_core::pro (serialized camelCase). Server contract: GCC internal/catermpro/API.md.
+// Mirrors caf_core::pro (serialized camelCase). Server contract: the GCC licence API.
 
 export interface ProAccount {
   id: string;

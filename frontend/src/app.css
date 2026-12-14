@@ -46,7 +46,7 @@ html.dark {
   color-scheme: dark;
 }
 
-/* Blueprint / Graph paper grid background like CATerm */
+/* Blueprint / graph-paper grid background */
 .bg-grid-pattern {
   background-color: #fafafa;
   background-image:

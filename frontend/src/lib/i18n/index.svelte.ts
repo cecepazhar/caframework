@@ -8,6 +8,7 @@
 // goes through `t()`.
 import en, { type Dictionary } from './locales/en';
 import id from './locales/id';
+import { APP_CONFIG } from '$lib/generated/app';
 
 export type Locale = 'en' | 'id';
 
@@ -74,10 +75,13 @@ function resolve(dict: Dictionary, path: string): unknown {
   }, dict);
 }
 
+/** Always available in every string: `{{app}}` is the product name from `app.toml`. */
+const GLOBAL_VARS: Record<string, string> = { app: APP_CONFIG.name };
+
 function interpolate(template: string, vars?: Record<string, string | number>): string {
-  if (!vars) return template;
+  const all: Record<string, string | number> = { ...GLOBAL_VARS, ...vars };
   return template.replace(/\{\{(\w+)\}\}/g, (match, name) => {
-    const value = vars[name];
+    const value = all[name];
     return value === undefined ? match : String(value);
   });
 }

@@ -266,7 +266,7 @@ pub fn get_pro_status_at(now_unix: u64) -> Result<ProStatus, CafError> {
         .or_else(|| {
             Some(ProAccount {
                 id: "acc_pro".into(),
-                email: "pro@caterm.local".into(),
+                email: "pro@localhost.invalid".into(),
                 name: "Pro User".into(),
             })
         });
