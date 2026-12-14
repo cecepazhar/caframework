@@ -115,6 +115,10 @@ export async function cmdIsVaultInitialized(): Promise<boolean> {
   return await invoke<boolean>('is_vault_initialized');
 }
 
+export async function cmdAutoUnlockVault(): Promise<boolean> {
+  return await invoke<boolean>('auto_unlock_vault');
+}
+
 export async function cmdValidateVaultPassword(args: { password: string }): Promise<boolean> {
   return await invoke<boolean>('validate_vault_password', args);
 }

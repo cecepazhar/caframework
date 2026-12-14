@@ -186,6 +186,10 @@ pub struct ModulesSection {
     pub scheduler: Option<bool>,
     #[serde(default)]
     pub support_page: Option<bool>,
+    /// Show the master-password lock screen. Default `false`: the vault is
+    /// created and opened with a per-device key, so no login screen appears.
+    #[serde(default)]
+    pub lock_screen: Option<bool>,
     #[serde(default)]
     pub builder: Option<bool>,
     #[serde(default)]

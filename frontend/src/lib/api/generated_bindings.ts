@@ -90,6 +90,10 @@ export async function invoke_isVaultInitialized(): Promise<boolean> {
   return invoke('is_vault_initialized');
 }
 
+export async function invoke_autoUnlockVault(): Promise<boolean> {
+  return invoke('auto_unlock_vault');
+}
+
 export async function invoke_validateVaultPassword(password: string): Promise<boolean> {
   return invoke('validate_vault_password', { password: password });
 }
@@ -99,7 +103,7 @@ export async function invoke_lockVault(): Promise<any> {
 }
 
 export async function invoke_changeMasterPassword(oldPassword: string, newPassword: string): Promise<any> {
-  return invoke('change_master_password', { old_password: oldPassword, new_password: newPassword });
+  return invoke('change_master_password', { oldPassword: oldPassword, newPassword: newPassword });
 }
 
 export async function invoke_resetVault(): Promise<any> {
@@ -119,11 +123,11 @@ export async function invoke_deleteProfile(id: string): Promise<any> {
 }
 
 export async function invoke_verifyPin(profileId: string, pin: string): Promise<boolean> {
-  return invoke('verify_pin', { profile_id: profileId, pin: pin });
+  return invoke('verify_pin', { profileId: profileId, pin: pin });
 }
 
 export async function invoke_profileUnlock(profileId: string, pin: string): Promise<any> {
-  return invoke('profile_unlock', { profile_id: profileId, pin: pin });
+  return invoke('profile_unlock', { profileId: profileId, pin: pin });
 }
 
 export async function invoke_profileLock(): Promise<any> {
@@ -175,7 +179,7 @@ export async function invoke_saveAiSettings(settings: any): Promise<any> {
 }
 
 export async function invoke_setAiApiKey(apiKey: string): Promise<any> {
-  return invoke('set_ai_api_key', { api_key: apiKey });
+  return invoke('set_ai_api_key', { apiKey: apiKey });
 }
 
 export async function invoke_clearAiApiKey(): Promise<any> {
@@ -187,7 +191,7 @@ export async function invoke_aiPreviewContext(level: any): Promise<any> {
 }
 
 export async function invoke_aiChat(prompt: string, privacyLevel: any | null, consentGiven: boolean | null): Promise<any> {
-  return invoke('ai_chat', { prompt: prompt, privacy_level: privacyLevel, consent_given: consentGiven });
+  return invoke('ai_chat', { prompt: prompt, privacyLevel: privacyLevel, consentGiven: consentGiven });
 }
 
 export async function invoke_aiGetProviders(): Promise<any[]> {
@@ -251,11 +255,11 @@ export async function invoke_aiDeleteSkill(id: string): Promise<any> {
 }
 
 export async function invoke_aiDispatchTask(taskType: string, query: string, terminalCtx: any | null): Promise<any> {
-  return invoke('ai_dispatch_task', { task_type: taskType, query: query, terminal_ctx: terminalCtx });
+  return invoke('ai_dispatch_task', { taskType: taskType, query: query, terminalCtx: terminalCtx });
 }
 
 export async function invoke_aiDispatchTaskWithSkill(taskType: string, query: string, skillName: string | null, terminalCtx: any | null): Promise<any> {
-  return invoke('ai_dispatch_task_with_skill', { task_type: taskType, query: query, skill_name: skillName, terminal_ctx: terminalCtx });
+  return invoke('ai_dispatch_task_with_skill', { taskType: taskType, query: query, skillName: skillName, terminalCtx: terminalCtx });
 }
 
 export async function invoke_submitFeedback(rating: number, content: string, name: string | null, profession: string | null): Promise<any> {
@@ -267,7 +271,7 @@ export async function invoke_getPendingCrashReport(): Promise<any | null> {
 }
 
 export async function invoke_dismissCrashReport(id: string, neverAgain: boolean | null): Promise<any> {
-  return invoke('dismiss_crash_report', { id: id, never_again: neverAgain });
+  return invoke('dismiss_crash_report', { id: id, neverAgain: neverAgain });
 }
 
 export async function invoke_exportEncryptedBackup(password: string): Promise<number[]> {
@@ -347,23 +351,23 @@ export async function invoke_listEntities(): Promise<any[]> {
 }
 
 export async function invoke_getEntityTemplate(entityKey: string, format: string): Promise<number[]> {
-  return invoke('get_entity_template', { entity_key: entityKey, format: format });
+  return invoke('get_entity_template', { entityKey: entityKey, format: format });
 }
 
 export async function invoke_exportEntityData(entityKey: string, format: string): Promise<any> {
-  return invoke('export_entity_data', { entity_key: entityKey, format: format });
+  return invoke('export_entity_data', { entityKey: entityKey, format: format });
 }
 
 export async function invoke_parseImportFile(entityKey: string, format: string, data: number[]): Promise<any> {
-  return invoke('parse_import_file', { entity_key: entityKey, format: format, data: data });
+  return invoke('parse_import_file', { entityKey: entityKey, format: format, data: data });
 }
 
 export async function invoke_previewImportData(entityKey: string, format: string, data: number[], mapping: any, mode: any): Promise<any> {
-  return invoke('preview_import_data', { entity_key: entityKey, format: format, data: data, mapping: mapping, mode: mode });
+  return invoke('preview_import_data', { entityKey: entityKey, format: format, data: data, mapping: mapping, mode: mode });
 }
 
 export async function invoke_executeImport(entityKey: string, format: string, data: number[], mapping: any, mode: any, strategy: any): Promise<any> {
-  return invoke('execute_import', { entity_key: entityKey, format: format, data: data, mapping: mapping, mode: mode, strategy: strategy });
+  return invoke('execute_import', { entityKey: entityKey, format: format, data: data, mapping: mapping, mode: mode, strategy: strategy });
 }
 
 export async function invoke_proStatus(): Promise<any> {
@@ -399,7 +403,7 @@ export async function invoke_proAccount(): Promise<any> {
 }
 
 export async function invoke_proRevokeDevice(deviceId: string): Promise<any> {
-  return invoke('pro_revoke_device', { device_id: deviceId });
+  return invoke('pro_revoke_device', { deviceId: deviceId });
 }
 
 export async function invoke_proLogout(): Promise<any> {

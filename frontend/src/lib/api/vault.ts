@@ -1,5 +1,6 @@
 import {
   cmdIsVaultInitialized,
+  cmdAutoUnlockVault,
   cmdValidateVaultPassword,
   cmdLockVault,
   cmdChangeMasterPassword,
@@ -24,6 +25,18 @@ export function validateVaultPassword(password: string): Promise<boolean> {
 
 export function isVaultInitialized(): Promise<boolean> {
   return cmdIsVaultInitialized();
+}
+
+/**
+ * Opens the vault without a login screen when `[modules] lock_screen = false`.
+ * Resolves `false` when the lock screen must be shown instead.
+ */
+export async function autoUnlockVault(): Promise<boolean> {
+  try {
+    return await cmdAutoUnlockVault();
+  } catch {
+    return false;
+  }
 }
 
 export function resetVault(): Promise<void> {

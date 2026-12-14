@@ -127,7 +127,13 @@ fn run_generate_icons() -> Result<(), Box<dyn std::error::Error>> {
 
 /// Berkas yang boleh sudah ada di folder tujuan (repo kosong yang baru dibuat di GitHub).
 /// Berkas ini tidak ditimpa.
-const PREEXISTING_OK: &[&str] = &[".git", ".gitattributes", ".gitignore", "README.md", "LICENSE"];
+const PREEXISTING_OK: &[&str] = &[
+    ".git",
+    ".gitattributes",
+    ".gitignore",
+    "README.md",
+    "LICENSE",
+];
 
 /// Ekstensi biner: disalin apa adanya tanpa penggantian nama.
 const BINARY_EXT: &[&str] = &[
@@ -391,10 +397,9 @@ mod new_app_tests {
     use super::*;
 
     fn cfg() -> AppConfigFile {
-        let src = std::fs::read_to_string(
-            Path::new(env!("CARGO_MANIFEST_DIR")).join("../../app.toml"),
-        )
-        .expect("app.toml");
+        let src =
+            std::fs::read_to_string(Path::new(env!("CARGO_MANIFEST_DIR")).join("../../app.toml"))
+                .expect("app.toml");
         let mut c: AppConfigFile = toml::from_str(&src).expect("parse app.toml");
         c.app.name = "CAForge".into();
         c.app.slug = "caforge".into();
@@ -423,8 +428,17 @@ mod new_app_tests {
         assert!(skip_template_file("frontend/node_modules/x.js", true));
         assert!(skip_template_file("Claude outputs/a.md", true));
         assert!(skip_template_file("app-v1.apk.idsig", true));
-        assert!(skip_template_file("docs/examples/modules/sample-module/module.toml", false));
-        assert!(!skip_template_file("docs/examples/modules/sample-module/module.toml", true));
-        assert!(!skip_template_file("crates/caf-template/tests/fixtures/p13_cycle_1.toml", false));
+        assert!(skip_template_file(
+            "docs/examples/modules/sample-module/module.toml",
+            false
+        ));
+        assert!(!skip_template_file(
+            "docs/examples/modules/sample-module/module.toml",
+            true
+        ));
+        assert!(!skip_template_file(
+            "crates/caf-template/tests/fixtures/p13_cycle_1.toml",
+            false
+        ));
     }
 }

@@ -98,7 +98,8 @@ pub fn generate_bindings(repo_root: &Path) -> Result<(), Box<dyn std::error::Err
                     let ts_type = rust_type_to_ts(&pat_type.ty);
 
                     ts_args.push(format!("{}: {}", arg_name_camel, ts_type));
-                    invoke_args.push(format!("{}: {}", arg_name_snake, arg_name_camel)); // tauri expects snake_case if backend defined it that way
+                    // Tauri 2 mengharapkan kunci camelCase dari frontend (kecuali command memakai rename_all).
+                    invoke_args.push(format!("{}: {}", arg_name_camel, arg_name_camel));
                 }
             }
 

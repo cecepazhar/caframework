@@ -420,3 +420,66 @@ fn test_p03_6_secret_handling_and_unix_permissions() {
         CafError::Vault(VaultError::Locked)
     );
 }
+
+// --------------------------------------------------------------------------
+// Device-key auto unlock (`[modules] lock_screen = false`)
+// --------------------------------------------------------------------------
+
+#[test]
+fn test_device_key_creates_then_reopens_vault() {
+    let env = TestEnv::new("device_key_roundtrip");
+
+    assert!(!vault::is_vault_initialized().unwrap());
+    assert!(vault::unlock_with_device_key().unwrap());
+    assert!(vault::is_unlocked().unwrap());
+    let key_path = env.dir.join(vault::DEVICE_UNLOCK_FILE);
+    assert!(key_path.exists(), "device unlock key must be written");
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        let mode = fs::metadata(&key_path).unwrap().permissions().mode() & 0o777;
+        assert_eq!(mode, 0o600);
+    }
+    let first_key = vault::ensure_unlocked_key().unwrap();
+
+    vault::lock();
+    assert!(!vault::is_unlocked().unwrap());
+    assert!(vault::unlock_with_device_key().unwrap());
+    assert_eq!(vault::ensure_unlocked_key().unwrap(), first_key);
+}
+
+#[test]
+fn test_device_key_does_not_bypass_master_password_vault() {
+    let _env = TestEnv::new("device_key_password_vault");
+
+    vault::setup_vault("a-real-master-password").unwrap();
+    vault::lock();
+
+    assert!(!vault::unlock_with_device_key().unwrap());
+    assert!(!vault::is_unlocked().unwrap());
+}
+
+#[test]
+fn test_device_key_with_wrong_secret_fails() {
+    let env = TestEnv::new("device_key_tampered");
+
+    assert!(vault::unlock_with_device_key().unwrap());
+    vault::lock();
+    fs::write(
+        env.dir.join(vault::DEVICE_UNLOCK_FILE),
+        "not-the-right-secret",
+    )
+    .unwrap();
+
+    assert!(vault::unlock_with_device_key().is_err());
+    assert!(!vault::is_unlocked().unwrap());
+}
+
+#[test]
+fn test_reset_vault_removes_device_key() {
+    let env = TestEnv::new("device_key_reset");
+
+    assert!(vault::unlock_with_device_key().unwrap());
+    vault::reset_vault().unwrap();
+    assert!(!env.dir.join(vault::DEVICE_UNLOCK_FILE).exists());
+}

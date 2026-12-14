@@ -13,7 +13,8 @@
   import ProfileMenu from '$lib/components/ProfileMenu.svelte';
   import { getFeedbackPromptState } from '$lib/stores/feedbackStore.svelte';
   import { checkForUpdates } from '$lib/stores/updater.svelte';
-  import { lockVault, isVaultUnlocked as checkVaultUnlocked } from '$lib/api/vault';
+  import { lockVault, autoUnlockVault, isVaultUnlocked as checkVaultUnlocked } from '$lib/api/vault';
+  import { ENABLED_MODULES } from '$lib/generated/modules';
   import { APP_VERSION, APP_NAME } from '$lib/appInfo';
   import { onMount } from 'svelte';
   import { cmdWindowStartDragging, cmdWindowMaximize } from '$lib/generated/commands';
@@ -36,6 +37,10 @@
   const storedCollapsed = typeof localStorage !== 'undefined' ? localStorage.getItem('caf_sidebar_collapsed') : null;
   let isCollapsed = $state(storedCollapsed !== null ? storedCollapsed === 'true' : navConfig.collapsedDefault);
   let isVaultUnlocked = $state(false);
+  // Until the first vault check finishes, render nothing so the lock screen does
+  // not flash when `[modules] lock_screen = false` opens the vault automatically.
+  let vaultChecked = $state(false);
+  const lockScreenEnabled = ENABLED_MODULES.lockScreen;
   let mobileDrawerOpen = $state(false);
   let pendingCrashReport = $state<ScrubbedCrashReport | null>(null);
 
@@ -82,6 +87,7 @@
     initTheme();
     void finishBoot();
     checkVaultUnlocked()
+      .then(async (unlocked) => (unlocked ? true : await autoUnlockVault()))
       .then((unlocked) => {
         isVaultUnlocked = unlocked;
         if (unlocked) {
@@ -90,6 +96,9 @@
       })
       .catch(() => {
         isVaultUnlocked = false;
+      })
+      .finally(() => {
+        vaultChecked = true;
       });
 
     getPendingCrashReport()
@@ -144,10 +153,12 @@
 
 <NotificationCenter />
 {#if isVaultUnlocked}
-  <CommandPalette onLock={handleLock} />
+  <CommandPalette onLock={lockScreenEnabled ? handleLock : undefined} />
 {/if}
 
-{#if !isVaultUnlocked}
+{#if !vaultChecked}
+  <div class="h-screen bg-neutral-100 dark:bg-[#0e0e0e]"></div>
+{:else if !isVaultUnlocked}
   <LockScreen onUnlocked={() => (isVaultUnlocked = true)} />
 {:else}
   <!-- Shell: Unified seamless background (Title bar and sidebar share the background with no dividing line cut) -->
@@ -301,7 +312,7 @@
 
         <!-- Profile & Settings Footer -->
         <div class="p-2 space-y-1">
-          <ProfileMenu collapsed={isCollapsed} onLock={handleLock} onSignOut={() => {}} />
+          <ProfileMenu collapsed={isCollapsed} onLock={lockScreenEnabled ? handleLock : undefined} onSignOut={() => {}} />
         </div>
       </aside>
 
@@ -423,7 +434,7 @@
         </nav>
 
         <div class="p-3 border-t border-neutral-200 dark:border-neutral-800 shrink-0">
-          <ProfileMenu collapsed={false} onLock={handleLock} onSignOut={() => {}} />
+          <ProfileMenu collapsed={false} onLock={lockScreenEnabled ? handleLock : undefined} onSignOut={() => {}} />
         </div>
       </aside>
     {/if}

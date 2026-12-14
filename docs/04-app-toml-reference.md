@@ -82,6 +82,7 @@ Logo: `frontend/static/logo.png` (bila tidak ada, tampil tanda CA bawaan). Kartu
 | `pro` | `true` | Selalu dibangkitkan. `false` hanya menyembunyikan UI Pro. |
 | `feedback`, `updater`, `crash`, `integrations`, `scheduler` | `true` | Fitur jaringan tetap nonaktif jika endpoint kosong. |
 | `support_page` | `false` | |
+| `lock_screen` | `false` | `false`: layar login tidak tampil. Vault tetap SQLCipher, tetapi dibuka otomatis dengan kunci acak per-perangkat (`device_unlock.key`, 0600) di folder data, jadi siapa pun yang bisa membaca folder itu bisa membuka data. `true`: layar master password tampil. Vault lama yang sudah memakai master password tetap meminta login. |
 
 **Tidak boleh ditulis:** `backup` (selalu aktif). Validator menolaknya.
 

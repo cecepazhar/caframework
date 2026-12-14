@@ -113,7 +113,10 @@ pub fn validate_app_toml(
             errors.push(
                 ValidationError::new(
                     "splash.min_ms",
-                    format!("min_ms ({}) must not exceed max_ms ({})", sp.min_ms, sp.max_ms),
+                    format!(
+                        "min_ms ({}) must not exceed max_ms ({})",
+                        sp.min_ms, sp.max_ms
+                    ),
                 )
                 .with_location(l, c),
             );

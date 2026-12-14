@@ -272,6 +272,7 @@ pub fn resolve_variant(
                         integrations: Some(true),
                         scheduler: Some(true),
                         support_page: Some(false),
+                        lock_screen: Some(false),
                         builder: Some(false),
                         background: Some(false),
                     });

@@ -10,6 +10,7 @@ pub struct EnabledModules {
     pub integrations: bool,
     pub scheduler: bool,
     pub support_page: bool,
+    pub lock_screen: bool,
 }
 
 pub const ENABLED_MODULES: EnabledModules = EnabledModules {
@@ -22,4 +23,5 @@ pub const ENABLED_MODULES: EnabledModules = EnabledModules {
     integrations: true,
     scheduler: true,
     support_page: false,
+    lock_screen: false,
 };

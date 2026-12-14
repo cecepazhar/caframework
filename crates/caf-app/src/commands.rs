@@ -100,6 +100,12 @@ pub async fn is_vault_initialized() -> Result<bool, CafError> {
     run_guarded("is_vault_initialized", vault::is_vault_initialized).await
 }
 
+/// Opens the vault without a login screen when `[modules] lock_screen = false`.
+#[tauri::command]
+pub async fn auto_unlock_vault() -> Result<bool, CafError> {
+    run_guarded("auto_unlock_vault", vault::auto_unlock).await
+}
+
 #[tauri::command]
 pub async fn validate_vault_password(password: String) -> Result<bool, CafError> {
     run_guarded("validate_vault_password", move || {

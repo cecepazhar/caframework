@@ -51,7 +51,6 @@ fn encode(s: &str) -> String {
     out
 }
 
-
 #[cfg(desktop)]
 mod imp {
     use super::{SHADOW_PAD, SPLASH, query};
@@ -135,7 +134,8 @@ mod imp {
                     break;
                 }
                 let since = st.since_visible();
-                if !forced_show && st.shown_at.lock().map(|g| g.is_none()).unwrap_or(false)
+                if !forced_show
+                    && st.shown_at.lock().map(|g| g.is_none()).unwrap_or(false)
                     && since > Duration::from_millis(1500)
                 {
                     forced_show = true;

@@ -49,6 +49,9 @@ crash = true
 integrations = true
 scheduler = true
 support_page = false
+# false (default): tanpa layar login; vault dibuka otomatis dengan kunci per-perangkat.
+# true: tampilkan layar master password.
+lock_screen = false
 
 [navigation]
 primary_action = "notes"

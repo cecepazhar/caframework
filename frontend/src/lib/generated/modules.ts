@@ -9,5 +9,6 @@ export const ENABLED_MODULES = {
   crash: true,
   integrations: true,
   scheduler: true,
-  supportPage: false
+  supportPage: false,
+  lockScreen: false
 } as const;

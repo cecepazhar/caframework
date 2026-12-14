@@ -9,6 +9,13 @@ use zeroize::{Zeroize, Zeroizing};
 
 pub const MIN_PASSWORD_LEN: usize = 12; // D-7
 
+/// Per-device unlock secret used when `[modules] lock_screen = false`.
+///
+/// It holds a random password that wraps the vault keyring, so the database is
+/// still SQLCipher-encrypted, but anyone who can read the app data directory can
+/// open it. The file is only created for vaults set up without a lock screen.
+pub const DEVICE_UNLOCK_FILE: &str = "device_unlock.key";
+
 static ACTIVE_VAULT_KEY: LazyLock<RwLock<Option<[u8; 32]>>> = LazyLock::new(|| RwLock::new(None));
 
 fn vault_err(msg: impl Into<String>) -> CafError {
@@ -82,6 +89,7 @@ pub fn reset_vault() -> Result<(), CafError> {
 
     let files = [
         crate::keyring::KEYRING_FILE,
+        DEVICE_UNLOCK_FILE,
         crate::backoff::ATTEMPTS_FILE,
         "caframework.db",
         "caframework.db-wal",
@@ -220,6 +228,74 @@ pub fn validate_password(password: &str) -> Result<bool, CafError> {
     }
 
     unlock_with_password(password)
+}
+
+/// Opens the vault without a login screen when the product disables it
+/// (`[modules] lock_screen = false`, the default).
+///
+/// Returns `Ok(false)` when the lock screen is enabled, or when the vault was
+/// set up with a user master password (no device unlock file); the UI then shows
+/// the lock screen.
+pub fn auto_unlock() -> Result<bool, CafError> {
+    if crate::generated::modules::ENABLED_MODULES.lock_screen {
+        return Ok(false);
+    }
+    unlock_with_device_key()
+}
+
+/// Creates the vault with a random per-device password on first run, or unlocks
+/// it with that password later. Returns `Ok(false)` if the vault exists but has
+/// no device unlock file (it is protected by a user master password).
+pub fn unlock_with_device_key() -> Result<bool, CafError> {
+    if is_unlocked()? {
+        return Ok(true);
+    }
+    let data_dir = crate::paths::resolve_data_dir()?.path;
+    detect_legacy_vault(&data_dir)?;
+    let key_path = data_dir.join(DEVICE_UNLOCK_FILE);
+
+    if !data_dir.join(crate::keyring::KEYRING_FILE).exists() {
+        crate::paths::ensure_secure_dir(&data_dir)?;
+        let mut raw = Zeroizing::new([0u8; 32]);
+        rand::RngCore::fill_bytes(&mut rand::rngs::OsRng, raw.as_mut_slice());
+        let password = Zeroizing::new(hex::encode(raw.as_slice()));
+        // Write the secret before the keyring so a crash never leaves a vault
+        // that nothing can open.
+        write_device_key(&key_path, &password)?;
+        if let Err(e) = setup_vault(&password) {
+            let _ = std::fs::remove_file(&key_path);
+            return Err(e);
+        }
+        return Ok(true);
+    }
+
+    if !key_path.exists() {
+        return Ok(false);
+    }
+    let password = Zeroizing::new(
+        std::fs::read_to_string(&key_path)
+            .map_err(|e| vault_err(format!("cannot read device unlock key: {e}")))?
+            .trim()
+            .to_string(),
+    );
+    unlock_with_password(&password)
+}
+
+fn write_device_key(path: &Path, password: &str) -> Result<(), CafError> {
+    use std::io::Write;
+    let mut opts = std::fs::OpenOptions::new();
+    opts.write(true).create(true).truncate(true);
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::OpenOptionsExt;
+        opts.mode(0o600);
+    }
+    let mut f = opts
+        .open(path)
+        .map_err(|e| vault_err(format!("cannot create device unlock key: {e}")))?;
+    f.write_all(password.as_bytes())
+        .and_then(|_| f.sync_all())
+        .map_err(|e| vault_err(format!("cannot write device unlock key: {e}")))
 }
 
 /// Change master password: re-wraps the DEK without rekeying the database file (P03.2).

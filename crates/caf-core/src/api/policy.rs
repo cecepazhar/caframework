@@ -71,6 +71,12 @@ pub const COMMAND_POLICIES: &[CommandPolicy] = &[
         module: None,
     },
     CommandPolicy {
+        name: "auto_unlock_vault",
+        policy: Policy::Public,
+        returns_list: false,
+        module: None,
+    },
+    CommandPolicy {
         name: "validate_vault_password",
         policy: Policy::Public,
         returns_list: false,

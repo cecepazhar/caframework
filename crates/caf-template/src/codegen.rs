@@ -261,6 +261,7 @@ pub const APP_IDENTIFIER: &str = {:?};
     pub integrations: bool,
     pub scheduler: bool,
     pub support_page: bool,
+    pub lock_screen: bool,
 }}
 
 pub const ENABLED_MODULES: EnabledModules = EnabledModules {{
@@ -273,6 +274,7 @@ pub const ENABLED_MODULES: EnabledModules = EnabledModules {{
     integrations: {},
     scheduler: {},
     support_page: {},
+    lock_screen: {},
 }};
 "#,
         config
@@ -311,6 +313,11 @@ pub const ENABLED_MODULES: EnabledModules = EnabledModules {{
             .modules
             .as_ref()
             .and_then(|m| m.support_page)
+            .unwrap_or(false),
+        config
+            .modules
+            .as_ref()
+            .and_then(|m| m.lock_screen)
             .unwrap_or(false),
     );
     outputs.push(CodegenOutput {
@@ -548,7 +555,8 @@ pub const UPDATER_MANIFEST_URL: &str = {:?};
   crash: {},
   integrations: {},
   scheduler: {},
-  supportPage: {}
+  supportPage: {},
+  lockScreen: {}
 }} as const;
 "#,
         config
@@ -587,6 +595,11 @@ pub const UPDATER_MANIFEST_URL: &str = {:?};
             .modules
             .as_ref()
             .and_then(|m| m.support_page)
+            .unwrap_or(false),
+        config
+            .modules
+            .as_ref()
+            .and_then(|m| m.lock_screen)
             .unwrap_or(false),
     );
     outputs.push(CodegenOutput {
