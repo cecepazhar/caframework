@@ -28,6 +28,18 @@ pub struct CommandPolicy {
 pub const COMMAND_POLICIES: &[CommandPolicy] = &[
     // Window management (Public)
     CommandPolicy {
+        name: "splash_ready",
+        policy: Policy::Public,
+        returns_list: false,
+        module: None,
+    },
+    CommandPolicy {
+        name: "splash_step",
+        policy: Policy::Public,
+        returns_list: false,
+        module: None,
+    },
+    CommandPolicy {
         name: "window_minimize",
         policy: Policy::Public,
         returns_list: false,

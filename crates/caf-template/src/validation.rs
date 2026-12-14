@@ -106,6 +106,47 @@ pub fn validate_app_toml(
         }
     };
 
+    // Rule: [splash]
+    if let Some(sp) = &config.splash {
+        let (l, c) = find_location(source, "[splash]");
+        if sp.min_ms > sp.max_ms {
+            errors.push(
+                ValidationError::new(
+                    "splash.min_ms",
+                    format!("min_ms ({}) must not exceed max_ms ({})", sp.min_ms, sp.max_ms),
+                )
+                .with_location(l, c),
+            );
+        }
+        if sp.max_ms > 15_000 {
+            errors.push(
+                ValidationError::new("splash.max_ms", "max_ms must be at most 15000")
+                    .with_location(l, c),
+            );
+        }
+        if !(240..=1200).contains(&sp.width) || !(160..=800).contains(&sp.height) {
+            errors.push(
+                ValidationError::new("splash.width", "splash size must be 240-1200 x 160-800 px")
+                    .with_location(l, c),
+            );
+        }
+        if let Some(b) = &sp.brand {
+            let hex = b.strip_prefix('#').unwrap_or("");
+            if !(hex.len() == 6 && hex.chars().all(|ch| ch.is_ascii_hexdigit())) {
+                errors.push(
+                    ValidationError::new("splash.brand", "brand must be a #rrggbb hex color")
+                        .with_location(l, c),
+                );
+            }
+        }
+        if sp.radius > 64 {
+            errors.push(
+                ValidationError::new("splash.radius", "radius must be at most 64")
+                    .with_location(l, c),
+            );
+        }
+    }
+
     // Rule 2: [app]
     if !RE_SLUG.is_match(&config.app.slug) {
         let (l, c) = find_location(source, &format!("slug = \"{}\"", config.app.slug));

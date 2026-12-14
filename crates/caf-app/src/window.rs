@@ -11,7 +11,29 @@ use tauri::WebviewWindow;
 /// Settings -> Performance: software rendering, less memory, more CPU.
 const NO_GPU_ARGS: &str = " --disable-gpu --disable-gpu-compositing";
 
-pub fn create_main_window(app: &tauri::App) -> tauri::Result<WebviewWindow> {
+/// Argumen Chromium untuk SEMUA webview aplikasi. WebView2 berbagi satu environment per
+/// folder data: webview kedua (mis. jendela splash) dengan argumen berbeda gagal dibuat,
+/// jadi jendela splash dan jendela utama wajib memakai argumen yang sama.
+pub fn browser_args(app: &tauri::App) -> Option<String> {
+    let base = app
+        .config()
+        .app
+        .windows
+        .iter()
+        .find(|w| w.label == "main")
+        .and_then(|w| w.additional_browser_args.clone());
+    let gpu = prefs::load_performance_prefs()
+        .map(|p| p.gpu_acceleration)
+        .unwrap_or(false);
+    match (base, gpu) {
+        (base, false) => Some(format!("{} {NO_GPU_ARGS}", base.unwrap_or_default())),
+        (base, true) => base,
+    }
+}
+
+/// `splash_window`: splash berjalan di jendela terpisah (desktop), jadi jendela utama dibuat
+/// tersembunyi dan baru tampil saat splash selesai (lihat `splash.rs`).
+pub fn create_main_window(app: &tauri::App, splash_window: bool) -> tauri::Result<WebviewWindow> {
     let config = app
         .config()
         .app
@@ -21,13 +43,13 @@ pub fn create_main_window(app: &tauri::App) -> tauri::Result<WebviewWindow> {
         .cloned()
         .ok_or(tauri::Error::WindowNotFound)?;
 
-    let mut builder = tauri::WebviewWindowBuilder::from_config(app.handle(), &config)?;
-    if !prefs::load_performance_prefs()
-        .map(|p| p.gpu_acceleration)
-        .unwrap_or(false)
-    {
-        let base = config.additional_browser_args.clone().unwrap_or_default();
-        builder = builder.additional_browser_args(&format!("{base} {NO_GPU_ARGS}"));
+    let mut builder = tauri::WebviewWindowBuilder::from_config(app.handle(), &config)?
+        .initialization_script(crate::splash::init_script(app.handle(), splash_window));
+    if splash_window {
+        builder = builder.visible(false);
+    }
+    if let Some(args) = browser_args(app) {
+        builder = builder.additional_browser_args(&args);
     }
 
     let window = builder.build()?;

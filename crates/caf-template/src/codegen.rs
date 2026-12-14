@@ -403,6 +403,80 @@ pub const BRAND: BrandInfo = BrandInfo {{
         content: rust_brand,
     });
 
+    // 9b. Splash (Rust + TS)
+    let sp = config.splash.clone().unwrap_or_default();
+    let tagline = sp.tagline.clone().unwrap_or_default();
+    let brand = sp
+        .brand
+        .clone()
+        .unwrap_or_else(|| accent_hex(&config.app.accent).to_string());
+    let rust_splash = format!(
+        r#"{RUST_GENERATED_HEADER}pub struct SplashInfo {{
+    pub enabled: bool,
+    pub min_ms: u64,
+    pub max_ms: u64,
+    pub width: u32,
+    pub height: u32,
+    pub radius: u32,
+    pub tagline: &'static str,
+    pub brand: &'static str,
+    pub maximize_main: bool,
+}}
+
+pub const SPLASH: SplashInfo = SplashInfo {{
+    enabled: {},
+    min_ms: {},
+    max_ms: {},
+    width: {},
+    height: {},
+    radius: {},
+    tagline: {:?},
+    brand: {:?},
+    maximize_main: {},
+}};
+"#,
+        sp.enabled,
+        sp.min_ms,
+        sp.max_ms,
+        sp.width,
+        sp.height,
+        sp.radius,
+        tagline,
+        brand,
+        sp.maximize_main
+    );
+    outputs.push(CodegenOutput {
+        path: "crates/caf-core/src/generated/splash.rs".into(),
+        content: rust_splash,
+    });
+    let ts_splash = format!(
+        r#"{GENERATED_HEADER}export const SPLASH_CONFIG = {{
+  enabled: {},
+  minMs: {},
+  maxMs: {},
+  width: {},
+  height: {},
+  radius: {},
+  tagline: {:?},
+  brand: {:?},
+  maximizeMain: {}
+}} as const;
+"#,
+        sp.enabled,
+        sp.min_ms,
+        sp.max_ms,
+        sp.width,
+        sp.height,
+        sp.radius,
+        tagline,
+        brand,
+        sp.maximize_main
+    );
+    outputs.push(CodegenOutput {
+        path: "frontend/src/lib/generated/splash.ts".into(),
+        content: ts_splash,
+    });
+
     // 10. Rust crates/caf-core/src/generated/endpoints.rs
     let gcc_url = config
         .endpoints
@@ -528,6 +602,7 @@ pub mod module_extra;
 pub mod modules;
 pub mod permissions;
 pub mod prefix;
+pub mod splash;
 "#
     );
     outputs.push(CodegenOutput {
@@ -542,6 +617,32 @@ pub mod prefix;
     }
 
     outputs
+}
+
+/// Warna Tailwind -500 untuk nama aksen di `app.accent` (dipakai kartu splash).
+fn accent_hex(accent: &str) -> &'static str {
+    match accent {
+        "slate" => "#64748b",
+        "gray" => "#6b7280",
+        "zinc" => "#71717a",
+        "red" => "#ef4444",
+        "orange" => "#f97316",
+        "amber" => "#f59e0b",
+        "yellow" => "#eab308",
+        "lime" => "#84cc16",
+        "green" => "#22c55e",
+        "emerald" => "#10b981",
+        "teal" => "#14b8a6",
+        "cyan" => "#06b6d4",
+        "sky" => "#0ea5e9",
+        "blue" => "#3b82f6",
+        "violet" => "#8b5cf6",
+        "purple" => "#a855f7",
+        "fuchsia" => "#d946ef",
+        "pink" => "#ec4899",
+        "rose" => "#f43f5e",
+        _ => "#6366f1",
+    }
 }
 
 fn format_rust(code: &str) -> String {

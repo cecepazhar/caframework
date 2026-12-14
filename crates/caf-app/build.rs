@@ -12,6 +12,9 @@ const COMMANDS: &[&str] = &[
     "window_maximize",
     "window_close",
     "window_start_dragging",
+    // Splash
+    "splash_ready",
+    "splash_step",
     // Vault & Security
     "is_vault_initialized",
     "validate_vault_password",

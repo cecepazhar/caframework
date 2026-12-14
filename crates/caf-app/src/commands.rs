@@ -66,6 +66,25 @@ pub async fn window_close(#[allow(unused_variables)] window: tauri::Window) {
     });
 }
 
+/// Splash: frontend jendela utama sudah siap dipakai. Jendela utama tampil begitu splash
+/// sudah terlihat minimal `[splash] min_ms` (lihat `splash.rs`).
+#[tauri::command]
+pub async fn splash_ready(app: tauri::AppHandle) {
+    let _ = guarded("splash_ready", || {
+        crate::splash::ready(&app);
+        Ok(())
+    });
+}
+
+/// Splash: teruskan langkah boot (teks + persen 0-100) ke kartu splash.
+#[tauri::command]
+pub async fn splash_step(app: tauri::AppHandle, text: String, pct: Option<f64>) {
+    let _ = guarded("splash_step", || {
+        crate::splash::step(&app, &text, pct);
+        Ok(())
+    });
+}
+
 #[tauri::command]
 pub async fn window_start_dragging(#[allow(unused_variables)] window: tauri::Window) {
     let _ = guarded("window_start_dragging", || {

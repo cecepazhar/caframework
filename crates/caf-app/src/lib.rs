@@ -21,6 +21,7 @@
 )]
 
 mod commands;
+mod splash;
 mod window;
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
@@ -47,6 +48,15 @@ pub fn run_with_start(start: std::time::Instant) {
     }
 
     builder
+        // splash.html selesai dimuat -> baru tampilkan jendela splash (tidak ada kilatan kosong).
+        .on_page_load(|webview, payload| {
+            if matches!(payload.event(), tauri::webview::PageLoadEvent::Finished)
+                && webview.label() == splash::LABEL
+            {
+                use tauri::Manager;
+                splash::page_loaded(webview.app_handle());
+            }
+        })
         .setup(move |app| {
             #[cfg(target_os = "android")]
             {
@@ -56,7 +66,9 @@ pub fn run_with_start(start: std::time::Instant) {
                 }
             }
 
-            window::create_main_window(app)?;
+            // Splash dulu (muncul lebih cepat), lalu jendela utama yang tersembunyi sampai siap.
+            let splash_window = splash::create(app);
+            window::create_main_window(app, splash_window)?;
 
             #[cfg(desktop)]
             app.handle()
@@ -118,6 +130,8 @@ pub fn run_with_start(start: std::time::Instant) {
             commands::window_maximize,
             commands::window_close,
             commands::window_start_dragging,
+            commands::splash_ready,
+            commands::splash_step,
             commands::is_vault_initialized,
             commands::validate_vault_password,
             commands::lock_vault,

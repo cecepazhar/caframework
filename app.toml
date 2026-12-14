@@ -27,6 +27,18 @@ min_width = 900
 min_height = 600
 resizable = true
 
+[splash]
+# Kartu splash saat aplikasi dibuka (desktop: jendela kecil bersudut bulat; Android: overlay).
+# Tampil minimal min_ms dan paling lama max_ms sejak terlihat, lalu jendela utama tampil maximized.
+enabled = true
+min_ms = 3000
+max_ms = 5000
+width = 560
+height = 340
+radius = 20
+tagline = "Base Core Template Engine"
+maximize_main = true
+
 [modules]
 profiles = true
 ai = true

@@ -62,20 +62,28 @@ inactiveSessionSleep: boolean;
 lowPowerMode: boolean;
 }
 
-export async function invoke_windowMinimize(window: any): Promise<void> {
-  return invoke('window_minimize', { window: window });
+export async function invoke_windowMinimize(): Promise<void> {
+  return invoke('window_minimize');
 }
 
-export async function invoke_windowMaximize(window: any): Promise<void> {
-  return invoke('window_maximize', { window: window });
+export async function invoke_windowMaximize(): Promise<void> {
+  return invoke('window_maximize');
 }
 
-export async function invoke_windowClose(window: any): Promise<void> {
-  return invoke('window_close', { window: window });
+export async function invoke_windowClose(): Promise<void> {
+  return invoke('window_close');
 }
 
-export async function invoke_windowStartDragging(window: any): Promise<void> {
-  return invoke('window_start_dragging', { window: window });
+export async function invoke_splashReady(): Promise<void> {
+  return invoke('splash_ready');
+}
+
+export async function invoke_splashStep(text: string, pct: number | null): Promise<void> {
+  return invoke('splash_step', { text: text, pct: pct });
+}
+
+export async function invoke_windowStartDragging(): Promise<void> {
+  return invoke('window_start_dragging');
 }
 
 export async function invoke_isVaultInitialized(): Promise<boolean> {

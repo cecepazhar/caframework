@@ -11,6 +11,8 @@
     "allow-window-maximize",
     "allow-window-close",
     "allow-window-start-dragging",
+    "allow-splash-ready",
+    "allow-splash-step",
     "allow-is-vault-initialized",
     "allow-validate-vault-password",
     "allow-lock-vault",

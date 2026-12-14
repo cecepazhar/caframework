@@ -53,6 +53,26 @@ Tanpa `[brand]`, validasi gagal dengan pesan "brand is mandatory".
 | `min_width` / `min_height` | 900 / 600 |
 | `resizable` | `true` |
 
+## `[splash]` — opsional
+
+Kartu splash saat aplikasi dibuka. Di desktop kartu tampil di jendela kecil terpisah (tanpa
+bingkai, transparan, sudut bulat) di tengah layar, sementara jendela utama disiapkan
+tersembunyi. Di Android dan web, kartu yang sama tampil sebagai overlay halaman.
+
+| Key | Default | Keterangan |
+|---|---|---|
+| `enabled` | `true` | `false` = tanpa splash, jendela utama langsung tampil |
+| `min_ms` / `max_ms` | 3000 / 5000 | lama tampil, dihitung sejak splash terlihat. Jendela utama tampil saat frontend siap **dan** `min_ms` terlewati, atau paling lambat `max_ms` |
+| `width` / `height` | 560 / 340 | ukuran kartu (px), 240–1200 × 160–800 |
+| `radius` | 20 | jari-jari sudut (px), maks 64 |
+| `tagline` | kosong | teks di bawah nama aplikasi |
+| `brand` | dari `app.accent` | warna kartu, `#rrggbb` |
+| `maximize_main` | `true` | jendela utama tampil maximized |
+
+Nama dan versi diambil dari `tauri.conf.json` (`productName`, `version`), kredit dari `[brand]`.
+Logo: `frontend/static/logo.png` (bila tidak ada, tampil tanda CA bawaan). Kartunya ada di
+`frontend/static/splash.html`; alurnya di `crates/caf-app/src/splash.rs` dan `frontend/src/lib/boot.ts`.
+
 ## `[modules]` — saklar fitur
 
 | Key | Default | Catatan |

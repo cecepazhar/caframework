@@ -6,3 +6,4 @@ pub mod module_extra;
 pub mod modules;
 pub mod permissions;
 pub mod prefix;
+pub mod splash;

@@ -10,6 +10,8 @@ pub struct AppConfigFile {
     #[serde(default)]
     pub window: Option<WindowSection>,
     #[serde(default)]
+    pub splash: Option<SplashSection>,
+    #[serde(default)]
     pub modules: Option<ModulesSection>,
     pub rbac: RbacSection,
     #[serde(default)]
@@ -79,6 +81,75 @@ pub struct WindowSection {
     pub min_height: Option<u32>,
     #[serde(default = "default_true")]
     pub resizable: Option<bool>,
+}
+
+/// Splash screen saat aplikasi dibuka.
+///
+/// Desktop: jendela kecil terpisah (tanpa bingkai, transparan, sudut bulat) di tengah layar,
+/// sementara jendela utama disiapkan tersembunyi lalu tampil setelah siap.
+/// Android / web: kartu yang sama tampil di atas halaman.
+/// Splash tampil minimal `min_ms` dan paling lama `max_ms`, dihitung sejak splash terlihat.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct SplashSection {
+    #[serde(default = "default_bool_true")]
+    pub enabled: bool,
+    #[serde(default = "default_splash_min_ms")]
+    pub min_ms: u32,
+    #[serde(default = "default_splash_max_ms")]
+    pub max_ms: u32,
+    /// Ukuran kartu (px, tanpa bayangan).
+    #[serde(default = "default_splash_width")]
+    pub width: u32,
+    #[serde(default = "default_splash_height")]
+    pub height: u32,
+    /// Jari-jari sudut kartu (px).
+    #[serde(default = "default_splash_radius")]
+    pub radius: u32,
+    /// Teks kecil di bawah nama aplikasi.
+    #[serde(default)]
+    pub tagline: Option<String>,
+    /// Warna brand kartu (hex, misal "#d8b26a"). Kosong = turunan dari `app.accent`.
+    #[serde(default)]
+    pub brand: Option<String>,
+    /// Tampilkan jendela utama dalam keadaan maximized setelah splash.
+    #[serde(default = "default_bool_true")]
+    pub maximize_main: bool,
+}
+
+impl Default for SplashSection {
+    fn default() -> Self {
+        Self {
+            enabled: true,
+            min_ms: default_splash_min_ms(),
+            max_ms: default_splash_max_ms(),
+            width: default_splash_width(),
+            height: default_splash_height(),
+            radius: default_splash_radius(),
+            tagline: None,
+            brand: None,
+            maximize_main: true,
+        }
+    }
+}
+
+fn default_bool_true() -> bool {
+    true
+}
+fn default_splash_min_ms() -> u32 {
+    3000
+}
+fn default_splash_max_ms() -> u32 {
+    5000
+}
+fn default_splash_width() -> u32 {
+    560
+}
+fn default_splash_height() -> u32 {
+    340
+}
+fn default_splash_radius() -> u32 {
+    20
 }
 
 fn default_window_width() -> Option<u32> {

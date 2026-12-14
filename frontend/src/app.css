@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* Token, varian dark, dan @source komponen CAUI (wajib agar kelas di komponen caui ikut terbangun). */
+@import "@cecepazhar/caui/caui.css";
 
 button, [role="button"], a, input[type="submit"], input[type="button"], select {
   cursor: pointer !important;

@@ -87,6 +87,10 @@ pub fn generate_bindings(repo_root: &Path) -> Result<(), Box<dyn std::error::Err
                 if let syn::FnArg::Typed(pat_type) = input
                     && let syn::Pat::Ident(pat_ident) = *pat_type.pat
                 {
+                    // Window, AppHandle, State, dll. disuntik Tauri, bukan argumen dari frontend.
+                    if is_injected_tauri_arg(&pat_type.ty) {
+                        continue;
+                    }
                     let arg_name_snake = pat_ident.ident.to_string();
                     let arg_name_camel = arg_name_snake.to_case(Case::Camel);
 
@@ -141,6 +145,18 @@ fn has_tauri_command_attr(attrs: &[syn::Attribute]) -> bool {
             .map(|s| s.ident.to_string())
             .collect();
         path_segments == vec!["tauri", "command"]
+    })
+}
+
+fn is_injected_tauri_arg(ty: &syn::Type) -> bool {
+    let syn::Type::Path(type_path) = ty else {
+        return false;
+    };
+    type_path.path.segments.last().is_some_and(|seg| {
+        matches!(
+            seg.ident.to_string().as_str(),
+            "Window" | "WebviewWindow" | "Webview" | "AppHandle" | "State" | "Channel"
+        )
     })
 }
 
