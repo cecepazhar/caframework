@@ -100,6 +100,17 @@
     "rbac": {
       "$ref": "#/definitions/RbacSection"
     },
+    "splash": {
+      "default": null,
+      "anyOf": [
+        {
+          "$ref": "#/definitions/SplashSection"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
     "window": {
       "default": null,
       "anyOf": [
@@ -515,6 +526,14 @@
             "null"
           ]
         },
+        "lock_screen": {
+          "description": "Show the master-password lock screen. Default `false`: the vault is created and opened with a per-device key, so no login screen appears.",
+          "default": null,
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
         "pro": {
           "default": true,
           "type": [
@@ -746,6 +765,70 @@
           "items": {
             "type": "string"
           }
+        }
+      },
+      "additionalProperties": false
+    },
+    "SplashSection": {
+      "description": "Splash screen saat aplikasi dibuka.\n\nDesktop: jendela kecil terpisah (tanpa bingkai, transparan, sudut bulat) di tengah layar, sementara jendela utama disiapkan tersembunyi lalu tampil setelah siap. Android / web: kartu yang sama tampil di atas halaman. Splash tampil minimal `min_ms` dan paling lama `max_ms`, dihitung sejak splash terlihat.",
+      "type": "object",
+      "properties": {
+        "brand": {
+          "description": "Warna brand kartu (hex, misal \"#d8b26a\"). Kosong = turunan dari `app.accent`.",
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "enabled": {
+          "default": true,
+          "type": "boolean"
+        },
+        "height": {
+          "default": 340,
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0.0
+        },
+        "max_ms": {
+          "default": 5000,
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0.0
+        },
+        "maximize_main": {
+          "description": "Tampilkan jendela utama dalam keadaan maximized setelah splash.",
+          "default": true,
+          "type": "boolean"
+        },
+        "min_ms": {
+          "default": 3000,
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0.0
+        },
+        "radius": {
+          "description": "Jari-jari sudut kartu (px).",
+          "default": 20,
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0.0
+        },
+        "tagline": {
+          "description": "Teks kecil di bawah nama aplikasi.",
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "width": {
+          "description": "Ukuran kartu (px, tanpa bayangan).",
+          "default": 560,
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0.0
         }
       },
       "additionalProperties": false
