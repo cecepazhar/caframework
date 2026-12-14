@@ -240,6 +240,10 @@ pub struct EndpointsSection {
     pub gcc_base_url: Option<String>,
     #[serde(default)]
     pub updater_manifest_url: Option<String>,
+    /// OpenAI-compatible base URL (ending in `/v1`) of the Pro hosted AI
+    /// service. Empty disables the hosted provider.
+    #[serde(default)]
+    pub hosted_ai_url: Option<String>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]

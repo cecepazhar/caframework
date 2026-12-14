@@ -156,6 +156,22 @@ fn test_rule6_endpoints_https() {
 }
 
 #[test]
+fn test_rule6_hosted_ai_url_https() {
+    let bad = format!(
+        "{}\n[endpoints]\nhosted_ai_url = \"http://ai.example.com/v1\"\n",
+        BASE_VALID_TOML
+    );
+    let errs = validate_app_toml(&bad, None).expect_err("http hosted AI endpoint must fail");
+    assert!(errs.iter().any(|e| e.path == "endpoints.hosted_ai_url"));
+
+    let good = format!(
+        "{}\n[endpoints]\nhosted_ai_url = \"https://ai.example.com/v1\"\n",
+        BASE_VALID_TOML
+    );
+    assert!(validate_app_toml(&good, None).is_ok());
+}
+
+#[test]
 fn test_rule7_menus_reserved_and_length() {
     let reserved_menu = BASE_VALID_TOML.replace("key = \"notes\"", "key = \"settings\"");
     let errs = validate_app_toml(&reserved_menu, None).expect_err("reserved menu key must fail");

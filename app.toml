@@ -92,6 +92,8 @@ age_stages = []
 [endpoints]
 gcc_base_url = "http://127.0.0.1:8888"
 updater_manifest_url = ""
+# Base URL OpenAI-compatible (berakhiran /v1) untuk hosted AI Pro. Kosong = provider hosted nonaktif.
+hosted_ai_url = ""
 
 [pro]
 gcc_product_id = "CAFRAMEWORK"

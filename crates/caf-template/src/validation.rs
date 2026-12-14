@@ -643,6 +643,20 @@ pub fn validate_app_toml(
                 .with_location(l, c),
             );
         }
+        if let Some(ai) = &ep.hosted_ai_url
+            && !ai.is_empty()
+            && !ai.starts_with("https://")
+            && !is_loopback(ai)
+        {
+            let (l, c) = find_location(source, ai);
+            errors.push(
+                ValidationError::new(
+                    "endpoints.hosted_ai_url",
+                    format!("endpoint '{}' must use https://", ai),
+                )
+                .with_location(l, c),
+            );
+        }
     }
 
     // Rule 7: Menus

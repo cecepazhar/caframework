@@ -495,11 +495,17 @@ pub const SPLASH: SplashInfo = SplashInfo {{
         .as_ref()
         .and_then(|e| e.updater_manifest_url.as_deref())
         .unwrap_or_default();
+    let ai_url = config
+        .endpoints
+        .as_ref()
+        .and_then(|e| e.hosted_ai_url.as_deref())
+        .unwrap_or_default();
     let rust_endpoints = format!(
         r#"{RUST_GENERATED_HEADER}pub const GCC_BASE_URL: &str = {:?};
 pub const UPDATER_MANIFEST_URL: &str = {:?};
+pub const HOSTED_AI_URL: &str = {:?};
 "#,
-        gcc_url, upd_url
+        gcc_url, upd_url, ai_url
     );
     outputs.push(CodegenOutput {
         path: "crates/caf-core/src/generated/endpoints.rs".into(),

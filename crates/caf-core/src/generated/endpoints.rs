@@ -2,3 +2,4 @@
 
 pub const GCC_BASE_URL: &str = "http://127.0.0.1:8888";
 pub const UPDATER_MANIFEST_URL: &str = "";
+pub const HOSTED_AI_URL: &str = "";

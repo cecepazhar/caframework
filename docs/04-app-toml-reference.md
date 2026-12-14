@@ -113,6 +113,7 @@ Resource: menu, entity, integrasi, dan job dari konfigurasi; plus area sistem `u
 |---|---|
 | `gcc_base_url` | Kosong atau `https://…`. `http://localhost` hanya dengan peringatan. |
 | `updater_manifest_url` | Sama seperti di atas. |
+| `hosted_ai_url` | Base URL OpenAI-compatible (berakhiran `/v1`) untuk provider AI hosted Pro; aplikasi memanggil `<url>/chat/completions`. Kosong = provider hosted nonaktif. Aturan https sama seperti di atas. |
 
 ## `[pro]` dan `[pro.features]`
 

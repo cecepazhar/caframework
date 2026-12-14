@@ -265,6 +265,14 @@
             "null"
           ]
         },
+        "hosted_ai_url": {
+          "description": "OpenAI-compatible base URL (ending in `/v1`) of the Pro hosted AI service. Empty disables the hosted provider.",
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "updater_manifest_url": {
           "default": null,
           "type": [

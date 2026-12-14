@@ -416,13 +416,19 @@ impl<'a> Dispatcher<'a> {
             ]
         });
 
-        let url = "https://vps-hostinger.tail2a1bee.ts.net:8443/v1/chat/completions";
+        let base = crate::generated::endpoints::HOSTED_AI_URL.trim_end_matches('/');
+        if base.is_empty() {
+            return Err(CafError::Ai(AiError::Generic(
+                "Hosted AI is not configured ([endpoints] hosted_ai_url is empty)".into(),
+            )));
+        }
+        let url = format!("{base}/chat/completions");
         let config = ureq::Agent::config_builder()
             .timeout_global(Some(std::time::Duration::from_secs(60)))
             .build();
         let agent: ureq::Agent = config.into();
         let mut res = agent
-            .post(url)
+            .post(&url)
             .send_json(&payload)
             .map_err(|e| CafError::Ai(AiError::Generic(format!("Hosted AI error: {e}"))))?;
 
