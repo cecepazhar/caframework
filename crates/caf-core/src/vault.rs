@@ -18,6 +18,11 @@ pub const DEVICE_UNLOCK_FILE: &str = "device_unlock.key";
 
 static ACTIVE_VAULT_KEY: LazyLock<RwLock<Option<[u8; 32]>>> = LazyLock::new(|| RwLock::new(None));
 
+/// Serializes `unlock_with_device_key`: commands run on a thread pool, so two
+/// first-run calls could otherwise both create a vault and clobber each
+/// other's device key.
+static DEVICE_UNLOCK_GUARD: parking_lot::Mutex<()> = parking_lot::Mutex::new(());
+
 fn vault_err(msg: impl Into<String>) -> CafError {
     CafError::Vault(VaultError::Generic(msg.into()))
 }
@@ -247,6 +252,7 @@ pub fn auto_unlock() -> Result<bool, CafError> {
 /// it with that password later. Returns `Ok(false)` if the vault exists but has
 /// no device unlock file (it is protected by a user master password).
 pub fn unlock_with_device_key() -> Result<bool, CafError> {
+    let _serial = DEVICE_UNLOCK_GUARD.lock();
     if is_unlocked()? {
         return Ok(true);
     }
@@ -259,10 +265,13 @@ pub fn unlock_with_device_key() -> Result<bool, CafError> {
         let mut raw = Zeroizing::new([0u8; 32]);
         rand::RngCore::fill_bytes(&mut rand::rngs::OsRng, raw.as_mut_slice());
         let password = Zeroizing::new(hex::encode(raw.as_slice()));
-        // Write the secret before the keyring so a crash never leaves a vault
-        // that nothing can open.
+        // No keyring yet, so a leftover key (e.g. a crash between the two writes)
+        // opens nothing: drop it. Then write the secret before the keyring so a
+        // crash never leaves a vault that nothing can open.
+        let _ = std::fs::remove_file(&key_path);
         write_device_key(&key_path, &password)?;
         if let Err(e) = setup_vault(&password) {
+            // Only reached when no keyring exists, so this key opens nothing yet.
             let _ = std::fs::remove_file(&key_path);
             return Err(e);
         }
@@ -284,7 +293,7 @@ pub fn unlock_with_device_key() -> Result<bool, CafError> {
 fn write_device_key(path: &Path, password: &str) -> Result<(), CafError> {
     use std::io::Write;
     let mut opts = std::fs::OpenOptions::new();
-    opts.write(true).create(true).truncate(true);
+    opts.write(true).create_new(true);
     #[cfg(unix)]
     {
         use std::os::unix::fs::OpenOptionsExt;

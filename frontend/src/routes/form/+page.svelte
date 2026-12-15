@@ -81,7 +81,11 @@
 
   <!-- Stepper Indicator -->
   <Card class="p-5">
-    <Stepper {steps} activeIndex={currentStep} onstepclick={(idx) => (currentStep = idx)} />
+    <Stepper
+      steps={steps.map((s, i) => ({ id: String(i), ...s }))}
+      current={String(currentStep)}
+      onstepclick={(id) => (currentStep = Number(id))}
+    />
   </Card>
 
   <!-- Step Content Card -->
@@ -149,7 +153,7 @@
             <span class="text-[var(--ca-text-secondary)] font-medium">Memory Cache Range (% RAM)</span>
             <span class="font-mono text-[var(--ca-text-muted)]">{memoryThreshold[0]}% — {memoryThreshold[1]}%</span>
           </div>
-          <RangeSlider bind:values={memoryThreshold} min={0} max={100} step={5} />
+          <RangeSlider bind:minVal={memoryThreshold[0]} bind:maxVal={memoryThreshold[1]} min={0} max={100} step={5} />
         </div>
       </div>
     {:else}

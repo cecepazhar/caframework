@@ -32,7 +32,7 @@
     subtitle={'High-fidelity data visualization built using CAUI progress bars, ring gauges, and skeleton loaders.'}
     accent="indigo"
   >
-    {#snippet action()}
+    {#snippet actions()}
       <Button variant="outline" size="sm">Export Dashboard CSV</Button>
     {/snippet}
   </PageHeader>
@@ -58,7 +58,7 @@
             </div>
             <span class="font-mono font-semibold text-[var(--ca-text-primary)]">{bar.value}%</span>
           </div>
-          <ProgressBar {value} max={bar.max} {variant} size="md" />
+          <ProgressBar value={bar.value} max={bar.max} variant={bar.variant} size="md" />
         </div>
       {/each}
     </div>
@@ -75,7 +75,7 @@
       {#each donutData as d}
         <div class="flex flex-col items-center text-center space-y-3">
           <div class="relative">
-            <CircularProgress value={d.value} max={100} size={100} strokeWidth={10} />
+            <CircularProgress value={d.value} size={100} strokeWidth={10} />
             <span class="absolute inset-0 flex items-center justify-center text-lg font-mono font-bold text-[var(--ca-text-primary)]">
               {d.value}%
             </span>
@@ -100,12 +100,12 @@
     </div>
 
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-      <Skeleton className="h-20 rounded-xl" />
-      <Skeleton className="h-20 rounded-xl" />
-      <Skeleton className="h-20 rounded-xl" />
+      <Skeleton class="h-20 rounded-xl" />
+      <Skeleton class="h-20 rounded-xl" />
+      <Skeleton class="h-20 rounded-xl" />
       <div class="sm:col-span-3 w-full space-y-3">
-        <Skeleton className="h-6 w-full" />
-        <Skeleton className="h-6 w-4/5" />
+        <Skeleton class="h-6 w-full" />
+        <Skeleton class="h-6 w-4/5" />
       </div>
     </div>
   </Card>

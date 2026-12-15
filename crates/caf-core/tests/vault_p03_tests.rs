@@ -483,3 +483,36 @@ fn test_reset_vault_removes_device_key() {
     vault::reset_vault().unwrap();
     assert!(!env.dir.join(vault::DEVICE_UNLOCK_FILE).exists());
 }
+
+#[test]
+fn test_device_key_concurrent_first_run_keeps_vault_openable() {
+    let env = TestEnv::new("device_key_concurrent");
+
+    let handles: Vec<_> = (0..6)
+        .map(|_| std::thread::spawn(vault::unlock_with_device_key))
+        .collect();
+    for h in handles {
+        let res = h.join().expect("thread must not panic");
+        assert!(res.expect("every concurrent caller must succeed"));
+    }
+    assert!(env.dir.join(vault::DEVICE_UNLOCK_FILE).exists());
+
+    // The surviving device key must still open the vault after a lock.
+    vault::lock();
+    assert!(vault::unlock_with_device_key().unwrap());
+}
+
+#[test]
+fn test_device_key_recovers_from_stale_key_without_keyring() {
+    let env = TestEnv::new("device_key_stale");
+
+    fs::write(
+        env.dir.join(vault::DEVICE_UNLOCK_FILE),
+        "leftover-from-a-crash",
+    )
+    .unwrap();
+    assert!(vault::unlock_with_device_key().unwrap());
+
+    vault::lock();
+    assert!(vault::unlock_with_device_key().unwrap());
+}

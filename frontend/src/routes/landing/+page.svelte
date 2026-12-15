@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { goto } from '$app/navigation';
   import {
     PageContainer,
     Button,
@@ -56,7 +57,7 @@
       <Button variant="primary" size="lg" class="shadow-lg shadow-indigo-500/20">
         Download Latest Release (.apk / desktop)
       </Button>
-      <Button variant="outline" size="lg" href="/docs">
+      <Button variant="outline" size="lg" onclick={() => goto('/docs')}>
         Read Architecture Docs →
       </Button>
     </div>
@@ -150,6 +151,6 @@
       <p class="text-xs text-[var(--ca-text-muted)]">Everything you need to know about the architecture and licensing.</p>
     </div>
 
-    <Accordion items={faqs} />
+    <Accordion items={faqs.map((f, i) => ({ id: `faq-${i}`, ...f }))} />
   </section>
 </div>

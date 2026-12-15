@@ -93,7 +93,7 @@
     accent="indigo"
   />
 
-  <Breadcrumb items={['Home', 'Blog']} />
+  <Breadcrumb items={[{ label: 'Home' }, { label: 'Blog' }]} />
 
   <!-- Search & Filters -->
   <div class="flex flex-col sm:flex-row gap-3 justify-between items-stretch sm:items-center">
@@ -115,7 +115,7 @@
 
   <!-- Featured Post Hero Card -->
   {#if filtered.find((p) => p.isFeatured) && selectedCat === 'All' && !searchQuery}
-    {@const featured = filtered.find((p) => p.isFeatured)}
+    {@const featured = filtered.find((p) => p.isFeatured)!}
     <Card variant="primary" class="p-6 md:p-8 space-y-4 border-[var(--ca-brand)] shadow-xl relative overflow-hidden">
       <div class="absolute top-0 right-0 p-4">
         <Badge variant="primary" class="text-[10px] font-bold">FEATURED</Badge>

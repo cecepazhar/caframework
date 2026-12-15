@@ -849,7 +849,7 @@
           : format === "csv"
             ? "text/csv"
             : "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
-      const blob = new Blob([bytes], { type: mime });
+      const blob = new Blob([new Uint8Array(bytes)], { type: mime });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
@@ -1216,14 +1216,14 @@
                     ? item.descriptionId
                     : item.descriptionEn}
                 </p>
-                {#if item.lockedReason}
+                {#if item.locked_reason}
                   <p
                     class="text-xs text-amber-600 dark:text-amber-400 mt-1 flex items-center gap-1"
                   >
                     <span class="font-medium"
                       >{t("settings.features.lockedReasonLabel")}:</span
                     >
-                    {item.lockedReason}
+                    {item.locked_reason}
                   </p>
                 {/if}
               </div>
@@ -1430,9 +1430,7 @@
               <h3
                 class="text-xl font-bold text-neutral-900 dark:text-white mt-1"
               >
-                {pro.status?.license?.plan?.toUpperCase() === "LIFETIME"
-                  ? `${APP_CONFIG.name} Pro — Founder Lifetime`
-                  : `${APP_CONFIG.name} Pro Edition`}
+                {APP_CONFIG.name} Pro
               </h3>
               <p class="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
                 Zero-knowledge encrypted cloud synchronization & AI Copilot
@@ -1443,16 +1441,14 @@
               <span
                 class="text-2xl font-black text-neutral-900 dark:text-white"
               >
-                {pro.status?.license?.plan?.toUpperCase() === "LIFETIME"
-                  ? "Lifetime Access"
-                  : "$6.00 / mo"}
+                {pro.status?.license?.currentPeriodEnd
+                  ? formatProDate(pro.status.license.currentPeriodEnd)
+                  : "—"}
               </span>
               <p
                 class="text-[11px] text-emerald-600 dark:text-emerald-400 font-medium"
               >
-                {pro.status?.license?.plan?.toUpperCase() === "LIFETIME"
-                  ? "Never Expires · VIP Founder Tier"
-                  : "Next billing cycle synced"}
+                {pro.status?.license?.tier ?? "pro"}
               </p>
             </div>
           </div>

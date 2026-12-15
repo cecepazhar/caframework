@@ -55,12 +55,12 @@ npm run tauri dev`;
     accent="indigo"
   />
 
-  <Breadcrumb items={['Home', 'Docs']} />
+  <Breadcrumb items={[{ label: 'Home' }, { label: 'Docs' }]} />
 
   <!-- Tabs Navigation -->
   <Card class="p-0 overflow-hidden">
     <div class="p-5 space-y-8">
-      <Tabs {tabs} bind:activeTab />
+      <Tabs items={docsTabs} bind:value={activeTab} />
 
       <!-- Tab Content -->
       {#if activeTab === 'getting-started'}
@@ -98,7 +98,7 @@ npm run tauri dev`;
       {:else}
         <div class="space-y-4">
           <h3 class="text-sm font-bold text-[var(--ca-text-primary)]">Frequently Asked Questions</h3>
-          <Accordion items={faqItems} />
+          <Accordion items={faqItems.map((f, i) => ({ id: `faq-${i}`, ...f }))} />
         </div>
       {/if}
     </div>

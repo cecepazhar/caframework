@@ -41,7 +41,7 @@
     subtitle={'Ecosystem overview, operational telemetries, and node fleet status.'}
     accent="indigo"
   >
-    {#snippet action()}
+    {#snippet actions()}
       <div class="flex items-center gap-2">
         <Button variant="outline" size="sm" onclick={() => (systemLoad = Math.floor(Math.random() * 30) + 50)}>
           Refresh Fleet
@@ -110,7 +110,7 @@
         </div>
       </div>
       <div class="flex flex-col items-center">
-        <CircularProgress value={99.9} max={100} size={70} strokeWidth={6} />
+        <CircularProgress value={99.9} size={70} strokeWidth={6} />
       </div>
     </Card>
 

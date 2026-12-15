@@ -107,7 +107,7 @@
     subtitle={'Entity cards grid featuring badge status, avatar stacks, category filters, and quick action buttons.'}
     accent="indigo"
   >
-    {#snippet action()}
+    {#snippet actions()}
       <Button variant="primary" size="sm">+ New Project</Button>
     {/snippet}
   </PageHeader>
@@ -158,7 +158,7 @@
 
           {#if card.totpCode}
             <div class="pt-1">
-              <TotpBadge code={card.totpCode} label="2FA Auth Key" secondsRemaining={24} />
+              <TotpBadge token={card.totpCode} label="2FA Auth Key" remainingSeconds={24} />
             </div>
           {/if}
         </div>

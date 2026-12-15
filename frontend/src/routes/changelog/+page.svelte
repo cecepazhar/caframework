@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { openExternalUrl } from '$lib/utils/url';
   import {
     PageContainer,
     PageHeader,
@@ -73,14 +74,14 @@
     subtitle={'Chronological audit of new features, performance enhancements, and security updates.'}
     accent="indigo"
   >
-    {#snippet action()}
-      <Button variant="outline" size="sm" href="https://github.com/cecepazhar" target="_blank">
+    {#snippet actions()}
+      <Button variant="outline" size="sm" onclick={() => openExternalUrl('https://github.com/cecepazhar')}>
         GitHub Releases ↗
       </Button>
     {/snippet}
   </PageHeader>
 
-  <Breadcrumb items={['Home', 'Changelog']} />
+  <Breadcrumb items={[{ label: 'Home' }, { label: 'Changelog' }]} />
 
   <!-- Timeline container -->
   <div class="relative pl-6 space-y-8 before:absolute before:left-2 before:top-3 before:bottom-3 before:w-0.5 before:bg-[var(--ca-border)]">
