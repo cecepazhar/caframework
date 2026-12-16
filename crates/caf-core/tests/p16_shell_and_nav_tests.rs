@@ -144,15 +144,24 @@ fn test_p16_3_no_tailwind_template_string_interpolation() {
         return;
     }
 
-    // Verify accent.ts exists and provides literal map
+    // accent.ts maps the product accent to CAUI's data-accent theme and exposes
+    // literal brand-token classes (no per-accent palette classes to interpolate).
     let accent_file = frontend_src.join("lib/accent.ts");
     assert!(
         accent_file.exists(),
         "frontend/src/lib/accent.ts must exist"
     );
     let accent_content = fs::read_to_string(&accent_file).expect("read accent.ts");
-    assert!(accent_content.contains("ACCENT_MAP"));
+    assert!(accent_content.contains("BRAND_THEME"));
     assert!(accent_content.contains("getAppAccent"));
+    assert!(
+        accent_content.contains("dataset.accent"),
+        "accent.ts must set data-accent so CAUI derives --ca-brand"
+    );
+    assert!(
+        accent_content.contains("var(--ca-brand)"),
+        "accent classes must use the CAUI brand token"
+    );
 
     // Check that no file builds dynamic Tailwind prefixes like bg-${ or text-${
     fn check_tailwind_templates(dir: &Path) {
