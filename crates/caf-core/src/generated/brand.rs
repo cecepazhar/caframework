@@ -15,7 +15,7 @@ pub struct BrandInfo {
 pub const BRAND: BrandInfo = BrandInfo {
     developer: "Cecep Saeful Azhar",
     company: "Fathforce",
-    website: "https://www.cecepazhar.com",
+    website: "https://www.fathforce.com",
     email: "hi@cecepazhar.com",
     phone: "+6285220696117",
     support_url: "",

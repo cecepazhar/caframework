@@ -11,6 +11,15 @@ import { t } from '$lib/i18n/index.svelte';
 import { invoke_splashReady, invoke_splashStep } from '$lib/api/generated_bindings';
 import { SPLASH_CONFIG } from '$lib/generated/splash';
 
+// Identitas overlay: sama dengan kartu splash (query Rust dari package_info + app.toml).
+const SPLASH_IDENTITY = {
+  name: 'CAFramework',
+  version: '0.1.1-dev',
+  tagline: 'Base Core Template Engine',
+  by: 'Cecep Azhar - Founder Fathforce Studio',
+  website: 'www.fathforce.com'
+} as const;
+
 type SplashMode = 'window' | 'overlay';
 type BootApi = {
   start: number;
@@ -52,6 +61,13 @@ export async function finishBoot(): Promise<void> {
 
   const cfg = boot.config ?? { mode: 'overlay' as SplashMode, ...SPLASH_CONFIG };
   const windowMode = cfg.mode === 'window';
+  const bootSplash = typeof document !== 'undefined' ? document.getElementById('boot-splash') : null;
+  if (bootSplash) {
+    bootSplash.setAttribute(
+      'aria-label',
+      `Loading ${SPLASH_IDENTITY.name} v${SPLASH_IDENTITY.version} — ${SPLASH_IDENTITY.tagline} — ${SPLASH_IDENTITY.by} — ${SPLASH_IDENTITY.website}`
+    );
+  }
   // Panggilan ke jendela splash dirangkai berurutan supaya teks langkah tidak tertukar.
   let chain: Promise<unknown> = Promise.resolve();
   const step = (key: string, pct: number) => {

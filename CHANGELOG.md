@@ -2,6 +2,14 @@
 
 All notable changes to CAFramework will be documented in this file.
 
+## [0.1.1-dev] - 2026-12-16
+### Fixed
+- Splash: footer kini tepat `Cecep Azhar - Founder Fathforce Studio` (tanpa prefiks `by`/`oleh`), menampilkan `www.fathforce.com`, badge versi dari `package_info()`, dan tagline `Base Core Template Engine`. Animasi ikon (ring bernapas + dua glow) tidak diubah.
+- Overlay `app.html` memakai versi/identitas yang sama; `boot.ts` menetapkan label aksesibel identitas yang sama.
+
+### Changed
+- Versi workspace dan semua carrier dinaikkan dari `0.1.0-dev` ke `0.1.1-dev`.
+
 ## [Unreleased]
 ### Added
 - Splash screen berbentuk kartu bersudut bulat, diatur lewat `[splash]` di app.toml (tampil 3–5 detik, menampilkan versi). Desktop memakai jendela splash terpisah yang transparan, lalu jendela utama tampil maximized. Android dan web memakai overlay dengan kartu yang sama.

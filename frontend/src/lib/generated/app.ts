@@ -9,7 +9,7 @@ export const APP_CONFIG = {
   defaultLocale: "id",
   locales: ["id", "en"],
   platforms: ["linux", "windows", "macos", "android"],
-  caframeworkVersion: "0.1.0",
+  caframeworkVersion: "0.1.1-dev",
   window: {
     width: 1200,
     height: 800,

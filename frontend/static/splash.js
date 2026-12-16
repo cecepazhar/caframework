@@ -26,7 +26,7 @@
   $('tag').textContent = q.get('tagline') || '';
   $('ver').textContent = version ? 'v' + version.replace(/^v/, '') : '';
   var by = q.get('by') || '';
-  $('by').textContent = by ? (id ? 'oleh ' : 'by ') + by : '';
+  $('by').textContent = by; // teks footer ditentukan persis oleh konfigurasi aplikasi
   $('card').setAttribute('aria-label', name + (version ? ' v' + version : ''));
   $('step').textContent = id ? 'Memulai…' : 'Starting…';
 

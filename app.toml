@@ -7,12 +7,12 @@ accent = "indigo"
 default_locale = "id"
 locales = ["id", "en"]
 platforms = ["linux", "windows", "macos", "android"]
-caframework_version = "0.1.0"
+caframework_version = "0.1.1-dev"
 
 [brand]
 developer = "Cecep Saeful Azhar"
 company = "Fathforce"
-website = "https://www.cecepazhar.com"
+website = "https://www.fathforce.com"
 email = "hi@cecepazhar.com"
 phone = "+6285220696117"
 support_url = ""

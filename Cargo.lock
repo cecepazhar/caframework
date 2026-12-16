@@ -573,7 +573,7 @@ dependencies = [
 
 [[package]]
 name = "caf-app"
-version = "0.1.0-dev"
+version = "0.1.1-dev"
 dependencies = [
  "async-trait",
  "caf-core",
@@ -597,7 +597,7 @@ dependencies = [
 
 [[package]]
 name = "caf-cli"
-version = "0.1.0-dev"
+version = "0.1.1-dev"
 dependencies = [
  "caf-core",
  "clap",
@@ -609,7 +609,7 @@ dependencies = [
 
 [[package]]
 name = "caf-core"
-version = "0.1.0-dev"
+version = "0.1.1-dev"
 dependencies = [
  "aes-gcm",
  "argon2",
@@ -649,7 +649,7 @@ dependencies = [
 
 [[package]]
 name = "caf-template"
-version = "0.1.0-dev"
+version = "0.1.1-dev"
 dependencies = [
  "proptest",
  "regex",
@@ -663,7 +663,7 @@ dependencies = [
 
 [[package]]
 name = "caf-xtask"
-version = "0.1.0-dev"
+version = "0.1.1-dev"
 dependencies = [
  "axum",
  "base64 0.23.1",

@@ -37,11 +37,20 @@
     <div id="boot-splash" role="status" aria-live="polite" aria-label="Loading CAFramework"></div>
     <script>
       (function () {
-        // Diisi Rust lewat initialization_script (caf-app/src/splash.rs). Tanpa Tauri (vite dev
-        // di browser) memakai nilai bawaan yang sama dengan [splash] di app.toml.
+        // Diisi Rust lewat initialization_script (caf-app/src/splash.rs): versi berasal dari
+        // package_info(), identitas dari app.toml. Tanpa Tauri (vite dev) pakai nilai bawaan
+        // yang sama persis.
+        var APP_NAME = 'CAFramework';
+        var APP_VERSION = '0.1.1-dev';
+        var SPLASH_TAGLINE = 'Base Core Template Engine';
+        var SPLASH_BY = 'Cecep Azhar - Founder Fathforce Studio';
         var cfg = window.__CAF_SPLASH__ || {
           mode: 'overlay', minMs: 3000, maxMs: 5000, enabled: true, width: 616, height: 396,
-          query: 'mode=overlay&name=' + encodeURIComponent(document.title)
+          query: 'mode=overlay'
+            + '&name=' + encodeURIComponent(APP_NAME)
+            + '&version=' + encodeURIComponent(APP_VERSION)
+            + '&tagline=' + encodeURIComponent(SPLASH_TAGLINE)
+            + '&by=' + encodeURIComponent(SPLASH_BY)
         };
         var splash = document.getElementById('boot-splash');
         var frame = null;

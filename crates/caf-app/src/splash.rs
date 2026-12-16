@@ -13,14 +13,13 @@ use caf_core::generated::splash::SPLASH;
 /// Ruang transparan di sekeliling kartu untuk bayangan CSS (px, per sisi).
 const SHADOW_PAD: u32 = 28;
 
+/// Footer kartu splash (sama persis dengan aplikasi CA lainnya).
+const BY: &str = "Cecep Azhar - Founder Fathforce Studio";
+
 /// Query string untuk splash.html. Nilai di-encode supaya aman di URL.
 pub fn query(app: &tauri::AppHandle, mode: &str) -> String {
     let info = app.package_info();
-    let brand = &caf_core::generated::brand::BRAND;
-    let by = match (brand.developer, brand.company) {
-        (d, "") => d.to_string(),
-        (d, c) => format!("{d} · {c}"),
-    };
+    let by = BY.to_string();
     let pairs = [
         ("name", info.name.clone()),
         ("version", info.version.to_string()),

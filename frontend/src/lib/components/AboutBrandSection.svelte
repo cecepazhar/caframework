@@ -94,7 +94,7 @@
 
     <div class="pt-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-neutral-500">
       <span>{copyrightText}</span>
-      <span class="font-mono">Engine: CAFramework (v0.1.0)</span>
+      <span class="font-mono">Engine: CAFramework (v0.1.1-dev)</span>
     </div>
   </div>
 </div>

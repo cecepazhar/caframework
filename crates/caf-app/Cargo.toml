@@ -41,7 +41,7 @@ builder = ["caf-core/builder"]
 tauri-build = { version = "2", features = [] }
 
 [dependencies]
-caf-core = { path = "../caf-core", version = "=0.1.0-dev" }
+caf-core = { path = "../caf-core", version = "=0.1.1-dev" }
 tauri = { version = "2", features = [] }
 serde.workspace = true
 serde_json.workspace = true

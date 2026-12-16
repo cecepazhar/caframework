@@ -80,6 +80,6 @@ rusqlite = { version = "0.32", features = ["bundled-sqlcipher-vendored-openssl"]
 serde_json.workspace = true
 tempfile = "3.10"
 proptest = "1"
-caf-xtask = { path = "../caf-xtask", version = "=0.1.0-dev" }
+caf-xtask = { path = "../caf-xtask", version = "=0.1.1-dev" }
 axum = "0.8.9"
 

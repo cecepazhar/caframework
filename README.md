@@ -4,7 +4,7 @@ Starter template aplikasi desktop (Linux, macOS, Windows) dan mobile (Android) y
 
 CAFramework bersifat **generik**. Aplikasi baru (keuangan, kantor, inventori, catatan, dan lainnya) dibuat dari satu berkas `app.toml`, jadi framework ini dirancang untuk diduplikasi ke banyak produk.
 
-> **Status: pra-rilis (`v0.1.0-dev`).** Jangan menganggap sebuah fitur sudah siap produksi sebelum [`STATUS.md`](STATUS.md) menyatakannya terverifikasi.
+> **Status: pra-rilis (`v0.1.1-dev`).** Jangan menganggap sebuah fitur sudah siap produksi sebelum [`STATUS.md`](STATUS.md) menyatakannya terverifikasi.
 
 ---
 

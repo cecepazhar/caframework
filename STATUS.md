@@ -1,4 +1,4 @@
-# CAFramework — Status (v0.1.0-dev)
+# CAFramework — Status (v0.1.1-dev)
 
 **Terakhir diperbarui:** 16 November 2026 (menyesuaikan dengan validasi kode 4 Oktober 2026).
 
