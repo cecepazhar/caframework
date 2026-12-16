@@ -40,7 +40,7 @@
   const planLabel = $derived(profile.plan === 'free' ? t('profileMenu.planFree') : t('profileMenu.planPro'));
 
   const itemBase = 'w-full flex items-center gap-3 px-3 py-2 text-left transition-colors';
-  const itemClass = `${itemBase} text-neutral-700 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-800/60`;
+  const itemClass = `${itemBase} text-[var(--ca-text-secondary)] hover:bg-[var(--ca-surface-elevated)]`;
 </script>
 
 <svelte:window
@@ -55,23 +55,23 @@
     <div
       role="menu"
       aria-label={t('profileMenu.account')}
-      class="absolute z-50 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#141414] shadow-2xl overflow-hidden text-sm {collapsed ? 'left-full bottom-0 ml-3 w-60' : 'bottom-full left-0 right-0 mb-2'}"
+      class="absolute z-50 rounded-xl border border-[var(--ca-border)] bg-[var(--ca-surface)] shadow-2xl overflow-hidden text-sm {collapsed ? 'left-full bottom-0 ml-3 w-60' : 'bottom-full left-0 right-0 mb-2'}"
     >
       <button
         type="button"
         role="menuitem"
         onclick={() => run(() => goto('/settings?tab=profile'))}
-        class="w-full flex items-center gap-3 px-3 py-3 text-left hover:bg-neutral-50 dark:hover:bg-neutral-800/50 transition-colors"
+        class="w-full flex items-center gap-3 px-3 py-3 text-left hover:bg-[var(--ca-surface-elevated)] transition-colors"
         title={t('profileMenu.editProfile')}
       >
         <ProfileAvatar avatar={profile.avatar} name={profile.name} size={36} pro={profile.plan === 'pro'} />
         <span class="min-w-0">
-          <span class="block font-semibold text-neutral-900 dark:text-white truncate">{profile.name}</span>
-          <span class="block text-xs text-neutral-500 dark:text-neutral-400">{planLabel}</span>
+          <span class="block font-semibold text-[var(--ca-text-primary)] truncate">{profile.name}</span>
+          <span class="block text-xs text-[var(--ca-text-muted)]">{planLabel}</span>
         </span>
       </button>
 
-      <div class="border-t border-neutral-100 dark:border-neutral-800 py-1">
+      <div class="border-t border-[var(--ca-border)] py-1">
         <button type="button" role="menuitem" onclick={() => run(() => goto('/settings'))} class={itemClass}>
           <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 2.8l7.8 4.6v9.2L12 21.2l-7.8-4.6V7.4z" /><circle cx="12" cy="12" r="3" stroke-width="1.8" /></svg>
           {t('nav.settings')}
@@ -91,7 +91,7 @@
       </div>
 
       {#if onLock}
-      <div class="border-t border-neutral-100 dark:border-neutral-800 py-1">
+      <div class="border-t border-[var(--ca-border)] py-1">
         <button type="button" role="menuitem" onclick={() => run(() => onLock?.())} class={itemClass}>
           <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" stroke-width="1.8" /><path stroke-linecap="round" stroke-width="1.8" d="M8 11V7a4 4 0 018 0v4M12 15v2" /></svg>
           {t('profileMenu.lockScreen')}
@@ -99,12 +99,12 @@
       </div>
       {/if}
 
-      <div class="border-t border-neutral-100 dark:border-neutral-800 py-1">
+      <div class="border-t border-[var(--ca-border)] py-1">
         <button
           type="button"
           role="menuitem"
           onclick={() => run(onSignOut)}
-          class="{itemBase} text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/30"
+          class="{itemBase} text-[var(--ca-danger)] hover:bg-[var(--ca-danger)]/90"
         >
           <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 4h3a2 2 0 012 2v12a2 2 0 01-2 2h-3M10 16l-4-4 4-4M6 12h10" /></svg>
           {t('profileMenu.signOut')}
@@ -119,24 +119,24 @@
     aria-haspopup="menu"
     aria-expanded={open}
     title={collapsed ? `${profile.name} · ${planLabel}` : t('profileMenu.accountMenu')}
-    class="w-full flex items-center rounded-xl border transition-colors {collapsed ? 'justify-center p-1.5 border-transparent' : 'gap-2.5 p-2 border-neutral-200 dark:border-neutral-800'} {open ? 'bg-neutral-100 dark:bg-neutral-800/70' : 'hover:bg-neutral-100 dark:hover:bg-neutral-900'}"
+    class="w-full flex items-center rounded-xl border transition-colors {collapsed ? 'justify-center p-1.5 border-transparent' : 'gap-2.5 p-2 border-[var(--ca-border)]'} {open ? 'bg-[var(--ca-surface-elevated)]' : 'hover:bg-[var(--ca-surface-elevated)]'}"
   >
     <span class="relative shrink-0">
       <ProfileAvatar avatar={profile.avatar} name={profile.name} size={collapsed ? 30 : 34} pro={profile.plan === 'pro'} />
       <!-- Vault is unlocked whenever this menu is visible. -->
-      <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-white dark:ring-[#0e0e0e]"></span>
+      <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-[var(--ca-success)] ring-2 ring-white ring-[var(--ca-border)]"></span>
     </span>
     {#if !collapsed}
       <span class="min-w-0 flex-1 text-left">
         <span class="flex items-center gap-1.5">
-          <span class="text-[13px] font-semibold text-neutral-900 dark:text-white truncate">{profile.name}</span>
-          <span class="shrink-0 px-1.5 py-px rounded border border-neutral-300 dark:border-neutral-700 text-[9px] font-semibold tracking-wider text-neutral-500 dark:text-neutral-400">
+          <span class="text-[13px] font-semibold text-[var(--ca-text-primary)] truncate">{profile.name}</span>
+          <span class="shrink-0 px-1.5 py-px rounded border border-[var(--ca-border)] text-[9px] font-semibold tracking-wider text-[var(--ca-text-muted)]">
             {planLabel.toUpperCase()}
           </span>
         </span>
-        <span class="block text-[11px] font-mono text-neutral-500 dark:text-neutral-400 truncate">Local Encryption</span>
+        <span class="block text-[11px] font-mono text-[var(--ca-text-muted)] truncate">Local Encryption</span>
       </span>
-      <svg class="w-4 h-4 shrink-0 text-neutral-400 transition-transform {open ? '-rotate-90' : ''}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+      <svg class="w-4 h-4 shrink-0 text-[var(--ca-text-muted)] transition-transform {open ? '-rotate-90' : ''}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
     {/if}
   </button>
 </div>

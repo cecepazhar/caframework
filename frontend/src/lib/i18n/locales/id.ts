@@ -1,9 +1,12 @@
 import type { Dictionary } from './en';
+import tplId from './templates.id';
+
 
 // Typed against `Dictionary` (English's shape): a key missing here is a compile error, so this
 // file can never silently fall behind `en.ts` — see the comment there for how to add another
 // language.
 const id: Dictionary = {
+  tpl: tplId,
   boot: {
     prefs: 'Memuat preferensi…',
     fonts: 'Memuat font…',

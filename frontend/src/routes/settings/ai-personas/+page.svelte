@@ -11,12 +11,12 @@
     aiDeletePersona
   } from '$lib/api/aiRouting';
 
-  const CARD = 'bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-lg p-6 shadow-sm dark:shadow-none text-neutral-900 dark:text-white';
-  const SUBCARD = 'border border-neutral-200 dark:border-neutral-800 rounded-lg p-5 bg-neutral-50 dark:bg-neutral-950';
-  const MUTED = 'text-neutral-500 dark:text-neutral-400';
-  const INPUT = 'w-full px-3 py-2 text-sm rounded-md border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-neutral-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500';
-  const TEXTAREA = 'w-full px-3 py-2 text-sm font-mono rounded-md border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-neutral-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500';
-  const LABEL = 'block text-xs font-semibold uppercase tracking-wider text-neutral-700 dark:text-neutral-300 mb-1';
+  const CARD = 'bg-[var(--ca-surface)] border border-[var(--ca-border)] rounded-lg p-6 shadow-sm dark:shadow-none text-[var(--ca-text-primary)]';
+  const SUBCARD = 'border border-[var(--ca-border)] rounded-lg p-5 bg-[var(--ca-surface-elevated)]';
+  const MUTED = 'text-[var(--ca-text-muted)]';
+  const INPUT = 'w-full px-3 py-2 text-sm rounded-md border border-[var(--ca-border)] bg-[var(--ca-surface)] text-[var(--ca-text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--ca-brand)]';
+  const TEXTAREA = 'w-full px-3 py-2 text-sm font-mono rounded-md border border-[var(--ca-border)] bg-[var(--ca-surface)] text-[var(--ca-text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--ca-brand)]';
+  const LABEL = 'block text-xs font-semibold uppercase tracking-wider text-[var(--ca-text-secondary)] mb-1';
 
   let personas = $state<SystemPersona[]>([]);
   let loading = $state(true);
@@ -155,7 +155,7 @@
 
   {#if loading}
     <div class="{CARD} flex items-center justify-center py-12 text-sm {MUTED}">
-      <svg class="w-5 h-5 animate-spin mr-3 text-sky-500" fill="none" viewBox="0 0 24 24">
+      <svg class="w-5 h-5 animate-spin mr-3 text-[var(--ca-brand)]" fill="none" viewBox="0 0 24 24">
         <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
         <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
       </svg>
@@ -165,14 +165,14 @@
     <div class="{CARD} space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 class="text-base font-semibold text-neutral-900 dark:text-white">Active System Personas</h2>
+          <h2 class="text-base font-semibold text-[var(--ca-text-primary)]">Active System Personas</h2>
           <p class="{MUTED} text-xs mt-0.5">
             Stage 1 of Prompt Assembly. Personas define LLM tone, safety guardrails, and role expectations.
           </p>
         </div>
         <button
           onclick={openAddPersona}
-          class="px-3.5 py-1.5 text-xs font-semibold rounded-md bg-indigo-600 hover:bg-indigo-500 text-white shadow-sm transition-colors flex items-center gap-1.5 self-start sm:self-auto"
+          class="px-3.5 py-1.5 text-xs font-semibold rounded-md bg-[var(--ca-brand)] hover:bg-[var(--ca-brand)]/90 text-[var(--ca-brand-contrast)] shadow-sm transition-colors flex items-center gap-1.5 self-start sm:self-auto"
         >
           <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
@@ -187,10 +187,10 @@
             <div class="space-y-3">
               <div class="flex items-start justify-between gap-2">
                 <div>
-                  <h3 class="text-sm font-semibold text-neutral-900 dark:text-white flex items-center gap-2">
+                  <h3 class="text-sm font-semibold text-[var(--ca-text-primary)] flex items-center gap-2">
                     {p.title}
                     {#if p.is_global_default}
-                      <span class="px-2 py-0.5 text-[10px] font-bold rounded bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                      <span class="px-2 py-0.5 text-[10px] font-bold rounded bg-[var(--ca-success)]/10 text-[var(--ca-success)] border border-[var(--ca-success)]/20">
                         GLOBAL DEFAULT
                       </span>
                     {/if}
@@ -203,10 +203,10 @@
 
               <!-- System prompt preview -->
               <div class="space-y-1">
-                <span class="text-[10px] font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
+                <span class="text-[10px] font-semibold uppercase tracking-wider text-[var(--ca-text-muted)]">
                   Base System Prompt
                 </span>
-                <p class="text-xs font-mono bg-white dark:bg-neutral-900 p-2.5 rounded border border-neutral-200 dark:border-neutral-800 line-clamp-3 text-neutral-800 dark:text-neutral-200">
+                <p class="text-xs font-mono bg-[var(--ca-surface)] p-2.5 rounded border border-[var(--ca-border)] line-clamp-3 text-[var(--ca-text-primary)]">
                   {p.system_prompt}
                 </p>
               </div>
@@ -214,13 +214,13 @@
               <!-- Rules preview -->
               {#if p.custom_rules && p.custom_rules.length > 0}
                 <div class="space-y-1">
-                  <span class="text-[10px] font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
+                  <span class="text-[10px] font-semibold uppercase tracking-wider text-[var(--ca-text-muted)]">
                     Rules ({p.custom_rules.length})
                   </span>
                   <ul class="text-xs space-y-1">
                     {#each p.custom_rules as rule}
-                      <li class="flex items-start gap-1.5 text-neutral-700 dark:text-neutral-300">
-                        <span class="text-indigo-500 font-bold">•</span>
+                      <li class="flex items-start gap-1.5 text-[var(--ca-text-secondary)]">
+                        <span class="text-[var(--ca-brand)] font-bold">•</span>
                         <span>{rule}</span>
                       </li>
                     {/each}
@@ -229,18 +229,18 @@
               {/if}
             </div>
 
-            <div class="flex items-center justify-between pt-3 border-t border-neutral-200 dark:border-neutral-800 text-xs">
+            <div class="flex items-center justify-between pt-3 border-t border-[var(--ca-border)] text-xs">
               <div class="flex gap-2">
                 <button
                   onclick={() => openEditPersona(p)}
-                  class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium"
+                  class="text-[var(--ca-brand)] hover:underline font-medium"
                 >
                   Edit
                 </button>
                 {#if !p.is_global_default}
                   <button
                     onclick={() => handleSetDefault(p)}
-                    class="text-emerald-600 dark:text-emerald-400 hover:underline font-medium"
+                    class="text-[var(--ca-success)] hover:underline font-medium"
                   >
                     Set as Default
                   </button>
@@ -249,7 +249,7 @@
               {#if !p.is_global_default}
                 <button
                   onclick={() => handleDeletePersona(p)}
-                  class="text-rose-600 dark:text-rose-400 hover:underline font-medium"
+                  class="text-[var(--ca-danger)] hover:underline font-medium"
                 >
                   Delete
                 </button>
@@ -265,14 +265,14 @@
 <!-- Modal: Add / Edit Persona -->
 {#if showModal}
   <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-    <div class="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-lg p-6 max-w-xl w-full max-h-[90vh] overflow-y-auto shadow-xl space-y-4 text-neutral-900 dark:text-white">
+    <div class="bg-[var(--ca-surface)] border border-[var(--ca-border)] rounded-lg p-6 max-w-xl w-full max-h-[90vh] overflow-y-auto shadow-xl space-y-4 text-[var(--ca-text-primary)]">
       <div class="flex items-center justify-between">
         <h3 class="text-base font-semibold">
           {editingId ? 'Edit Persona' : 'Create New System Persona'}
         </h3>
         <button
           onclick={() => (showModal = false)}
-          class="text-neutral-400 hover:text-neutral-600 dark:hover:text-neutral-200 text-lg font-bold"
+          class="text-[var(--ca-text-muted)] hover:text-[var(--ca-text-secondary)] text-lg font-bold"
         >
           &times;
         </button>
@@ -298,12 +298,12 @@
           <label class={LABEL}>Custom Guardrail Rules</label>
           <div class="space-y-2 mb-2">
             {#each formRules as rule, i}
-              <div class="flex items-center gap-2 bg-neutral-100 dark:bg-neutral-800 px-2 py-1.5 rounded">
-                <span class="flex-1 text-neutral-800 dark:text-neutral-200">{rule}</span>
+              <div class="flex items-center gap-2 bg-[var(--ca-surface-elevated)] px-2 py-1.5 rounded">
+                <span class="flex-1 text-[var(--ca-text-primary)]">{rule}</span>
                 <button
                   type="button"
                   onclick={() => removeRule(i)}
-                  class="text-rose-500 hover:text-rose-700 font-bold"
+                  class="text-[var(--ca-danger)] hover:text-[var(--ca-danger)] font-bold"
                 >
                   &times;
                 </button>
@@ -321,7 +321,7 @@
             <button
               type="button"
               onclick={addRule}
-              class="px-3 py-1 bg-neutral-200 dark:bg-neutral-800 hover:bg-neutral-300 dark:hover:bg-neutral-700 font-semibold rounded"
+              class="px-3 py-1 bg-[var(--ca-surface-subtle)] hover:bg-[var(--ca-surface-subtle)] font-semibold rounded"
             >
               Add
             </button>
@@ -338,25 +338,25 @@
             type="checkbox"
             id="persona-default"
             bind:checked={formIsDefault}
-            class="rounded border-neutral-300 dark:border-neutral-700 text-indigo-600 focus:ring-indigo-500"
+            class="rounded border-[var(--ca-border)] text-[var(--ca-brand)] focus:ring-[var(--ca-brand)]"
           />
-          <label for="persona-default" class="text-xs text-neutral-700 dark:text-neutral-300 font-medium">
+          <label for="persona-default" class="text-xs text-[var(--ca-text-secondary)] font-medium">
             Make this persona the Global Default
           </label>
         </div>
       </div>
 
-      <div class="flex justify-end gap-3 pt-3 border-t border-neutral-200 dark:border-neutral-800">
+      <div class="flex justify-end gap-3 pt-3 border-t border-[var(--ca-border)]">
         <button
           onclick={() => (showModal = false)}
-          class="px-4 py-2 text-xs font-medium rounded-md border border-neutral-300 dark:border-neutral-700 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
+          class="px-4 py-2 text-xs font-medium rounded-md border border-[var(--ca-border)] text-[var(--ca-text-secondary)] hover:bg-[var(--ca-surface-elevated)] transition-colors"
         >
           Cancel
         </button>
         <button
           onclick={handleSavePersona}
           disabled={saving}
-          class="px-4 py-2 text-xs font-semibold rounded-md bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white transition-colors"
+          class="px-4 py-2 text-xs font-semibold rounded-md bg-[var(--ca-brand)] hover:bg-[var(--ca-brand)]/90 disabled:opacity-50 text-[var(--ca-brand-contrast)] transition-colors"
         >
           {saving ? 'Saving...' : 'Save Persona'}
         </button>

@@ -27,9 +27,9 @@
   let notice = $state('');
 
   const INPUT =
-    'w-full px-3 py-2.5 bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-800 rounded-lg text-sm text-neutral-900 dark:text-white placeholder-neutral-400 dark:placeholder-neutral-600 focus:outline-none focus:border-sky-500 transition-colors';
-  const LABEL = 'block text-xs font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400 mb-1.5';
-  const LINK = 'text-sky-600 dark:text-sky-400 hover:underline font-medium';
+    'w-full px-3 py-2.5 bg-[var(--ca-surface)] border border-[var(--ca-border)] rounded-lg text-sm text-[var(--ca-text-primary)] placeholder-[var(--ca-text-muted)] focus:outline-none focus:border-[var(--ca-brand)] transition-colors';
+  const LABEL = 'block text-xs font-semibold uppercase tracking-wider text-[var(--ca-text-muted)] mb-1.5';
+  const LINK = 'text-[var(--ca-brand)] hover:underline font-medium';
 
   function switchMode(next: Mode) {
     mode = next;
@@ -107,16 +107,16 @@
 
 <div class="space-y-4">
   <div class="text-center space-y-1">
-    <h3 class="text-base font-bold text-neutral-900 dark:text-white">
+    <h3 class="text-base font-bold text-[var(--ca-text-primary)]">
       {mode === 'register' ? t('pro.login.registerTitle') : mode === 'forgot' ? t('pro.login.forgotTitle') : mode === 'checkEmail' ? t('pro.login.checkEmailTitle') : t('pro.login.title')}
     </h3>
-    <p class="text-xs text-neutral-500 dark:text-neutral-400">
+    <p class="text-xs text-[var(--ca-text-muted)]">
       {mode === 'checkEmail' ? t('pro.login.checkEmailBody', { email }) : t('pro.login.separateNote')}
     </p>
   </div>
 
   {#if error}
-    <div class="p-3 text-xs rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-700 dark:text-rose-400 space-y-1.5" role="alert">
+    <div class="p-3 text-xs rounded-lg bg-[var(--ca-danger)]/10 border border-[var(--ca-danger)]/30 text-[var(--ca-danger)] space-y-1.5" role="alert">
       <p>{error}</p>
       {#if errorCode === 'EMAIL_NOT_VERIFIED'}
         <button type="button" class={LINK} disabled={busy} onclick={resendVerification}>{t('pro.login.resendVerification')}</button>
@@ -126,7 +126,7 @@
     </div>
   {/if}
   {#if notice}
-    <div class="p-3 text-xs rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-400" role="status">{notice}</div>
+    <div class="p-3 text-xs rounded-lg bg-[var(--ca-success)]/10 border border-[var(--ca-success)]/30 text-[var(--ca-success)]" role="status">{notice}</div>
   {/if}
 
   {#if mode === 'checkEmail'}
@@ -162,7 +162,7 @@
       <button
         type="submit"
         disabled={busy}
-        class="w-full py-2.5 bg-sky-600 hover:bg-sky-500 disabled:opacity-50 text-white font-medium rounded-lg shadow-sm transition-colors text-sm"
+        class="w-full py-2.5 bg-[var(--ca-brand)] hover:bg-[var(--ca-brand)]/90 disabled:opacity-50 text-[var(--ca-brand-contrast)] font-medium rounded-lg shadow-sm transition-colors text-sm"
       >
         {#if busy}
           {t('pro.login.working')}

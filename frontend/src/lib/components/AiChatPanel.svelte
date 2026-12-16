@@ -178,9 +178,9 @@
   <div class="fixed bottom-4 right-4 z-50 animate-in fade-in duration-150">
     <button
       onclick={() => (isMinimized = false)}
-      class="flex items-center gap-2 px-3.5 py-2 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white shadow-xl shadow-indigo-600/30 font-medium text-xs border border-indigo-400/30 transition-transform hover:scale-105 cursor-pointer"
+      class="flex items-center gap-2 px-3.5 py-2 rounded-full bg-[var(--ca-brand)] hover:bg-[var(--ca-brand)]/90 text-[var(--ca-brand-contrast)] shadow-xl shadow-[color:var(--ca-brand)]/30 font-medium text-xs border border-[var(--ca-brand)]/30 transition-transform hover:scale-105 cursor-pointer"
     >
-      <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+      <span class="w-2 h-2 rounded-full bg-[var(--ca-success)] animate-pulse"></span>
       <span>Asisten AI Aktif</span>
       <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7" />
@@ -190,15 +190,15 @@
 {:else}
   <!-- Floating Smart Card Overlay in bottom right -->
   <aside
-    class="fixed z-50 flex flex-col bg-neutral-900/95 backdrop-blur-xl border border-neutral-700/80 rounded-2xl shadow-2xl shadow-black/80 overflow-hidden transition-all duration-200 {isFullHeight
+    class="fixed z-50 flex flex-col bg-black/95 backdrop-blur-xl border border-[var(--ca-border-strong)]/80 rounded-2xl shadow-2xl shadow-black/80 overflow-hidden transition-all duration-200 {isFullHeight
       ? 'top-[calc(3.5rem+env(safe-area-inset-top,0px))] bottom-3 right-3 w-[420px]'
       : 'bottom-4 right-4 w-[390px] h-[520px] max-h-[calc(100vh-4.5rem-env(safe-area-inset-top,0px))]'}"
     aria-label={"Asisten AI CAFramework"}
   >
     <!-- Header -->
-    <header class="px-4 py-3 border-b border-neutral-800/80 bg-neutral-950/60 flex items-center justify-between select-none shrink-0">
+    <header class="px-4 py-3 border-b border-[var(--ca-border-strong)]/80 bg-black/60 flex items-center justify-between select-none shrink-0">
       <div class="flex items-center gap-2 min-w-0">
-        <div class="w-2.5 h-2.5 rounded-full bg-indigo-500 shadow-sm shadow-indigo-500/50 shrink-0"></div>
+        <div class="w-2.5 h-2.5 rounded-full bg-[var(--ca-brand)] shadow-sm shadow-[color:var(--ca-brand)]/50 shrink-0"></div>
         <div class="min-w-0">
           <h3 class="text-xs font-bold text-white tracking-wide truncate">Asisten AI Copilot</h3>
         </div>
@@ -209,7 +209,7 @@
         <button
           type="button"
           onclick={() => (showConfirmClear = true)}
-          class="p-1 text-neutral-400 hover:text-amber-400 rounded-lg hover:bg-neutral-800 transition-colors"
+          class="p-1 text-[var(--ca-text-muted)] hover:text-[var(--ca-warning)] rounded-lg hover:opacity-90 transition-colors"
           title={"Bersihkan riwayat percakapan"}
           aria-label={"Bersihkan Chat"}
         >
@@ -222,7 +222,7 @@
         <button
           type="button"
           onclick={() => (isMinimized = true)}
-          class="p-1 text-neutral-400 hover:text-white rounded-lg hover:bg-neutral-800 transition-colors"
+          class="p-1 text-[var(--ca-text-muted)] hover:text-white rounded-lg hover:opacity-90 transition-colors"
           title={"Kecilkan ke pojok"}
           aria-label={"Kecilkan"}
         >
@@ -235,7 +235,7 @@
         <button
           type="button"
           onclick={() => (isFullHeight = !isFullHeight)}
-          class="p-1 text-neutral-400 hover:text-white rounded-lg hover:bg-neutral-800 transition-colors"
+          class="p-1 text-[var(--ca-text-muted)] hover:text-white rounded-lg hover:opacity-90 transition-colors"
           title={isFullHeight ? "Mode Kartu Mengambang" : "Mode Layar Penuh"}
           aria-label={"Ubah Ukuran"}
         >
@@ -252,7 +252,7 @@
         <button
           type="button"
           onclick={onClose}
-          class="p-1 text-neutral-400 hover:text-rose-400 rounded-lg hover:bg-neutral-800 transition-colors"
+          class="p-1 text-[var(--ca-text-muted)] hover:text-[var(--ca-danger)] rounded-lg hover:opacity-90 transition-colors"
           title={"Tutup Panel AI"}
           aria-label={"Tutup"}
         >
@@ -265,21 +265,21 @@
 
     <!-- Clear Chat Confirmation Overlay -->
     {#if showConfirmClear}
-      <div class="p-4 bg-amber-500/10 border-b border-amber-500/20 text-xs animate-in fade-in duration-150">
-        <p class="font-semibold text-amber-300 mb-1">Bersihkan riwayat percakapan?</p>
-        <p class="text-neutral-400 mb-3 text-[11px]">Tindakan ini akan mengosongkan seluruh pesan chat saat ini.</p>
+      <div class="p-4 bg-[var(--ca-warning)]/10 border-b border-[var(--ca-warning)]/20 text-xs animate-in fade-in duration-150">
+        <p class="font-semibold text-[var(--ca-warning)] mb-1">Bersihkan riwayat percakapan?</p>
+        <p class="text-[var(--ca-text-muted)] mb-3 text-[11px]">Tindakan ini akan mengosongkan seluruh pesan chat saat ini.</p>
         <div class="flex justify-end gap-2">
           <button
             type="button"
             onclick={() => (showConfirmClear = false)}
-            class="px-2.5 py-1 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-300 text-xs transition-colors"
+            class="px-2.5 py-1 rounded-lg bg-[var(--ca-text-primary)] hover:opacity-90 text-[var(--ca-text-muted)] text-xs transition-colors"
           >
             Batal
           </button>
           <button
             type="button"
             onclick={confirmClearChat}
-            class="px-2.5 py-1 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-xs font-semibold transition-colors"
+            class="px-2.5 py-1 rounded-lg bg-[var(--ca-warning)] hover:bg-[var(--ca-warning)]/90 text-white text-xs font-semibold transition-colors"
           >
             Ya, Bersihkan
           </button>
@@ -293,8 +293,8 @@
         <div class="flex flex-col {msg.role === 'user' ? 'items-end' : 'items-start'}">
           <div
             class="max-w-[88%] rounded-2xl px-3.5 py-2.5 {msg.role === 'user'
-              ? 'bg-indigo-600 text-white rounded-br-none shadow-md shadow-indigo-600/20'
-              : 'bg-neutral-800/90 text-neutral-200 rounded-bl-none border border-neutral-700/60'}"
+              ? 'bg-[var(--ca-brand)] text-[var(--ca-brand-contrast)] rounded-br-none shadow-md shadow-[color:var(--ca-brand)]/20'
+              : 'bg-black/90 text-white rounded-bl-none border border-[var(--ca-border-strong)]/60'}"
           >
             {cleanMessageContent(msg.content)}
           </div>
@@ -303,13 +303,13 @@
 
       <!-- Proposed Steps Section -->
       {#if proposedSteps.length > 0}
-        <div class="p-3 bg-neutral-950/80 border border-neutral-700/80 rounded-xl space-y-2 mt-2">
-          <div class="flex items-center justify-between text-[11px] font-semibold text-neutral-300">
+        <div class="p-3 bg-black/80 border border-[var(--ca-border-strong)]/80 rounded-xl space-y-2 mt-2">
+          <div class="flex items-center justify-between text-[11px] font-semibold text-[var(--ca-text-muted)]">
             <span>Rencana Tindakan ({proposedSteps.length} langkah)</span>
             <button
               onclick={executeAll}
               disabled={isExecuting}
-              class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white text-xs font-bold transition-all shadow-sm"
+              class="px-2.5 py-1 rounded-lg bg-[var(--ca-brand)] hover:bg-[var(--ca-brand)]/90 disabled:opacity-50 text-[var(--ca-brand-contrast)] text-xs font-bold transition-all shadow-sm"
             >
               {isExecuting ? 'Menjalankan...' : 'Jalankan Semua'}
             </button>
@@ -317,19 +317,19 @@
 
           <div class="space-y-1.5">
             {#each proposedSteps as step, i}
-              <div class="flex items-start gap-2 p-2 rounded-lg bg-neutral-900 border border-neutral-800 text-[11px]">
+              <div class="flex items-start gap-2 p-2 rounded-lg bg-[var(--ca-text-primary)] border border-[var(--ca-border-strong)] text-[11px]">
                 <input
                   type="checkbox"
                   bind:checked={acceptedSteps[i]}
-                  class="mt-0.5 rounded border-neutral-700 text-indigo-600 focus:ring-0"
+                  class="mt-0.5 rounded border-[var(--ca-border-strong)] text-[var(--ca-brand)] focus:ring-0"
                 />
                 <div class="flex-1 min-w-0">
-                  <div class="font-medium text-neutral-200">{step.title}</div>
+                  <div class="font-medium text-[var(--ca-text-muted)]">{step.title}</div>
                   {#if step.description}
-                    <div class="text-neutral-400 text-[10px]">{step.description}</div>
+                    <div class="text-[var(--ca-text-muted)] text-[10px]">{step.description}</div>
                   {/if}
                   {#if runs[i]?.output}
-                    <div class="mt-1 text-[10px] text-emerald-400 font-mono bg-neutral-950 p-1 rounded">
+                    <div class="mt-1 text-[10px] text-[var(--ca-success)] font-mono bg-[var(--ca-text-primary)] p-1 rounded">
                       {runs[i].output}
                     </div>
                   {/if}
@@ -342,21 +342,21 @@
 
       <!-- AI Disabled Warning -->
       {#if aiDisabledWarning}
-        <div class="p-3.5 rounded-xl bg-indigo-500/10 border border-indigo-500/30 flex flex-col gap-2">
-          <div class="flex items-center gap-2 text-indigo-400 font-semibold text-xs">
+        <div class="p-3.5 rounded-xl bg-[var(--ca-brand)]/10 border border-[var(--ca-brand)]/30 flex flex-col gap-2">
+          <div class="flex items-center gap-2 text-[var(--ca-brand)] font-semibold text-xs">
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
             </svg>
             <span>Konfigurasi AI Provider</span>
           </div>
-          <p class="text-[11px] text-neutral-400">Pilih mode "BYO" dan masukkan API Key / URL endpoint AI Anda.</p>
+          <p class="text-[11px] text-[var(--ca-text-muted)]">Pilih mode "BYO" dan masukkan API Key / URL endpoint AI Anda.</p>
           <button
             type="button"
             onclick={() => {
               onClose();
               goto('/settings?tab=ai');
             }}
-            class="w-full py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs shadow-md shadow-indigo-600/20 transition-all text-center"
+            class="w-full py-2 rounded-lg bg-[var(--ca-brand)] hover:bg-[var(--ca-brand)]/90 text-[var(--ca-brand-contrast)] font-semibold text-xs shadow-md shadow-[color:var(--ca-brand)]/20 transition-all text-center"
           >
             Buka Pengaturan AI
           </button>
@@ -364,8 +364,8 @@
       {/if}
 
       {#if isSending}
-        <div class="flex items-center gap-2 text-neutral-400 text-xs py-2">
-          <svg class="w-3.5 h-3.5 animate-spin text-indigo-400" fill="none" viewBox="0 0 24 24">
+        <div class="flex items-center gap-2 text-[var(--ca-text-muted)] text-xs py-2">
+          <svg class="w-3.5 h-3.5 animate-spin text-[var(--ca-brand)]" fill="none" viewBox="0 0 24 24">
             <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
             <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
           </svg>
@@ -375,7 +375,7 @@
     </div>
 
     <!-- Input Composer -->
-    <div class="p-3 border-t border-neutral-800/80 bg-neutral-950/80 shrink-0">
+    <div class="p-3 border-t border-[var(--ca-border-strong)]/80 bg-black/80 shrink-0">
       <form
         onsubmit={(e) => {
           e.preventDefault();
@@ -387,12 +387,12 @@
           type="text"
           bind:value={draft}
           placeholder={"Tanyakan sesuatu atau berikan perintah..."}
-          class="flex-1 px-3.5 py-2 bg-neutral-900 border border-neutral-700/70 rounded-xl text-xs text-white placeholder-neutral-500 focus:outline-none focus:border-indigo-500 transition-colors"
+          class="flex-1 px-3.5 py-2 bg-[var(--ca-text-primary)] border border-[var(--ca-border-strong)]/70 rounded-xl text-xs text-[var(--ca-canvas)] placeholder-[var(--ca-text-muted)] focus:outline-none focus:border-[var(--ca-brand)] transition-colors"
         />
         <button
           type="submit"
           disabled={isSending || !draft.trim()}
-          class="px-3.5 py-2 bg-indigo-600 hover:bg-indigo-500 disabled:opacity-40 text-white text-xs font-semibold rounded-xl transition-all shadow-md shadow-indigo-600/20 shrink-0"
+          class="px-3.5 py-2 bg-[var(--ca-brand)] hover:bg-[var(--ca-brand)]/90 disabled:opacity-40 text-[var(--ca-brand-contrast)] text-xs font-semibold rounded-xl transition-all shadow-md shadow-[color:var(--ca-brand)]/20 shrink-0"
         >
           Kirim
         </button>

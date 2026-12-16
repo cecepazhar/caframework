@@ -169,11 +169,11 @@
     }}
   >
     <div
-      class="w-full max-w-xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150"
+      class="w-full max-w-xl bg-[var(--ca-surface)] border border-[var(--ca-border)] rounded-2xl shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150"
     >
       <!-- Search input -->
-      <div class="flex items-center px-4 border-b border-neutral-200 dark:border-neutral-800">
-        <svg class="w-5 h-5 text-neutral-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <div class="flex items-center px-4 border-b border-[var(--ca-border)]">
+        <svg class="w-5 h-5 text-[var(--ca-text-muted)] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
         </svg>
         <input
@@ -181,14 +181,14 @@
           bind:value={query}
           onkeydown={handleKeyDown}
           placeholder={"Type a command or search..."}
-          class="w-full px-4 py-3.5 bg-transparent text-neutral-900 dark:text-white placeholder-neutral-400 dark:placeholder-neutral-500 focus:outline-none text-sm"
+          class="w-full px-4 py-3.5 bg-transparent text-[var(--ca-text-primary)] placeholder-[var(--ca-text-muted)] focus:outline-none text-sm"
         />
       </div>
 
       <!-- Results list -->
       <div class="max-h-80 overflow-y-auto p-2">
         {#if filteredCommands.length === 0}
-          <div class="p-4 text-center text-sm text-neutral-500">
+          <div class="p-4 text-center text-sm text-[var(--ca-text-muted)]">
             No matching commands found.
           </div>
         {:else}
@@ -197,17 +197,17 @@
               type="button"
               onclick={() => cmd.action()}
               onmouseenter={() => (selectedIndex = idx)}
-              class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left text-sm transition-colors cursor-pointer {selectedIndex === idx ? 'bg-sky-600 text-white' : 'text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800'}"
+              class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left text-sm transition-colors cursor-pointer {selectedIndex === idx ? 'bg-[var(--ca-brand)] text-[var(--ca-brand-contrast)]' : 'text-[var(--ca-text-secondary)] hover:bg-[var(--ca-surface-elevated)]'}"
             >
               <span>{cmd.title}</span>
               <div class="flex items-center gap-2">
                 {#if cmd.shortcut}
-                  <kbd class="text-[10px] px-1.5 py-0.5 rounded font-mono border {selectedIndex === idx ? 'border-sky-400 text-sky-100' : 'border-neutral-300 dark:border-neutral-700 text-neutral-500'}">
+                  <kbd class="text-[10px] px-1.5 py-0.5 rounded font-mono border {selectedIndex === idx ? 'border-[var(--ca-brand)] text-[var(--ca-brand)]' : 'border-[var(--ca-border)] text-[var(--ca-text-muted)]'}">
                     {cmd.shortcut}
                   </kbd>
                 {/if}
                 <span
-                  class="text-xs px-2 py-0.5 rounded font-mono {selectedIndex === idx ? 'bg-sky-700 text-sky-100' : 'bg-neutral-100 dark:bg-neutral-800 text-neutral-500 dark:text-neutral-400'}"
+                  class="text-xs px-2 py-0.5 rounded font-mono {selectedIndex === idx ? 'bg-[var(--ca-brand)] text-[var(--ca-brand)]' : 'bg-[var(--ca-surface-elevated)] text-[var(--ca-text-muted)]'}"
                 >
                   {cmd.category}
                 </span>

@@ -100,10 +100,10 @@
 
   // Shared surface classes so every tab reads the same in light and dark mode.
   const CARD =
-    "bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-lg p-6 shadow-sm dark:shadow-none text-neutral-900 dark:text-white";
+    "bg-[var(--ca-surface)] border border-[var(--ca-border)] rounded-lg p-6 shadow-sm dark:shadow-none text-[var(--ca-text-primary)]";
   const SUBCARD =
-    "border border-neutral-200 dark:border-neutral-800 rounded-lg p-5 bg-neutral-50 dark:bg-neutral-950";
-  const MUTED = "text-neutral-500 dark:text-neutral-400";
+    "border border-[var(--ca-border)] rounded-lg p-5 bg-[var(--ca-surface-elevated)]";
+  const MUTED = "text-[var(--ca-text-muted)]";
 
   // ---- Pro account (Subscription tab) ----------------------------------------------
   const pro = getPro();
@@ -122,17 +122,17 @@
 
   // Literal class strings per tone so Tailwind's scanner sees them.
   const TONE: Record<string, string> = {
-    sky: "bg-sky-500/10 text-sky-700 dark:text-sky-300 border-sky-500/30",
+    sky: "bg-[var(--ca-brand)]/10 text-[var(--ca-brand)] border-[var(--ca-brand)]/30",
     emerald:
-      "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/30",
+      "bg-[var(--ca-success)]/10 text-[var(--ca-success)] border-[var(--ca-success)]/30",
     amber:
-      "bg-amber-500/10 text-amber-700 dark:text-amber-300 border-amber-500/30",
-    rose: "bg-rose-500/10 text-rose-700 dark:text-rose-300 border-rose-500/30",
+      "bg-[var(--ca-warning)]/10 text-[var(--ca-warning)] border-[var(--ca-warning)]/30",
+    rose: "bg-[var(--ca-danger)]/10 text-[var(--ca-danger)] border-[var(--ca-danger)]/30",
     neutral:
-      "bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300 border-neutral-300 dark:border-neutral-700",
+      "bg-[var(--ca-surface-elevated)] text-[var(--ca-text-secondary)] border-[var(--ca-border)]",
   };
   const SMALL_BUTTON =
-    "px-3 py-1.5 text-xs font-medium rounded-md border border-neutral-300 dark:border-neutral-700 text-neutral-700 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-800 disabled:opacity-50 transition-colors";
+    "px-3 py-1.5 text-xs font-medium rounded-md border border-[var(--ca-border)] text-[var(--ca-text-secondary)] hover:bg-[var(--ca-surface-elevated)] disabled:opacity-50 transition-colors";
 
   function formatProDate(ts: number | null | undefined): string {
     return ts
@@ -278,12 +278,12 @@
     }
   }
   const LABEL_BASE =
-    "block text-xs font-medium text-neutral-600 dark:text-neutral-400 uppercase";
+    "block text-xs font-medium text-[var(--ca-text-secondary)] uppercase";
   const LABEL = `${LABEL_BASE} mb-1`;
   const INPUT =
-    "w-full px-3 py-2 bg-neutral-50 dark:bg-neutral-950 border border-neutral-300 dark:border-neutral-800 rounded text-sm text-neutral-900 dark:text-white focus:outline-none focus:border-sky-500";
+    "w-full px-3 py-2 bg-[var(--ca-surface-elevated)] border border-[var(--ca-border)] rounded text-sm text-[var(--ca-text-primary)] focus:outline-none focus:border-[var(--ca-brand)]";
   const EYE_BUTTON =
-    "absolute right-2.5 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-neutral-900 dark:hover:text-white transition-colors p-1";
+    "absolute right-2.5 top-1/2 -translate-y-1/2 text-[var(--ca-text-muted)] hover:text-[var(--ca-text-primary)] transition-colors p-1";
 
   // Subscription tab
   let billing = $state<BillingInterval>("monthly");
@@ -959,7 +959,7 @@
 
   <!-- Settings Tabs -->
   <div
-    class="border-b border-neutral-200 dark:border-neutral-800 flex gap-4 overflow-x-auto"
+    class="border-b border-[var(--ca-border)] flex gap-4 overflow-x-auto"
     role="tablist"
   >
     {#each visibleTabs as sec (sec.id)}
@@ -969,8 +969,8 @@
         onclick={() => (activeTab = sec.id)}
         class="pb-3 whitespace-nowrap text-sm font-medium transition-colors border-b-2 {activeTab ===
         sec.id
-          ? 'border-sky-500 text-neutral-900 dark:text-white font-semibold'
-          : 'border-transparent text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-200'}"
+          ? 'border-[var(--ca-brand)] text-[var(--ca-text-primary)] font-semibold'
+          : 'border-transparent text-[var(--ca-text-muted)] hover:text-[var(--ca-text-primary)]'}"
       >
         {t(`settings.tabs.${sec.id}`) || sec.labelId}
       </button>
@@ -989,12 +989,12 @@
         <div class="min-w-0">
           <div class="flex items-center gap-2">
             <h2
-              class="text-lg font-semibold text-neutral-900 dark:text-white truncate"
+              class="text-lg font-semibold text-[var(--ca-text-primary)] truncate"
             >
               {profileName.trim() || profile.name}
             </h2>
             <span
-              class="text-[10px] font-semibold tracking-wider px-1.5 py-0.5 rounded border border-neutral-300 dark:border-neutral-700 text-neutral-600 dark:text-neutral-400 uppercase"
+              class="text-[10px] font-semibold tracking-wider px-1.5 py-0.5 rounded border border-[var(--ca-border)] text-[var(--ca-text-secondary)] uppercase"
               >{profile.plan === "pro"
                 ? t("profileMenu.planPro")
                 : t("profileMenu.planFree")}</span
@@ -1025,17 +1025,17 @@
         <button
           type="submit"
           disabled={!profileDirty}
-          class="px-4 py-2 bg-sky-600 hover:bg-sky-500 disabled:opacity-40 disabled:hover:bg-sky-600 text-white text-sm font-medium rounded-md transition-colors shadow-sm"
+          class="px-4 py-2 bg-[var(--ca-brand)] hover:bg-[var(--ca-brand)]/90 disabled:opacity-40 disabled:hover:bg-[var(--ca-brand)]/90 text-[var(--ca-brand-contrast)] text-sm font-medium rounded-md transition-colors shadow-sm"
         >
           {t("settings.profile.save")}
         </button>
       </form>
 
       <div
-        class="pt-5 border-t border-neutral-200 dark:border-neutral-800 flex items-center justify-between gap-4"
+        class="pt-5 border-t border-[var(--ca-border)] flex items-center justify-between gap-4"
       >
         <div>
-          <p class="text-sm font-medium text-neutral-900 dark:text-white">
+          <p class="text-sm font-medium text-[var(--ca-text-primary)]">
             {t("settings.profile.masterPassword")}
           </p>
           <p class="text-xs {MUTED}">
@@ -1044,7 +1044,7 @@
         </div>
         <button
           onclick={() => (activeTab = "security")}
-          class="px-3 py-1.5 text-xs font-medium rounded-md border border-neutral-300 dark:border-neutral-700 text-neutral-700 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
+          class="px-3 py-1.5 text-xs font-medium rounded-md border border-[var(--ca-border)] text-[var(--ca-text-secondary)] hover:bg-[var(--ca-surface-elevated)] transition-colors"
         >
           {t("settings.profile.changeMasterPassword")}
         </button>
@@ -1057,12 +1057,12 @@
     <div class="{CARD} space-y-4">
       <div class="flex flex-wrap justify-between items-center gap-4">
         <div>
-          <h2 class="text-lg font-semibold text-neutral-900 dark:text-white">
+          <h2 class="text-lg font-semibold text-[var(--ca-text-primary)]">
             {t("settings.updates.title")}
           </h2>
           <p class="{MUTED} text-sm">
             {t("settings.updates.current")}
-            <span class="font-mono text-sky-600 dark:text-sky-400"
+            <span class="font-mono text-[var(--ca-brand)]"
               >v{APP_VERSION}</span
             >
           </p>
@@ -1070,7 +1070,7 @@
         {#if updater.status === "available"}
           <button
             onclick={installUpdate}
-            class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-medium rounded-md transition-colors shadow-sm"
+            class="px-4 py-2 bg-[var(--ca-success)] hover:bg-[var(--ca-success)]/90 text-white text-sm font-medium rounded-md transition-colors shadow-sm"
           >
             {t("settings.updates.install")}
           </button>
@@ -1079,7 +1079,7 @@
             onclick={() => checkForUpdates()}
             disabled={updater.status === "checking" ||
               updater.status === "downloading"}
-            class="px-4 py-2 bg-sky-600 hover:bg-sky-500 disabled:opacity-60 text-white text-sm font-medium rounded-md transition-colors flex items-center gap-2 shadow-sm"
+            class="px-4 py-2 bg-[var(--ca-brand)] hover:bg-[var(--ca-brand)]/90 disabled:opacity-60 text-[var(--ca-brand-contrast)] text-sm font-medium rounded-md transition-colors flex items-center gap-2 shadow-sm"
           >
             {#if updater.status === "checking"}
               <svg class="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24"
@@ -1106,7 +1106,7 @@
 
       {#if updater.status === "up-to-date"}
         <div
-          class="flex items-center gap-2 p-3 rounded-md bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-400 text-sm"
+          class="flex items-center gap-2 p-3 rounded-md bg-[var(--ca-success)]/10 border border-[var(--ca-success)]/30 text-[var(--ca-success)] text-sm"
         >
           <svg
             class="w-4 h-4 shrink-0"
@@ -1124,18 +1124,18 @@
         </div>
       {:else if updater.status === "available"}
         <div
-          class="p-3 rounded-md bg-sky-500/10 border border-sky-500/30 text-sky-700 dark:text-sky-300 text-sm"
+          class="p-3 rounded-md bg-[var(--ca-brand)]/10 border border-[var(--ca-brand)]/30 text-[var(--ca-brand)] text-sm"
         >
           {t("settings.updates.available", { version: updater.version })}
           <a
             href={releaseNotesUrl(updater.version)}
-            class="underline underline-offset-2 hover:text-sky-900 dark:hover:text-white"
+            class="underline underline-offset-2 hover:text-[var(--ca-brand)]"
             >{t("settings.updates.readChangelog")}</a
           >
         </div>
       {:else if updater.status === "downloading"}
         <div
-          class="p-3 rounded-md bg-sky-500/10 border border-sky-500/30 text-sky-700 dark:text-sky-300 text-sm"
+          class="p-3 rounded-md bg-[var(--ca-brand)]/10 border border-[var(--ca-brand)]/30 text-[var(--ca-brand)] text-sm"
         >
           {t("settings.updates.downloading", {
             version: updater.version,
@@ -1145,7 +1145,7 @@
         </div>
       {:else if updater.status === "error"}
         <div
-          class="p-3 rounded-md bg-rose-500/10 border border-rose-500/30 text-rose-700 dark:text-rose-300 text-sm"
+          class="p-3 rounded-md bg-[var(--ca-danger)]/10 border border-[var(--ca-danger)]/30 text-[var(--ca-danger)] text-sm"
         >
           {updater.error}
         </div>
@@ -1155,7 +1155,7 @@
     <div class="{CARD} space-y-6">
       <div class="flex items-start justify-between gap-4">
         <div>
-          <h2 class="text-lg font-semibold text-neutral-900 dark:text-white">
+          <h2 class="text-lg font-semibold text-[var(--ca-text-primary)]">
             {t("settings.features.title")}
           </h2>
           <p class="{MUTED} text-sm mt-1">{t("settings.features.subtitle")}</p>
@@ -1164,7 +1164,7 @@
           type="button"
           onclick={() => void loadFeatures()}
           disabled={featuresLoading}
-          class="px-3 py-1.5 text-xs font-medium rounded-lg border border-neutral-300 dark:border-neutral-700 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors text-neutral-700 dark:text-neutral-300 cursor-pointer"
+          class="px-3 py-1.5 text-xs font-medium rounded-lg border border-[var(--ca-border)] hover:bg-[var(--ca-surface-elevated)] transition-colors text-[var(--ca-text-secondary)] cursor-pointer"
         >
           {t("common.refresh")}
         </button>
@@ -1187,25 +1187,25 @@
               <div class="min-w-0 flex-1">
                 <div class="flex items-center gap-2 flex-wrap">
                   <p
-                    class="text-sm font-semibold text-neutral-900 dark:text-white"
+                    class="text-sm font-semibold text-[var(--ca-text-primary)]"
                   >
                     {intlLocale() === "id" ? item.labelId : item.labelEn}
                   </p>
                   <code
-                    class="text-xs px-1.5 py-0.5 rounded bg-neutral-200 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-400 font-mono"
+                    class="text-xs px-1.5 py-0.5 rounded bg-[var(--ca-surface-subtle)] text-[var(--ca-text-secondary)] font-mono"
                   >
                     {item.key}
                   </code>
                   {#if item.locked}
                     <span
-                      class="text-[10px] font-semibold tracking-wider px-2 py-0.5 rounded bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/30 uppercase"
+                      class="text-[10px] font-semibold tracking-wider px-2 py-0.5 rounded bg-[var(--ca-warning)]/10 text-[var(--ca-warning)] border border-[var(--ca-warning)]/30 uppercase"
                     >
                       {t("settings.features.lockedBadge")}
                     </span>
                   {/if}
                   {#if !item.isCompiled}
                     <span
-                      class="text-[10px] font-semibold tracking-wider px-2 py-0.5 rounded bg-neutral-500/10 text-neutral-500 border border-neutral-500/30 uppercase"
+                      class="text-[10px] font-semibold tracking-wider px-2 py-0.5 rounded bg-[var(--ca-border-strong)]/10 text-[var(--ca-text-muted)] border border-[var(--ca-border-strong)]/30 uppercase"
                     >
                       {t("settings.features.uncompiledBadge")}
                     </span>
@@ -1218,7 +1218,7 @@
                 </p>
                 {#if item.locked_reason}
                   <p
-                    class="text-xs text-amber-600 dark:text-amber-400 mt-1 flex items-center gap-1"
+                    class="text-xs text-[var(--ca-warning)] mt-1 flex items-center gap-1"
                   >
                     <span class="font-medium"
                       >{t("settings.features.lockedReasonLabel")}:</span
@@ -1242,8 +1242,8 @@
                   onclick={() => void handleToggleFeature(item)}
                   class="relative shrink-0 w-11 h-6 rounded-full transition-colors {item.enabled &&
                   item.isCompiled
-                    ? 'bg-sky-600'
-                    : 'bg-neutral-300 dark:bg-neutral-700'} {item.locked ||
+                    ? 'bg-[var(--ca-brand)]'
+                    : 'bg-[var(--ca-surface-subtle)]'} {item.locked ||
                   !item.isCompiled
                     ? 'opacity-50 cursor-not-allowed'
                     : 'cursor-pointer'}"
@@ -1264,7 +1264,7 @@
   {:else if activeTab === "ai"}
     <div class="{CARD} space-y-4">
       <div>
-        <h2 class="text-lg font-semibold text-neutral-900 dark:text-white">
+        <h2 class="text-lg font-semibold text-[var(--ca-text-primary)]">
           {t("settings.ai.title")}
         </h2>
         <p class="{MUTED} text-sm">{t("settings.ai.subtitle")}</p>
@@ -1274,7 +1274,7 @@
   {:else if activeTab === "subscription"}
     <div class="{CARD} space-y-6">
       <div>
-        <h2 class="text-lg font-semibold text-neutral-900 dark:text-white">
+        <h2 class="text-lg font-semibold text-[var(--ca-text-primary)]">
           {t("settings.subscription.title")}
         </h2>
         <p class="{MUTED} text-sm mt-1">
@@ -1289,7 +1289,7 @@
             class="flex flex-col sm:flex-row sm:items-center justify-between gap-3"
           >
             <div>
-              <p class="text-sm font-semibold text-neutral-900 dark:text-white">
+              <p class="text-sm font-semibold text-[var(--ca-text-primary)]">
                 {t("pro.account.title")}
               </p>
               <p class="text-xs {MUTED} mt-0.5">
@@ -1299,7 +1299,7 @@
             <button
               type="button"
               onclick={() => (showProLogin = true)}
-              class="px-4 py-2 rounded-md text-sm font-semibold bg-sky-600 hover:bg-sky-500 text-white shadow-sm transition-colors shrink-0"
+              class="px-4 py-2 rounded-md text-sm font-semibold bg-[var(--ca-brand)] hover:bg-[var(--ca-brand)]/90 text-[var(--ca-brand-contrast)] shadow-sm transition-colors shrink-0"
             >
               {t("pro.account.signInOrRegister")}
             </button>
@@ -1310,7 +1310,7 @@
           >
             <div class="min-w-0">
               <p
-                class="text-sm font-semibold text-neutral-900 dark:text-white truncate"
+                class="text-sm font-semibold text-[var(--ca-text-primary)] truncate"
               >
                 {pro.status.account?.name || pro.status.account?.email}
               </p>
@@ -1342,14 +1342,14 @@
               <button
                 type="button"
                 onclick={signOutPro}
-                class="px-3 py-1.5 text-xs font-medium rounded-md border border-rose-300 dark:border-rose-900 text-rose-700 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors"
+                class="px-3 py-1.5 text-xs font-medium rounded-md border border-[var(--ca-danger)] text-[var(--ca-danger)] hover:bg-[var(--ca-danger)]/90 transition-colors"
               >
                 {t("pro.account.signOut")}
               </button>
             </div>
           </div>
           {#if pro.status.lastSyncAt}
-            <p class="text-[11px] text-neutral-500">
+            <p class="text-[11px] text-[var(--ca-text-muted)]">
               {t("pro.account.lastSync", {
                 time: formatProTime(pro.status.lastSyncAt),
               })}
@@ -1368,7 +1368,7 @@
               <p class="text-xs {MUTED}">{t("pro.devices.empty")}</p>
             {:else}
               <ul
-                class="divide-y divide-neutral-200 dark:divide-neutral-800 border border-neutral-200 dark:border-neutral-800 rounded-md bg-white dark:bg-neutral-900"
+                class="divide-y divide-[var(--ca-border)] border border-[var(--ca-border)] rounded-md bg-[var(--ca-surface)]"
               >
                 {#each proDevices as device (device.id)}
                   <li
@@ -1376,7 +1376,7 @@
                   >
                     <div class="min-w-0">
                       <p
-                        class="font-medium text-neutral-900 dark:text-white truncate"
+                        class="font-medium text-[var(--ca-text-primary)] truncate"
                       >
                         {device.name}
                         {#if device.current}<span
@@ -1384,7 +1384,7 @@
                             >{t("pro.devices.thisDevice")}</span
                           >{/if}
                       </p>
-                      <p class="text-neutral-500 truncate">
+                      <p class="text-[var(--ca-text-muted)] truncate">
                         {device.os} · v{device.clientVersion} · {t(
                           "pro.devices.lastSeen",
                           { time: formatProTime(device.lastSeenAt) },
@@ -1395,7 +1395,7 @@
                       <button
                         type="button"
                         onclick={() => removeProDevice(device.id)}
-                        class="text-rose-600 dark:text-rose-400 hover:underline shrink-0"
+                        class="text-[var(--ca-danger)] hover:underline shrink-0"
                         >{t("pro.devices.remove")}</button
                       >
                     {/if}
@@ -1410,43 +1410,43 @@
       {#if pro.isPro}
         <!-- Active Pro / Lifetime Billing Overview (No need to show upgrade pricing cards) -->
         <div
-          class="rounded-xl border border-sky-500/40 bg-linear-to-br from-sky-500/10 via-neutral-50 dark:via-neutral-900/60 to-transparent p-6 space-y-5"
+          class="rounded-xl border border-[var(--ca-brand)]/40 bg-linear-to-br from-[var(--ca-brand)]/10 via-[var(--ca-surface-elevated)] to-transparent p-6 space-y-5"
         >
           <div
-            class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-neutral-200 dark:border-neutral-800"
+            class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[var(--ca-border)]"
           >
             <div>
               <div class="flex items-center gap-2">
                 <span
-                  class="text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400"
+                  class="text-xs font-bold uppercase tracking-wider text-[var(--ca-brand)]"
                   >Current Plan</span
                 >
                 <span
-                  class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30"
+                  class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[var(--ca-success)]/20 text-[var(--ca-success)] border border-[var(--ca-success)]/30"
                 >
                   ACTIVE
                 </span>
               </div>
               <h3
-                class="text-xl font-bold text-neutral-900 dark:text-white mt-1"
+                class="text-xl font-bold text-[var(--ca-text-primary)] mt-1"
               >
                 {APP_CONFIG.name} Pro
               </h3>
-              <p class="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
+              <p class="text-xs text-[var(--ca-text-muted)] mt-0.5">
                 Zero-knowledge encrypted cloud synchronization & AI Copilot
                 active.
               </p>
             </div>
             <div class="text-right sm:text-right shrink-0">
               <span
-                class="text-2xl font-black text-neutral-900 dark:text-white"
+                class="text-2xl font-black text-[var(--ca-text-primary)]"
               >
                 {pro.status?.license?.currentPeriodEnd
                   ? formatProDate(pro.status.license.currentPeriodEnd)
                   : "—"}
               </span>
               <p
-                class="text-[11px] text-emerald-600 dark:text-emerald-400 font-medium"
+                class="text-[11px] text-[var(--ca-success)] font-medium"
               >
                 {pro.status?.license?.tier ?? "pro"}
               </p>
@@ -1456,40 +1456,40 @@
           <!-- Billing Info Grid -->
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
             <div
-              class="bg-white/60 dark:bg-neutral-950/60 rounded-lg p-3 border border-neutral-200 dark:border-neutral-800/80"
+              class="bg-white/60 rounded-lg p-3 border border-[var(--ca-border)]"
             >
               <span
-                class="text-neutral-500 dark:text-neutral-400 block text-[11px]"
+                class="text-[var(--ca-text-muted)] block text-[11px]"
                 >Customer Account</span
               >
               <span
-                class="font-semibold text-neutral-900 dark:text-white block mt-0.5 truncate"
+                class="font-semibold text-[var(--ca-text-primary)] block mt-0.5 truncate"
                 >{pro.status?.account?.email || "Registered User"}</span
               >
             </div>
             <div
-              class="bg-white/60 dark:bg-neutral-950/60 rounded-lg p-3 border border-neutral-200 dark:border-neutral-800/80"
+              class="bg-white/60 rounded-lg p-3 border border-[var(--ca-border)]"
             >
               <span
-                class="text-neutral-500 dark:text-neutral-400 block text-[11px]"
+                class="text-[var(--ca-text-muted)] block text-[11px]"
                 >Device Seats</span
               >
               <span
-                class="font-semibold text-neutral-900 dark:text-white block mt-0.5"
+                class="font-semibold text-[var(--ca-text-primary)] block mt-0.5"
               >
                 {proDevices ? proDevices.length : 1} / {proDeviceLimit || 5} Devices
                 Used
               </span>
             </div>
             <div
-              class="bg-white/60 dark:bg-neutral-950/60 rounded-lg p-3 border border-neutral-200 dark:border-neutral-800/80"
+              class="bg-white/60 rounded-lg p-3 border border-[var(--ca-border)]"
             >
               <span
-                class="text-neutral-500 dark:text-neutral-400 block text-[11px]"
+                class="text-[var(--ca-text-muted)] block text-[11px]"
                 >License Signature</span
               >
               <span
-                class="font-mono text-neutral-900 dark:text-white block mt-0.5 truncate"
+                class="font-mono text-[var(--ca-text-primary)] block mt-0.5 truncate"
               >
                 Ed25519 v1 (Verified Offline)
               </span>
@@ -1499,16 +1499,16 @@
           <!-- Active Features Checklist -->
           <div class="pt-2">
             <p
-              class="text-xs font-semibold text-neutral-900 dark:text-white mb-2"
+              class="text-xs font-semibold text-[var(--ca-text-primary)] mb-2"
             >
               Entitlements & Included Features:
             </p>
             <div
-              class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-neutral-700 dark:text-neutral-300"
+              class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-[var(--ca-text-secondary)]"
             >
               <div class="flex items-center gap-2">
                 <svg
-                  class="w-4 h-4 text-emerald-500 shrink-0"
+                  class="w-4 h-4 text-[var(--ca-success)] shrink-0"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -1523,7 +1523,7 @@
               </div>
               <div class="flex items-center gap-2">
                 <svg
-                  class="w-4 h-4 text-emerald-500 shrink-0"
+                  class="w-4 h-4 text-[var(--ca-success)] shrink-0"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -1538,7 +1538,7 @@
               </div>
               <div class="flex items-center gap-2">
                 <svg
-                  class="w-4 h-4 text-emerald-500 shrink-0"
+                  class="w-4 h-4 text-[var(--ca-success)] shrink-0"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -1553,7 +1553,7 @@
               </div>
               <div class="flex items-center gap-2">
                 <svg
-                  class="w-4 h-4 text-emerald-500 shrink-0"
+                  class="w-4 h-4 text-[var(--ca-success)] shrink-0"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -1575,15 +1575,15 @@
           <!-- Community: what everyone has today -->
           <div class="{SUBCARD} space-y-2">
             <div class="flex items-center gap-2">
-              <span class="font-semibold text-neutral-900 dark:text-white"
+              <span class="font-semibold text-[var(--ca-text-primary)]"
                 >{t("settings.subscription.freePlan")}</span
               >
               <span
-                class="text-xs bg-white dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300 border border-neutral-300 dark:border-neutral-700 px-2 py-0.5 rounded"
+                class="text-xs bg-[var(--ca-surface)] text-[var(--ca-text-secondary)] border border-[var(--ca-border)] px-2 py-0.5 rounded"
                 >{t("settings.subscription.current")}</span
               >
             </div>
-            <div class="text-2xl font-bold text-neutral-900 dark:text-white">
+            <div class="text-2xl font-bold text-[var(--ca-text-primary)]">
               $0
             </div>
             <p class="{MUTED} text-xs leading-relaxed">
@@ -1593,14 +1593,14 @@
 
           <!-- Pro Upgrade -->
           <div
-            class="rounded-lg border-2 border-sky-500/50 bg-sky-50/60 dark:bg-sky-950/20 p-5 space-y-4"
+            class="rounded-lg border-2 border-[var(--ca-brand)]/50 bg-[var(--ca-brand)]/60 p-5 space-y-4"
           >
             <div class="flex items-center justify-between gap-2 flex-wrap">
-              <span class="font-semibold text-neutral-900 dark:text-white"
+              <span class="font-semibold text-[var(--ca-text-primary)]"
                 >{t("settings.subscription.proPlan")}</span
               >
               <span
-                class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-rose-500 text-white"
+                class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[var(--ca-danger)] text-white"
               >
                 {t("settings.subscription.introBadge", {
                   percent: PRO_PRICING.introDiscountPercent,
@@ -1610,7 +1610,7 @@
             </div>
 
             <div
-              class="inline-flex p-0.5 rounded-lg border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-xs"
+              class="inline-flex p-0.5 rounded-lg border border-[var(--ca-border)] bg-[var(--ca-surface)] text-xs"
               role="group"
             >
               {#each ["monthly", "yearly"] as const as interval (interval)}
@@ -1620,16 +1620,16 @@
                   onclick={() => (billing = interval)}
                   class="px-3 py-1 rounded-md font-medium transition-colors {billing ===
                   interval
-                    ? 'bg-sky-600 text-white'
-                    : 'text-neutral-600 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white'}"
+                    ? 'bg-[var(--ca-brand)] text-[var(--ca-brand-contrast)]'
+                    : 'text-[var(--ca-text-secondary)] hover:text-[var(--ca-text-primary)]'}"
                 >
                   {t(`settings.subscription.${interval}`)}
                   {#if interval === "yearly"}
                     <span
                       class="ml-1 text-[10px] font-semibold {billing ===
                       'yearly'
-                        ? 'text-sky-100'
-                        : 'text-emerald-600 dark:text-emerald-400'}"
+                        ? 'text-[var(--ca-brand)]'
+                        : 'text-[var(--ca-success)]'}"
                       >{t("settings.subscription.saveYearly", {
                         percent: PRO_PRICING.yearlyDiscountPercent,
                       })}</span
@@ -1641,14 +1641,14 @@
 
             <div>
               <div class="flex items-baseline gap-2">
-                <span class="text-sm text-neutral-400 line-through"
+                <span class="text-sm text-[var(--ca-text-muted)] line-through"
                   >{formatUsd(PRO_PRICING[billing].list)}</span
                 >
                 <span
-                  class="text-3xl font-bold text-neutral-900 dark:text-white"
+                  class="text-3xl font-bold text-[var(--ca-text-primary)]"
                   >{formatUsd(PRO_PRICING[billing].intro)}</span
                 >
-                <span class="text-sm text-neutral-500"
+                <span class="text-sm text-[var(--ca-text-muted)]"
                   >{billing === "monthly"
                     ? t("settings.subscription.perMonth")
                     : t("settings.subscription.perYear")}</span
@@ -1670,12 +1670,12 @@
             </div>
 
             <ul
-              class="space-y-1.5 text-xs text-neutral-700 dark:text-neutral-300"
+              class="space-y-1.5 text-xs text-[var(--ca-text-secondary)]"
             >
               {#each proFeatures as feature (feature)}
                 <li class="flex items-start gap-2">
                   <svg
-                    class="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0"
+                    class="w-4 h-4 text-[var(--ca-success)] shrink-0"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
@@ -1695,7 +1695,7 @@
               {#if pro.serverAvailable === false}
                 <button
                   disabled
-                  class="flex-1 px-4 py-2 rounded-md text-sm font-semibold border border-sky-500/40 text-sky-700/70 dark:text-sky-300/70 cursor-not-allowed"
+                  class="flex-1 px-4 py-2 rounded-md text-sm font-semibold border border-[var(--ca-brand)]/40 text-[var(--ca-brand)]/70 cursor-not-allowed"
                   title={t("settings.subscription.comingSoon")}
                 >
                   {t("settings.subscription.startTrial", {
@@ -1711,7 +1711,7 @@
                   type="button"
                   onclick={startProTrial}
                   disabled={proBusy}
-                  class="flex-1 px-4 py-2 rounded-md text-sm font-semibold border border-sky-500/60 text-sky-700 dark:text-sky-300 hover:bg-sky-500/10 disabled:opacity-50 transition-colors"
+                  class="flex-1 px-4 py-2 rounded-md text-sm font-semibold border border-[var(--ca-brand)]/60 text-[var(--ca-brand)] hover:bg-[var(--ca-brand)]/10 disabled:opacity-50 transition-colors"
                 >
                   {t("settings.subscription.startTrial", {
                     days: PRO_PRICING.trialDays,
@@ -1722,7 +1722,7 @@
                 type="button"
                 onclick={() =>
                   openExternalUrl(pricingUrl(pro.status?.account?.id))}
-                class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-md text-sm font-semibold bg-sky-600 hover:bg-sky-500 text-white shadow-sm transition-colors"
+                class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-md text-sm font-semibold bg-[var(--ca-brand)] hover:bg-[var(--ca-brand)]/90 text-[var(--ca-brand-contrast)] shadow-sm transition-colors"
               >
                 {t("settings.subscription.subscribe")}
                 <svg
@@ -1740,11 +1740,11 @@
                 >
               </button>
             </div>
-            <p class="text-[11px] text-neutral-500">
+            <p class="text-[11px] text-[var(--ca-text-muted)]">
               {t("settings.subscription.trialNote")}
             </p>
             {#if pro.status?.signedIn}
-              <p class="text-[11px] text-neutral-500">
+              <p class="text-[11px] text-[var(--ca-text-muted)]">
                 {t("pro.account.checkoutHint")}
               </p>
             {/if}
@@ -1753,13 +1753,13 @@
       {/if}
 
       <div
-        class="pt-4 border-t border-neutral-200 dark:border-neutral-800/80 flex items-center justify-between gap-4"
+        class="pt-4 border-t border-[var(--ca-border)] flex items-center justify-between gap-4"
       >
         <div>
-          <p class="text-xs text-neutral-800 dark:text-neutral-300 font-medium">
+          <p class="text-xs text-[var(--ca-text-primary)] font-medium">
             {t("settings.subscription.supportTitle")}
           </p>
-          <p class="text-[11px] text-neutral-500">
+          <p class="text-[11px] text-[var(--ca-text-muted)]">
             {t("settings.subscription.supportBody")}
           </p>
         </div>
@@ -1767,7 +1767,7 @@
           href={KOFI_URL}
           target="_blank"
           rel="noopener"
-          class="inline-flex items-center gap-2 px-4 py-2 bg-[#ff5e5b] hover:bg-[#e54d4a] text-white text-xs font-semibold rounded-lg transition-colors shrink-0"
+          class="inline-flex items-center gap-2 px-4 py-2 bg-[var(--ca-canvas)] hover:bg-[var(--ca-canvas)] text-white text-xs font-semibold rounded-lg transition-colors shrink-0"
         >
           <span>{t("contribution.donateVia")}</span>
         </a>
@@ -1775,7 +1775,7 @@
     </div>
   {:else if activeTab === "security"}
     <div class="{CARD} space-y-4">
-      <h2 class="text-lg font-semibold text-neutral-900 dark:text-white">
+      <h2 class="text-lg font-semibold text-[var(--ca-text-primary)]">
         {t("settings.security.title")}
       </h2>
       <p class="{MUTED} text-sm">{t("settings.security.subtitle")}</p>
@@ -1835,7 +1835,7 @@
         <button
           type="submit"
           disabled={isChangingPassword}
-          class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 disabled:opacity-60 text-white text-sm font-medium rounded-md transition-colors"
+          class="px-4 py-2 bg-[var(--ca-success)] hover:bg-[var(--ca-success)]/90 disabled:opacity-60 text-white text-sm font-medium rounded-md transition-colors"
         >
           {isChangingPassword
             ? t("settings.security.reencrypting")
@@ -1845,10 +1845,10 @@
 
       <!-- Audit Trail Settings -->
       <div
-        class="border-t border-neutral-200 dark:border-neutral-800 pt-6 space-y-3"
+        class="border-t border-[var(--ca-border)] pt-6 space-y-3"
       >
         <div>
-          <h3 class="text-base font-semibold text-neutral-900 dark:text-white">
+          <h3 class="text-base font-semibold text-[var(--ca-text-primary)]">
             {t("settings.audit.title")}
           </h3>
           <p class="{MUTED} text-xs mt-1">{t("settings.audit.body")}</p>
@@ -1873,7 +1873,7 @@
           </div>
           <button
             type="submit"
-            class="px-4 py-2 bg-sky-600 hover:bg-sky-500 text-white text-sm font-medium rounded-md transition-colors whitespace-nowrap"
+            class="px-4 py-2 bg-[var(--ca-brand)] hover:bg-[var(--ca-brand)]/90 text-[var(--ca-brand-contrast)] text-sm font-medium rounded-md transition-colors whitespace-nowrap"
           >
             {t("common.save")}
           </button>
@@ -1883,7 +1883,7 @@
   {:else if activeTab === "backup"}
     <div class="{CARD} space-y-8">
       <div>
-        <h2 class="text-lg font-semibold text-neutral-900 dark:text-white">
+        <h2 class="text-lg font-semibold text-[var(--ca-text-primary)]">
           {t("settings.backup.title")}
         </h2>
         <p class="{MUTED} text-sm mt-1">{t("settings.backup.subtitle")}</p>
@@ -1891,16 +1891,16 @@
 
       {#if lastSuccessfulBackupTime}
         <div
-          class="p-3 bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800 rounded-md"
+          class="p-3 bg-[var(--ca-brand)] border border-[var(--ca-brand)] rounded-md"
         >
-          <p class="text-xs text-sky-800 dark:text-sky-300 font-medium">
+          <p class="text-xs text-[var(--ca-brand)] font-medium">
             Last successful backup: {lastSuccessfulBackupTime}
           </p>
         </div>
       {/if}
 
       <div class="space-y-4">
-        <h3 class="text-base font-semibold text-neutral-900 dark:text-white">
+        <h3 class="text-base font-semibold text-[var(--ca-text-primary)]">
           Scheduled Backup & Retention
         </h3>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-lg">
@@ -1931,10 +1931,10 @@
         </div>
       </div>
 
-      <hr class="border-neutral-200 dark:border-neutral-800" />
+      <hr class="border-[var(--ca-border)]" />
 
       <div class="space-y-4">
-        <h3 class="text-base font-semibold text-neutral-900 dark:text-white">
+        <h3 class="text-base font-semibold text-[var(--ca-text-primary)]">
           {t("settings.backup.exportTitle")}
         </h3>
         <p class="text-xs {MUTED}">{t("settings.backup.exportBody")}</p>
@@ -2004,25 +2004,25 @@
           {#if backupMsg}
             <p
               class="text-xs {backupMsgKind === 'success'
-                ? 'text-emerald-600 dark:text-emerald-500'
-                : 'text-red-600 dark:text-red-500'}"
+                ? 'text-[var(--ca-success)]'
+                : 'text-[var(--ca-danger)]'}"
             >
               {backupMsg}
             </p>
           {/if}
           <button
             type="submit"
-            class="px-4 py-2 bg-sky-600 hover:bg-sky-500 text-white text-sm font-medium rounded-md transition-colors"
+            class="px-4 py-2 bg-[var(--ca-brand)] hover:bg-[var(--ca-brand)]/90 text-[var(--ca-brand-contrast)] text-sm font-medium rounded-md transition-colors"
           >
             {t("settings.backup.exportButton")}
           </button>
         </form>
       </div>
 
-      <hr class="border-neutral-200 dark:border-neutral-800" />
+      <hr class="border-[var(--ca-border)]" />
 
       <div class="space-y-4">
-        <h3 class="text-base font-semibold text-neutral-900 dark:text-white">
+        <h3 class="text-base font-semibold text-[var(--ca-text-primary)]">
           {t("settings.backup.restoreTitle")}
         </h3>
         <p class="text-xs {MUTED}">{t("settings.backup.restoreBody")}</p>
@@ -2091,15 +2091,15 @@
           {#if restoreMsg}
             <p
               class="text-xs {restoreMsgKind === 'success'
-                ? 'text-emerald-600 dark:text-emerald-500'
-                : 'text-red-600 dark:text-red-500'}"
+                ? 'text-[var(--ca-success)]'
+                : 'text-[var(--ca-danger)]'}"
             >
               {restoreMsg}
             </p>
           {/if}
           <button
             type="submit"
-            class="px-4 py-2 bg-amber-600 hover:bg-amber-500 text-white text-sm font-medium rounded-md transition-colors"
+            class="px-4 py-2 bg-[var(--ca-warning)] hover:bg-[var(--ca-warning)]/90 text-white text-sm font-medium rounded-md transition-colors"
           >
             {t("settings.backup.restoreButton")}
           </button>
@@ -2109,7 +2109,7 @@
   {:else if activeTab === "schedules"}
     <div class="{CARD} space-y-8">
       <div>
-        <h2 class="text-lg font-semibold text-neutral-900 dark:text-white">
+        <h2 class="text-lg font-semibold text-[var(--ca-text-primary)]">
           {t("settings.schedules.title")}
         </h2>
         <p class="text-xs {MUTED}">{t("settings.schedules.subtitle")}</p>
@@ -2117,7 +2117,7 @@
 
       <!-- Desktop Tray & Start at Login -->
       <div class="{SUBCARD} space-y-4">
-        <h3 class="text-sm font-semibold text-neutral-900 dark:text-white">
+        <h3 class="text-sm font-semibold text-[var(--ca-text-primary)]">
           {t("settings.schedules.trayTitle")}
         </h3>
         <div class="flex flex-col sm:flex-row gap-4">
@@ -2130,9 +2130,9 @@
                   e.currentTarget.checked,
                   desktopSettings.start_at_login,
                 )}
-              class="rounded border-neutral-300 dark:border-neutral-700 text-sky-600 focus:ring-sky-500"
+              class="rounded border-[var(--ca-border)] text-[var(--ca-brand)] focus:ring-[var(--ca-brand)]"
             />
-            <span class="text-xs text-neutral-800 dark:text-neutral-200"
+            <span class="text-xs text-[var(--ca-text-primary)]"
               >{t("settings.schedules.closeToTray")}</span
             >
           </label>
@@ -2145,9 +2145,9 @@
                   desktopSettings.close_to_tray,
                   e.currentTarget.checked,
                 )}
-              class="rounded border-neutral-300 dark:border-neutral-700 text-sky-600 focus:ring-sky-500"
+              class="rounded border-[var(--ca-border)] text-[var(--ca-brand)] focus:ring-[var(--ca-brand)]"
             />
-            <span class="text-xs text-neutral-800 dark:text-neutral-200"
+            <span class="text-xs text-[var(--ca-text-primary)]"
               >{t("settings.schedules.startAtLogin")}</span
             >
           </label>
@@ -2156,7 +2156,7 @@
 
       <!-- Registered Jobs -->
       <div class="space-y-4">
-        <h3 class="text-base font-semibold text-neutral-900 dark:text-white">
+        <h3 class="text-base font-semibold text-[var(--ca-text-primary)]">
           {t("settings.schedules.jobsTitle")}
         </h3>
         {#if schedulerJobs.length === 0}
@@ -2170,31 +2170,31 @@
                 <div class="space-y-1 min-w-0">
                   <div class="flex items-center gap-2">
                     <span
-                      class="font-medium text-sm text-neutral-900 dark:text-white"
+                      class="font-medium text-sm text-[var(--ca-text-primary)]"
                     >
                       {intlLocale() === "id" ? job.title_id : job.title_en}
                     </span>
                     <span
-                      class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-400"
+                      class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[var(--ca-surface-elevated)] text-[var(--ca-text-secondary)]"
                     >
                       {job.key}
                     </span>
                     {#if job.enabled}
                       <span
-                        class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-400 font-medium"
+                        class="text-[10px] px-1.5 py-0.5 rounded bg-[var(--ca-success)] text-[var(--ca-success)] font-medium"
                       >
                         {t("settings.schedules.enabled")}
                       </span>
                     {:else}
                       <span
-                        class="text-[10px] px-1.5 py-0.5 rounded bg-neutral-200 dark:bg-neutral-800 text-neutral-500 font-medium"
+                        class="text-[10px] px-1.5 py-0.5 rounded bg-[var(--ca-surface-subtle)] text-[var(--ca-text-muted)] font-medium"
                       >
                         {t("settings.schedules.disabled")}
                       </span>
                     {/if}
                   </div>
-                  <p class="text-xs text-neutral-600 dark:text-neutral-400">
-                    <span class="font-mono text-sky-600 dark:text-sky-400"
+                  <p class="text-xs text-[var(--ca-text-secondary)]">
+                    <span class="font-mono text-[var(--ca-brand)]"
                       >{job.schedule}</span
                     >
                     — {intlLocale() === "id"
@@ -2210,8 +2210,8 @@
                         <span
                           class="ml-1 font-mono text-[10px] font-medium {job.last_status ===
                           'success'
-                            ? 'text-emerald-500'
-                            : 'text-red-500'}">({job.last_status})</span
+                            ? 'text-[var(--ca-success)]'
+                            : 'text-[var(--ca-danger)]'}">({job.last_status})</span
                         >
                       {/if}
                     </span>
@@ -2233,14 +2233,14 @@
                       <button
                         type="button"
                         onclick={() => handleSaveSchedule(job.key)}
-                        class="px-2.5 py-1 bg-sky-600 hover:bg-sky-500 text-white text-xs font-medium rounded transition-colors"
+                        class="px-2.5 py-1 bg-[var(--ca-brand)] hover:bg-[var(--ca-brand)]/90 text-[var(--ca-brand-contrast)] text-xs font-medium rounded transition-colors"
                       >
                         {t("settings.schedules.save")}
                       </button>
                       <button
                         type="button"
                         onclick={() => (editingJobKey = null)}
-                        class="px-2.5 py-1 bg-neutral-200 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 text-xs font-medium rounded transition-colors"
+                        class="px-2.5 py-1 bg-[var(--ca-surface-subtle)] text-[var(--ca-text-secondary)] text-xs font-medium rounded transition-colors"
                       >
                         {t("settings.schedules.cancel")}
                       </button>
@@ -2252,7 +2252,7 @@
                   <button
                     type="button"
                     onclick={() => handleToggleJob(job)}
-                    class="px-2.5 py-1 text-xs font-medium rounded border border-neutral-300 dark:border-neutral-700 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
+                    class="px-2.5 py-1 text-xs font-medium rounded border border-[var(--ca-border)] text-[var(--ca-text-secondary)] hover:bg-[var(--ca-surface-elevated)] transition-colors"
                   >
                     {job.enabled
                       ? t("settings.schedules.disabled")
@@ -2264,7 +2264,7 @@
                       editingJobKey = job.key;
                       editScheduleVal = job.schedule;
                     }}
-                    class="px-2.5 py-1 text-xs font-medium rounded border border-neutral-300 dark:border-neutral-700 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
+                    class="px-2.5 py-1 text-xs font-medium rounded border border-[var(--ca-border)] text-[var(--ca-text-secondary)] hover:bg-[var(--ca-surface-elevated)] transition-colors"
                   >
                     {t("settings.schedules.editSchedule")}
                   </button>
@@ -2272,7 +2272,7 @@
                     type="button"
                     disabled={isRunningJob === job.key}
                     onclick={() => handleRunNow(job.key)}
-                    class="px-3 py-1 bg-sky-600 hover:bg-sky-500 disabled:opacity-50 text-white text-xs font-medium rounded transition-colors"
+                    class="px-3 py-1 bg-[var(--ca-brand)] hover:bg-[var(--ca-brand)]/90 disabled:opacity-50 text-[var(--ca-brand-contrast)] text-xs font-medium rounded transition-colors"
                   >
                     {isRunningJob === job.key
                       ? t("settings.schedules.running")
@@ -2287,9 +2287,9 @@
 
       <!-- Run History -->
       <div
-        class="space-y-4 pt-4 border-t border-neutral-200 dark:border-neutral-800"
+        class="space-y-4 pt-4 border-t border-[var(--ca-border)]"
       >
-        <h3 class="text-base font-semibold text-neutral-900 dark:text-white">
+        <h3 class="text-base font-semibold text-[var(--ca-text-primary)]">
           {t("settings.schedules.historyTitle")}
         </h3>
         {#if schedulerHistory.length === 0}
@@ -2299,7 +2299,7 @@
             <table class="min-w-full text-xs text-left">
               <thead>
                 <tr
-                  class="border-b border-neutral-200 dark:border-neutral-800 text-neutral-500"
+                  class="border-b border-[var(--ca-border)] text-[var(--ca-text-muted)]"
                 >
                   <th class="py-2 pr-4 font-medium">Job</th>
                   <th class="py-2 pr-4 font-medium">Status</th>
@@ -2308,20 +2308,20 @@
                 </tr>
               </thead>
               <tbody
-                class="divide-y divide-neutral-100 dark:divide-neutral-800/50"
+                class="divide-y divide-[var(--ca-border)]"
               >
                 {#each schedulerHistory.slice(0, 20) as rec}
                   <tr>
                     <td
-                      class="py-2 pr-4 font-mono text-neutral-700 dark:text-neutral-300"
+                      class="py-2 pr-4 font-mono text-[var(--ca-text-secondary)]"
                       >{rec.job_key}</td
                     >
                     <td class="py-2 pr-4">
                       <span
                         class="px-1.5 py-0.5 rounded text-[10px] font-mono font-medium {rec.status ===
                         'success'
-                          ? 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400'
-                          : 'bg-red-100 dark:bg-red-950/60 text-red-700 dark:text-red-400'}"
+                          ? 'bg-[var(--ca-success)] text-[var(--ca-success)]'
+                          : 'bg-[var(--ca-danger)] text-[var(--ca-danger)]'}"
                       >
                         {rec.status}
                       </span>
@@ -2330,7 +2330,7 @@
                       {new Date(rec.started_at * 1000).toLocaleTimeString()}
                     </td>
                     <td
-                      class="py-2 text-neutral-800 dark:text-neutral-200 break-words"
+                      class="py-2 text-[var(--ca-text-primary)] break-words"
                       >{rec.message}</td
                     >
                   </tr>
@@ -2344,7 +2344,7 @@
   {:else if activeTab === "integrations"}
     <div class="{CARD} space-y-8">
       <div>
-        <h2 class="text-lg font-semibold text-neutral-900 dark:text-white">
+        <h2 class="text-lg font-semibold text-[var(--ca-text-primary)]">
           {t("settings.integrations.title")}
         </h2>
         <p class="text-xs {MUTED}">{t("settings.integrations.subtitle")}</p>
@@ -2352,7 +2352,7 @@
 
       <!-- Registered Connectors -->
       <div class="space-y-4">
-        <h3 class="text-base font-semibold text-neutral-900 dark:text-white">
+        <h3 class="text-base font-semibold text-[var(--ca-text-primary)]">
           {t("settings.integrations.connectorsTitle")}
         </h3>
         {#if integrationsList.length === 0}
@@ -2368,35 +2368,35 @@
                 <div class="space-y-1 min-w-0">
                   <div class="flex items-center gap-2 flex-wrap">
                     <span
-                      class="text-sm font-semibold text-neutral-900 dark:text-white"
+                      class="text-sm font-semibold text-[var(--ca-text-primary)]"
                       >{intg.key}</span
                     >
                     <span
-                      class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-400"
+                      class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[var(--ca-surface-elevated)] text-[var(--ca-text-secondary)]"
                     >
                       {intg.kind}
                     </span>
                     <span
-                      class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-sky-100 dark:bg-sky-950/50 text-sky-700 dark:text-sky-400"
+                      class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[var(--ca-brand)] text-[var(--ca-brand)]"
                     >
                       auth: {intg.auth_kind}
                     </span>
                     {#if intg.has_secret}
                       <span
-                        class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-400 font-medium"
+                        class="text-[10px] px-1.5 py-0.5 rounded bg-[var(--ca-success)] text-[var(--ca-success)] font-medium"
                       >
                         {t("settings.integrations.secretConfigured")}
                       </span>
                     {:else}
                       <span
-                        class="text-[10px] px-1.5 py-0.5 rounded bg-neutral-200 dark:bg-neutral-800 text-neutral-500 font-medium"
+                        class="text-[10px] px-1.5 py-0.5 rounded bg-[var(--ca-surface-subtle)] text-[var(--ca-text-muted)] font-medium"
                       >
                         {t("settings.integrations.noSecret")}
                       </span>
                     {/if}
                   </div>
                   <p
-                    class="text-xs font-mono text-neutral-500 dark:text-neutral-400 truncate"
+                    class="text-xs font-mono text-[var(--ca-text-muted)] truncate"
                   >
                     {intg.base_url}
                   </p>
@@ -2414,14 +2414,14 @@
                       <button
                         type="button"
                         onclick={() => handleSaveSecret(intg.key)}
-                        class="px-2.5 py-1 bg-sky-600 hover:bg-sky-500 text-white text-xs font-medium rounded transition-colors"
+                        class="px-2.5 py-1 bg-[var(--ca-brand)] hover:bg-[var(--ca-brand)]/90 text-[var(--ca-brand-contrast)] text-xs font-medium rounded transition-colors"
                       >
                         {t("settings.integrations.saveSecret")}
                       </button>
                       <button
                         type="button"
                         onclick={() => (editingSecretKey = null)}
-                        class="px-2.5 py-1 bg-neutral-200 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 text-xs font-medium rounded transition-colors"
+                        class="px-2.5 py-1 bg-[var(--ca-surface-subtle)] text-[var(--ca-text-secondary)] text-xs font-medium rounded transition-colors"
                       >
                         {t("settings.schedules.cancel")}
                       </button>
@@ -2438,7 +2438,7 @@
                       editingSecretKey = intg.key;
                       secretInputVal = "";
                     }}
-                    class="px-2.5 py-1 text-xs font-medium rounded border border-neutral-300 dark:border-neutral-700 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
+                    class="px-2.5 py-1 text-xs font-medium rounded border border-[var(--ca-border)] text-[var(--ca-text-secondary)] hover:bg-[var(--ca-surface-elevated)] transition-colors"
                   >
                     {t("settings.integrations.setSecret")}
                   </button>
@@ -2446,7 +2446,7 @@
                     <button
                       type="button"
                       onclick={() => handleDeleteSecret(intg.key)}
-                      class="px-2.5 py-1 text-xs font-medium rounded border border-red-300 dark:border-red-900 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/30 transition-colors"
+                      class="px-2.5 py-1 text-xs font-medium rounded border border-[var(--ca-danger)] text-[var(--ca-danger)] hover:bg-[var(--ca-danger)]/90 transition-colors"
                     >
                       {t("settings.integrations.deleteSecret")}
                     </button>
@@ -2455,7 +2455,7 @@
                     type="button"
                     disabled={testingKey === intg.key}
                     onclick={() => handleTestConnection(intg.key)}
-                    class="px-3 py-1 bg-sky-600 hover:bg-sky-500 disabled:opacity-50 text-white text-xs font-medium rounded transition-colors"
+                    class="px-3 py-1 bg-[var(--ca-brand)] hover:bg-[var(--ca-brand)]/90 disabled:opacity-50 text-[var(--ca-brand-contrast)] text-xs font-medium rounded transition-colors"
                   >
                     {testingKey === intg.key
                       ? t("settings.integrations.testing")
@@ -2470,17 +2470,17 @@
 
       <!-- Offline Outbox Queue -->
       <div
-        class="space-y-4 pt-4 border-t border-neutral-200 dark:border-neutral-800"
+        class="space-y-4 pt-4 border-t border-[var(--ca-border)]"
       >
         <div class="flex items-center justify-between">
-          <h3 class="text-base font-semibold text-neutral-900 dark:text-white">
+          <h3 class="text-base font-semibold text-[var(--ca-text-primary)]">
             {t("settings.integrations.outboxTitle")}
           </h3>
           <button
             type="button"
             disabled={isFlushingOutbox || outboxItems.length === 0}
             onclick={handleFlushOutbox}
-            class="px-3 py-1 bg-sky-600 hover:bg-sky-500 disabled:opacity-50 text-white text-xs font-medium rounded transition-colors"
+            class="px-3 py-1 bg-[var(--ca-brand)] hover:bg-[var(--ca-brand)]/90 disabled:opacity-50 text-[var(--ca-brand-contrast)] text-xs font-medium rounded transition-colors"
           >
             {isFlushingOutbox
               ? t("settings.integrations.flushing")
@@ -2495,7 +2495,7 @@
             <table class="min-w-full text-xs text-left">
               <thead>
                 <tr
-                  class="border-b border-neutral-200 dark:border-neutral-800 text-neutral-500"
+                  class="border-b border-[var(--ca-border)] text-[var(--ca-text-muted)]"
                 >
                   <th class="py-2 pr-4">{t("settings.integrations.method")}</th>
                   <th class="py-2 pr-4">Endpoint</th>
@@ -2507,7 +2507,7 @@
                 </tr>
               </thead>
               <tbody
-                class="divide-y divide-neutral-100 dark:divide-neutral-800/50"
+                class="divide-y divide-[var(--ca-border)]"
               >
                 {#each outboxItems as item}
                   <tr>
@@ -2515,17 +2515,17 @@
                       >{item.method}</td
                     >
                     <td
-                      class="py-2 pr-4 font-mono text-neutral-600 dark:text-neutral-400"
+                      class="py-2 pr-4 font-mono text-[var(--ca-text-secondary)]"
                       >{item.endpoint}</td
                     >
                     <td class="py-2 pr-4">
                       <span
                         class="px-1.5 py-0.5 rounded font-mono text-[10px] font-medium {item.status ===
                         'flushed'
-                          ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-400'
+                          ? 'bg-[var(--ca-success)] text-[var(--ca-success)]'
                           : item.status === 'dead_letter'
-                            ? 'bg-red-100 text-red-700 dark:bg-red-950/50 dark:text-red-400'
-                            : 'bg-neutral-100 text-neutral-600 dark:bg-neutral-800 dark:text-neutral-400'}"
+                            ? 'bg-[var(--ca-danger)] text-[var(--ca-danger)]'
+                            : 'bg-[var(--ca-surface-elevated)] text-[var(--ca-text-secondary)]'}"
                       >
                         {item.status}
                       </span>
@@ -2533,7 +2533,7 @@
                     <td class="py-2 pr-4 font-mono"
                       >{item.attempts}/{item.max_attempts}</td
                     >
-                    <td class="py-2 text-neutral-500"
+                    <td class="py-2 text-[var(--ca-text-muted)]"
                       >{new Date(
                         item.created_at * 1000,
                       ).toLocaleTimeString()}</td
@@ -2548,9 +2548,9 @@
 
       <!-- Request Logs (Sanitized) -->
       <div
-        class="space-y-4 pt-4 border-t border-neutral-200 dark:border-neutral-800"
+        class="space-y-4 pt-4 border-t border-[var(--ca-border)]"
       >
-        <h3 class="text-base font-semibold text-neutral-900 dark:text-white">
+        <h3 class="text-base font-semibold text-[var(--ca-text-primary)]">
           {t("settings.integrations.logsTitle")}
         </h3>
         {#if requestLogs.length === 0}
@@ -2560,7 +2560,7 @@
             <table class="min-w-full text-xs text-left">
               <thead>
                 <tr
-                  class="border-b border-neutral-200 dark:border-neutral-800 text-neutral-500"
+                  class="border-b border-[var(--ca-border)] text-[var(--ca-text-muted)]"
                 >
                   <th class="py-2 pr-4">{t("settings.integrations.method")}</th>
                   <th class="py-2 pr-4">{t("settings.integrations.host")}</th>
@@ -2573,33 +2573,33 @@
                 </tr>
               </thead>
               <tbody
-                class="divide-y divide-neutral-100 dark:divide-neutral-800/50"
+                class="divide-y divide-[var(--ca-border)]"
               >
                 {#each requestLogs as log}
                   <tr>
                     <td class="py-2 pr-4 font-mono font-medium">{log.method}</td
                     >
-                    <td class="py-2 pr-4 font-mono text-neutral-500"
+                    <td class="py-2 pr-4 font-mono text-[var(--ca-text-muted)]"
                       >{log.host}</td
                     >
                     <td
-                      class="py-2 pr-4 font-mono text-neutral-600 dark:text-neutral-400 max-w-xs truncate"
+                      class="py-2 pr-4 font-mono text-[var(--ca-text-secondary)] max-w-xs truncate"
                       >{log.path}</td
                     >
                     <td class="py-2 pr-4">
                       <span
                         class="font-mono text-[11px] {log.status >= 200 &&
                         log.status < 300
-                          ? 'text-emerald-500 font-semibold'
-                          : 'text-red-500 font-semibold'}"
+                          ? 'text-[var(--ca-success)] font-semibold'
+                          : 'text-[var(--ca-danger)] font-semibold'}"
                       >
                         {log.status}
                       </span>
                     </td>
-                    <td class="py-2 pr-4 font-mono text-neutral-500"
+                    <td class="py-2 pr-4 font-mono text-[var(--ca-text-muted)]"
                       >{log.duration_ms}ms</td
                     >
-                    <td class="py-2 text-neutral-500"
+                    <td class="py-2 text-[var(--ca-text-muted)]"
                       >{new Date(log.timestamp * 1000).toLocaleTimeString()}</td
                     >
                   </tr>
@@ -2613,7 +2613,7 @@
   {:else if activeTab === "dataIo"}
     <div class="{CARD} space-y-8">
       <div>
-        <h2 class="text-lg font-semibold text-neutral-900 dark:text-white">
+        <h2 class="text-lg font-semibold text-[var(--ca-text-primary)]">
           {t("settings.dataIo.title")}
         </h2>
         <p class="text-xs {MUTED}">{t("settings.dataIo.subtitle")}</p>
@@ -2626,14 +2626,14 @@
         <div>
           <label
             for="entity-select"
-            class="block text-xs font-semibold text-neutral-700 dark:text-neutral-300 mb-1"
+            class="block text-xs font-semibold text-[var(--ca-text-secondary)] mb-1"
           >
             {t("settings.dataIo.selectEntity")}
           </label>
           <select
             id="entity-select"
             bind:value={selectedEntityKey}
-            class="text-xs rounded border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 px-3 py-1.5 text-neutral-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-sky-500"
+            class="text-xs rounded border border-[var(--ca-border)] bg-[var(--ca-surface)] px-3 py-1.5 text-[var(--ca-text-primary)] focus:outline-none focus:ring-1 focus:ring-[var(--ca-brand)]"
           >
             {#each entitiesList as ent}
               <option value={ent.key}>{ent.label_en} ({ent.key})</option>
@@ -2648,21 +2648,21 @@
           <button
             type="button"
             onclick={() => handleDownloadTemplate("csv")}
-            class="text-xs px-2.5 py-1 rounded border border-neutral-300 dark:border-neutral-700 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition"
+            class="text-xs px-2.5 py-1 rounded border border-[var(--ca-border)] hover:bg-[var(--ca-surface-elevated)] transition"
           >
             CSV
           </button>
           <button
             type="button"
             onclick={() => handleDownloadTemplate("xlsx")}
-            class="text-xs px-2.5 py-1 rounded border border-neutral-300 dark:border-neutral-700 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition"
+            class="text-xs px-2.5 py-1 rounded border border-[var(--ca-border)] hover:bg-[var(--ca-surface-elevated)] transition"
           >
             XLSX
           </button>
           <button
             type="button"
             onclick={() => handleDownloadTemplate("json")}
-            class="text-xs px-2.5 py-1 rounded border border-neutral-300 dark:border-neutral-700 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition"
+            class="text-xs px-2.5 py-1 rounded border border-[var(--ca-border)] hover:bg-[var(--ca-surface-elevated)] transition"
           >
             JSON
           </button>
@@ -2671,17 +2671,17 @@
 
       <!-- Export Section -->
       <div class="{SUBCARD} space-y-4">
-        <h3 class="text-sm font-semibold text-neutral-900 dark:text-white">
+        <h3 class="text-sm font-semibold text-[var(--ca-text-primary)]">
           {t("settings.dataIo.exportSection")}
         </h3>
         <div class="flex items-center gap-4 flex-wrap">
           <label
-            class="text-xs font-medium text-neutral-700 dark:text-neutral-300"
+            class="text-xs font-medium text-[var(--ca-text-secondary)]"
           >
             {t("settings.dataIo.exportFormat")}:
             <select
               bind:value={exportFormat}
-              class="ml-2 text-xs rounded border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 px-2 py-1 text-neutral-900 dark:text-white"
+              class="ml-2 text-xs rounded border border-[var(--ca-border)] bg-[var(--ca-surface)] px-2 py-1 text-[var(--ca-text-primary)]"
             >
               <option value="csv">CSV</option>
               <option value="xlsx">XLSX</option>
@@ -2692,7 +2692,7 @@
             type="button"
             disabled={exportingEntity}
             onclick={handleExportEntityData}
-            class="text-xs px-4 py-1.5 rounded bg-sky-600 hover:bg-sky-500 text-white font-medium transition disabled:opacity-50"
+            class="text-xs px-4 py-1.5 rounded bg-[var(--ca-brand)] hover:bg-[var(--ca-brand)]/90 text-[var(--ca-brand-contrast)] font-medium transition disabled:opacity-50"
           >
             {exportingEntity
               ? "Exporting..."
@@ -2701,7 +2701,7 @@
         </div>
         {#if lastExportResult}
           <div
-            class="p-3 rounded bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 text-xs text-emerald-800 dark:text-emerald-300 font-mono"
+            class="p-3 rounded bg-[var(--ca-success)] border border-[var(--ca-success)] text-xs text-[var(--ca-success)] font-mono"
           >
             {t("settings.dataIo.exportSuccess", {
               count: lastExportResult.row_count,
@@ -2713,14 +2713,14 @@
 
       <!-- Import Section -->
       <div class="{SUBCARD} space-y-5">
-        <h3 class="text-sm font-semibold text-neutral-900 dark:text-white">
+        <h3 class="text-sm font-semibold text-[var(--ca-text-primary)]">
           {t("settings.dataIo.importSection")}
         </h3>
 
         <div>
           <label
             for="import-file"
-            class="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1"
+            class="block text-xs font-medium text-[var(--ca-text-secondary)] mb-1"
           >
             {t("settings.dataIo.chooseFile")}
           </label>
@@ -2729,29 +2729,29 @@
             type="file"
             accept=".csv,.xlsx,.json"
             onchange={handleFileSelect}
-            class="text-xs text-neutral-600 dark:text-neutral-400 file:mr-3 file:py-1.5 file:px-3 file:rounded file:border-0 file:text-xs file:font-medium file:bg-neutral-200 dark:file:bg-neutral-800 file:text-neutral-900 dark:file:text-white hover:file:cursor-pointer"
+            class="text-xs text-[var(--ca-text-secondary)] file:mr-3 file:py-1.5 file:px-3 file:rounded file:border-0 file:text-xs file:font-medium file:bg-[var(--ca-surface-subtle)] file:text-[var(--ca-text-primary)] hover:file:cursor-pointer"
           />
         </div>
 
         {#if importFileInfo}
           <!-- Column Mapping -->
           <div class="space-y-2">
-            <h4 class="text-xs font-semibold text-neutral-900 dark:text-white">
+            <h4 class="text-xs font-semibold text-[var(--ca-text-primary)]">
               {t("settings.dataIo.autoMappingTitle")}
             </h4>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
               {#each importFileInfo.columns as col}
                 <div
-                  class="flex items-center justify-between gap-2 p-2 rounded bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800"
+                  class="flex items-center justify-between gap-2 p-2 rounded bg-[var(--ca-surface-elevated)] border border-[var(--ca-border)]"
                 >
                   <span
-                    class="text-xs font-mono text-neutral-700 dark:text-neutral-300 truncate"
+                    class="text-xs font-mono text-[var(--ca-text-secondary)] truncate"
                     >{col}</span
                   >
-                  <span class="text-xs text-neutral-400">→</span>
+                  <span class="text-xs text-[var(--ca-text-muted)]">→</span>
                   <select
                     bind:value={importMapping[col]}
-                    class="text-xs rounded border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-950 px-2 py-1 text-neutral-900 dark:text-white"
+                    class="text-xs rounded border border-[var(--ca-border)] bg-[var(--ca-surface)] px-2 py-1 text-[var(--ca-text-primary)]"
                   >
                     <option value="">(ignore)</option>
                     {#each entitiesList.find((e) => e.key === selectedEntityKey)?.fields ?? [] as f}
@@ -2767,7 +2767,7 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
             <div>
               <span
-                class="block text-xs font-semibold text-neutral-900 dark:text-white mb-1.5"
+                class="block text-xs font-semibold text-[var(--ca-text-primary)] mb-1.5"
               >
                 {t("settings.dataIo.importMode")}
               </span>
@@ -2801,7 +2801,7 @@
 
             <div>
               <span
-                class="block text-xs font-semibold text-neutral-900 dark:text-white mb-1.5"
+                class="block text-xs font-semibold text-[var(--ca-text-primary)] mb-1.5"
               >
                 {t("settings.dataIo.importStrategy")}
               </span>
@@ -2832,7 +2832,7 @@
               type="button"
               disabled={previewingImport}
               onclick={handleDryRun}
-              class="text-xs px-3.5 py-1.5 rounded border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 hover:bg-neutral-100 dark:hover:bg-neutral-800 text-neutral-900 dark:text-white font-medium transition disabled:opacity-50"
+              class="text-xs px-3.5 py-1.5 rounded border border-[var(--ca-border)] bg-[var(--ca-surface)] hover:bg-[var(--ca-surface-elevated)] text-[var(--ca-text-primary)] font-medium transition disabled:opacity-50"
             >
               {previewingImport
                 ? "Previewing..."
@@ -2842,7 +2842,7 @@
               type="button"
               disabled={executingImport}
               onclick={handleExecuteImport}
-              class="text-xs px-4 py-1.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white font-medium transition disabled:opacity-50"
+              class="text-xs px-4 py-1.5 rounded bg-[var(--ca-success)] hover:bg-[var(--ca-success)]/90 text-white font-medium transition disabled:opacity-50"
             >
               {executingImport
                 ? "Executing..."
@@ -2854,22 +2854,22 @@
         <!-- Dry Run Preview -->
         {#if importPreview}
           <div
-            class="space-y-3 pt-3 border-t border-neutral-200 dark:border-neutral-800"
+            class="space-y-3 pt-3 border-t border-[var(--ca-border)]"
           >
             <div class="flex items-center justify-between">
               <h4
-                class="text-xs font-semibold text-neutral-900 dark:text-white"
+                class="text-xs font-semibold text-[var(--ca-text-primary)]"
               >
                 {t("settings.dataIo.previewTitle")}
               </h4>
               <div class="flex items-center gap-3 text-xs">
-                <span class="text-emerald-600 dark:text-emerald-400 font-medium"
+                <span class="text-[var(--ca-success)] font-medium"
                   >{t("settings.dataIo.validInsert")}: {importPreview.to_insert}</span
                 >
-                <span class="text-sky-600 dark:text-sky-400 font-medium"
+                <span class="text-[var(--ca-brand)] font-medium"
                   >{t("settings.dataIo.validUpdate")}: {importPreview.to_update}</span
                 >
-                <span class="text-rose-600 dark:text-rose-400 font-medium"
+                <span class="text-[var(--ca-danger)] font-medium"
                   >{t("settings.dataIo.invalidCount")}: {importPreview.invalid_count}</span
                 >
               </div>
@@ -2877,10 +2877,10 @@
 
             <div class="overflow-x-auto">
               <table
-                class="w-full text-left text-xs border border-neutral-200 dark:border-neutral-800 rounded"
+                class="w-full text-left text-xs border border-[var(--ca-border)] rounded"
               >
                 <thead
-                  class="bg-neutral-100 dark:bg-neutral-900 text-neutral-600 dark:text-neutral-400"
+                  class="bg-[var(--ca-surface-elevated)] text-[var(--ca-text-secondary)]"
                 >
                   <tr>
                     <th class="p-2">#</th>
@@ -2889,33 +2889,33 @@
                   </tr>
                 </thead>
                 <tbody
-                  class="divide-y divide-neutral-200 dark:divide-neutral-800"
+                  class="divide-y divide-[var(--ca-border)]"
                 >
                   {#each importPreview.preview_rows as row}
-                    <tr class="hover:bg-neutral-50 dark:hover:bg-neutral-950">
+                    <tr class="hover:bg-[var(--ca-surface-elevated)]">
                       <td class="p-2 font-mono">{row.row_number}</td>
                       <td class="p-2">
                         {#if row.action === "insert"}
                           <span
-                            class="px-1.5 py-0.5 rounded text-[10px] bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-400"
+                            class="px-1.5 py-0.5 rounded text-[10px] bg-[var(--ca-success)] text-[var(--ca-success)]"
                             >insert</span
                           >
                         {:else if row.action === "update"}
                           <span
-                            class="px-1.5 py-0.5 rounded text-[10px] bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-400"
+                            class="px-1.5 py-0.5 rounded text-[10px] bg-[var(--ca-brand)] text-[var(--ca-brand)]"
                             >update</span
                           >
                         {:else}
                           <span
-                            class="px-1.5 py-0.5 rounded text-[10px] bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-400"
+                            class="px-1.5 py-0.5 rounded text-[10px] bg-[var(--ca-danger)] text-[var(--ca-danger)]"
                             >invalid</span
                           >
                         {/if}
                       </td>
                       <td
                         class="p-2 font-mono text-[11px] {row.error
-                          ? 'text-rose-500'
-                          : 'text-neutral-600 dark:text-neutral-400'}"
+                          ? 'text-[var(--ca-danger)]'
+                          : 'text-[var(--ca-text-secondary)]'}"
                       >
                         {row.error ?? JSON.stringify(row.values)}
                       </td>
@@ -2930,13 +2930,13 @@
         <!-- Execution Report -->
         {#if importExecutionReport}
           <div
-            class="space-y-3 pt-3 border-t border-neutral-200 dark:border-neutral-800"
+            class="space-y-3 pt-3 border-t border-[var(--ca-border)]"
           >
             <div
-              class="p-3 rounded bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 flex items-center justify-between flex-wrap gap-2"
+              class="p-3 rounded bg-[var(--ca-surface-elevated)] border border-[var(--ca-border)] flex items-center justify-between flex-wrap gap-2"
             >
               <span
-                class="text-xs font-medium text-neutral-900 dark:text-white"
+                class="text-xs font-medium text-[var(--ca-text-primary)]"
               >
                 {t("settings.dataIo.importResultSuccess", {
                   inserted: importExecutionReport.inserted,
@@ -2948,7 +2948,7 @@
                 <button
                   type="button"
                   onclick={handleDownloadFailedCsv}
-                  class="text-xs px-2.5 py-1 rounded bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300 font-medium hover:bg-rose-200 dark:hover:bg-rose-900 transition"
+                  class="text-xs px-2.5 py-1 rounded bg-[var(--ca-danger)] text-[var(--ca-danger)] font-medium hover:bg-[var(--ca-danger)]/90 transition"
                 >
                   {t("settings.dataIo.downloadFailedCsv")} ({importExecutionReport
                     .failed.length})
@@ -2962,7 +2962,7 @@
   {:else if activeTab === "performance"}
     <div class="{CARD} space-y-6">
       <div>
-        <h2 class="text-lg font-semibold text-neutral-900 dark:text-white">
+        <h2 class="text-lg font-semibold text-[var(--ca-text-primary)]">
           {t("settings.performance.title")}
         </h2>
         <p class="{MUTED} text-sm mt-1">{t("settings.performance.subtitle")}</p>
@@ -2971,13 +2971,13 @@
       <!-- 1. Background Memory Saving (Toggleable, On by default) -->
       <div class="{SUBCARD} flex items-start justify-between gap-4">
         <div class="min-w-0">
-          <p class="text-sm font-medium text-neutral-900 dark:text-white">
+          <p class="text-sm font-medium text-[var(--ca-text-primary)]">
             {t("settings.performance.backgroundTitle")}
           </p>
           <p class="text-xs {MUTED} mt-1 leading-relaxed">
             {t("settings.performance.backgroundBody")}
           </p>
-          <p class="text-[11px] text-neutral-500 mt-2">
+          <p class="text-[11px] text-[var(--ca-text-muted)] mt-2">
             {t("settings.performance.recommended")}
           </p>
         </div>
@@ -2992,8 +2992,8 @@
               backgroundMemorySaving: !backgroundMemorySaving,
             })}
           class="relative shrink-0 w-11 h-6 rounded-full transition-colors disabled:opacity-50 {backgroundMemorySaving
-            ? 'bg-sky-600'
-            : 'bg-neutral-300 dark:bg-neutral-700'} cursor-pointer"
+            ? 'bg-[var(--ca-brand)]'
+            : 'bg-[var(--ca-surface-subtle)]'} cursor-pointer"
         >
           <span
             class="absolute top-0.5 left-0.5 w-5 h-5 rounded-full bg-white shadow transition-transform {backgroundMemorySaving
@@ -3006,13 +3006,13 @@
       <!-- 2. GPU Acceleration (Off by default) -->
       <div class="{SUBCARD} flex items-start justify-between gap-4">
         <div class="min-w-0">
-          <p class="text-sm font-medium text-neutral-900 dark:text-white">
+          <p class="text-sm font-medium text-[var(--ca-text-primary)]">
             {t("settings.performance.gpuTitle")}
           </p>
           <p class="text-xs {MUTED} mt-1 leading-relaxed">
             {t("settings.performance.gpuBody")}
           </p>
-          <p class="text-[11px] text-neutral-500 mt-2">
+          <p class="text-[11px] text-[var(--ca-text-muted)] mt-2">
             {t("settings.performance.recommendedGpuOff")} · {t(
               "settings.performance.restartNote",
             )}
@@ -3030,8 +3030,8 @@
               true,
             )}
           class="relative shrink-0 w-11 h-6 rounded-full transition-colors disabled:opacity-50 {gpuAcceleration
-            ? 'bg-sky-600'
-            : 'bg-neutral-300 dark:bg-neutral-700'} cursor-pointer"
+            ? 'bg-[var(--ca-brand)]'
+            : 'bg-[var(--ca-surface-subtle)]'} cursor-pointer"
         >
           <span
             class="absolute top-0.5 left-0.5 w-5 h-5 rounded-full bg-white shadow transition-transform {gpuAcceleration
@@ -3044,7 +3044,7 @@
       <!-- 3. Terminal Scrollback Buffer Limit -->
       <div class="{SUBCARD} flex items-start justify-between gap-4">
         <div class="min-w-0">
-          <p class="text-sm font-medium text-neutral-900 dark:text-white">
+          <p class="text-sm font-medium text-[var(--ca-text-primary)]">
             {t("settings.performance.scrollbackTitle")}
           </p>
           <p class="text-xs {MUTED} mt-1 leading-relaxed">
@@ -3058,7 +3058,7 @@
             saveAllPerformancePrefs({
               scrollbackLines: parseInt(e.currentTarget.value, 10),
             })}
-          class="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-lg px-3 py-1.5 text-xs text-neutral-900 dark:text-white focus:outline-none focus:border-sky-500 shrink-0 cursor-pointer"
+          class="bg-[var(--ca-surface)] border border-[var(--ca-border)] rounded-lg px-3 py-1.5 text-xs text-[var(--ca-text-primary)] focus:outline-none focus:border-[var(--ca-brand)] shrink-0 cursor-pointer"
         >
           <option value={1000}>{t("settings.performance.scrollback1k")}</option>
           <option value={5000}>{t("settings.performance.scrollback5k")}</option>
@@ -3074,13 +3074,13 @@
       <!-- 4. Inactive Tab Sleep / Power Saver -->
       <div class="{SUBCARD} flex items-start justify-between gap-4">
         <div class="min-w-0">
-          <p class="text-sm font-medium text-neutral-900 dark:text-white">
+          <p class="text-sm font-medium text-[var(--ca-text-primary)]">
             {t("settings.performance.sleepTitle")}
           </p>
           <p class="text-xs {MUTED} mt-1 leading-relaxed">
             {t("settings.performance.sleepBody")}
           </p>
-          <p class="text-[11px] text-neutral-500 mt-2">
+          <p class="text-[11px] text-[var(--ca-text-muted)] mt-2">
             {t("settings.performance.recommended")}
           </p>
         </div>
@@ -3095,8 +3095,8 @@
               inactiveSessionSleep: !inactiveSessionSleep,
             })}
           class="relative shrink-0 w-11 h-6 rounded-full transition-colors disabled:opacity-50 {inactiveSessionSleep
-            ? 'bg-sky-600'
-            : 'bg-neutral-300 dark:bg-neutral-700'} cursor-pointer"
+            ? 'bg-[var(--ca-brand)]'
+            : 'bg-[var(--ca-surface-subtle)]'} cursor-pointer"
         >
           <span
             class="absolute top-0.5 left-0.5 w-5 h-5 rounded-full bg-white shadow transition-transform {inactiveSessionSleep
@@ -3109,7 +3109,7 @@
       <!-- 5. Low-Power Mode (30 FPS Limiter) -->
       <div class="{SUBCARD} flex items-start justify-between gap-4">
         <div class="min-w-0">
-          <p class="text-sm font-medium text-neutral-900 dark:text-white">
+          <p class="text-sm font-medium text-[var(--ca-text-primary)]">
             {t("settings.performance.lowPowerTitle")}
           </p>
           <p class="text-xs {MUTED} mt-1 leading-relaxed">
@@ -3125,8 +3125,8 @@
           onclick={() =>
             saveAllPerformancePrefs({ lowPowerMode: !lowPowerMode })}
           class="relative shrink-0 w-11 h-6 rounded-full transition-colors disabled:opacity-50 {lowPowerMode
-            ? 'bg-sky-600'
-            : 'bg-neutral-300 dark:bg-neutral-700'} cursor-pointer"
+            ? 'bg-[var(--ca-brand)]'
+            : 'bg-[var(--ca-surface-subtle)]'} cursor-pointer"
         >
           <span
             class="absolute top-0.5 left-0.5 w-5 h-5 rounded-full bg-white shadow transition-transform {lowPowerMode
@@ -3139,7 +3139,7 @@
       <!-- 6. Lock Screen Animation (On by default) -->
       <div class="{SUBCARD} flex items-start justify-between gap-4">
         <div class="min-w-0">
-          <p class="text-sm font-medium text-neutral-900 dark:text-white">
+          <p class="text-sm font-medium text-[var(--ca-text-primary)]">
             {t("settings.performance.lockAnimationTitle")}
           </p>
           <p class="text-xs {MUTED} mt-1 leading-relaxed">
@@ -3153,8 +3153,8 @@
           aria-label={t("settings.performance.lockAnimationTitle")}
           onclick={() => setReduceMotion(!appearance.reduceMotion)}
           class="relative shrink-0 w-11 h-6 rounded-full transition-colors {!appearance.reduceMotion
-            ? 'bg-sky-600'
-            : 'bg-neutral-300 dark:bg-neutral-700'} cursor-pointer"
+            ? 'bg-[var(--ca-brand)]'
+            : 'bg-[var(--ca-surface-subtle)]'} cursor-pointer"
         >
           <span
             class="absolute top-0.5 left-0.5 w-5 h-5 rounded-full bg-white shadow transition-transform {!appearance.reduceMotion
@@ -3167,7 +3167,7 @@
   {:else if activeTab === "shortcuts"}
     <div class="{CARD} space-y-6">
       <div>
-        <h2 class="text-lg font-semibold text-neutral-900 dark:text-white">
+        <h2 class="text-lg font-semibold text-[var(--ca-text-primary)]">
           {t("settings.shortcuts.title")}
         </h2>
         <p class="{MUTED} text-sm mt-1">{t("settings.shortcuts.subtitle")}</p>
@@ -3176,7 +3176,7 @@
       <div class="space-y-4">
         {#each SHORTCUT_GROUPS as group, gi (group.title)}
           <h3
-            class="text-sm font-semibold text-neutral-600 dark:text-neutral-300 uppercase tracking-wider {gi >
+            class="text-sm font-semibold text-[var(--ca-text-secondary)] uppercase tracking-wider {gi >
             0
               ? 'pt-2'
               : ''}"
@@ -3186,18 +3186,18 @@
           <div class="space-y-2">
             {#each group.items as item (item.label)}
               <div
-                class="flex justify-between items-center gap-3 p-3 bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-md"
+                class="flex justify-between items-center gap-3 p-3 bg-[var(--ca-surface-elevated)] border border-[var(--ca-border)] rounded-md"
               >
-                <span class="text-sm text-neutral-800 dark:text-neutral-200"
+                <span class="text-sm text-[var(--ca-text-primary)]"
                   >{t(`settings.shortcuts.${item.label}`, item.vars)}</span
                 >
                 <span
-                  class="flex flex-wrap justify-end items-center gap-1.5 text-xs text-neutral-500"
+                  class="flex flex-wrap justify-end items-center gap-1.5 text-xs text-[var(--ca-text-muted)]"
                 >
                   {#each item.keys as combo, ci (ci)}
                     {#if ci > 0}<span>{t("settings.shortcuts.or")}</span>{/if}
                     <kbd
-                      class="px-2 py-1 bg-white dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700 text-neutral-700 dark:text-neutral-300 text-xs rounded font-mono whitespace-nowrap"
+                      class="px-2 py-1 bg-[var(--ca-surface)] border border-[var(--ca-border)] text-[var(--ca-text-secondary)] text-xs rounded font-mono whitespace-nowrap"
                       >{combo.join(" + ")}</kbd
                     >
                   {/each}
@@ -3220,12 +3220,12 @@
       class="fixed inset-0 z-[100] bg-black/40 dark:bg-black/70 backdrop-blur-sm flex items-center justify-center p-4"
     >
       <div
-        class="relative bg-neutral-50 dark:bg-[#0a0a0a] border border-neutral-200 dark:border-neutral-800 rounded-2xl p-6 max-w-sm w-full shadow-2xl"
+        class="relative bg-[var(--ca-surface-elevated)] border border-[var(--ca-border)] rounded-2xl p-6 max-w-sm w-full shadow-2xl"
       >
         <button
           type="button"
           onclick={() => (showProLogin = false)}
-          class="absolute top-3 right-3 p-1.5 rounded-lg text-neutral-400 hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-200 dark:hover:bg-neutral-800 transition-colors"
+          class="absolute top-3 right-3 p-1.5 rounded-lg text-[var(--ca-text-muted)] hover:text-[var(--ca-text-primary)] hover:bg-[var(--ca-surface-subtle)] transition-colors"
           aria-label={t("common.close")}
         >
           <svg
@@ -3251,17 +3251,17 @@
       class="fixed inset-0 z-[100] bg-black/40 dark:bg-black/70 backdrop-blur-sm flex items-center justify-center p-4"
     >
       <div
-        class="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl p-6 max-w-md w-full shadow-2xl space-y-4"
+        class="bg-[var(--ca-surface)] border border-[var(--ca-border)] rounded-2xl p-6 max-w-md w-full shadow-2xl space-y-4"
       >
         <div>
-          <h3 class="text-base font-bold text-neutral-900 dark:text-white">
+          <h3 class="text-base font-bold text-[var(--ca-text-primary)]">
             {t("pro.devices.limitTitle")}
           </h3>
           <p class="text-xs {MUTED} mt-1">
             {t("pro.devices.limitBody", { count: deviceLimit.limit })}
           </p>
           {#if deviceLimit.limit < PRO_PRICING.syncDevices}
-            <p class="text-xs text-sky-700 dark:text-sky-300 mt-2">
+            <p class="text-xs text-[var(--ca-brand)] mt-2">
               {t("pro.devices.limitUpsell", { count: PRO_PRICING.syncDevices })}
               <button
                 type="button"
@@ -3274,7 +3274,7 @@
           {/if}
         </div>
         <ul
-          class="divide-y divide-neutral-200 dark:divide-neutral-800 border border-neutral-200 dark:border-neutral-800 rounded-md"
+          class="divide-y divide-[var(--ca-border)] border border-[var(--ca-border)] rounded-md"
         >
           {#each deviceLimit.devices as device (device.id)}
             <li
@@ -3282,11 +3282,11 @@
             >
               <div class="min-w-0">
                 <p
-                  class="font-medium text-neutral-900 dark:text-white truncate"
+                  class="font-medium text-[var(--ca-text-primary)] truncate"
                 >
                   {device.name}
                 </p>
-                <p class="text-neutral-500 truncate">
+                <p class="text-[var(--ca-text-muted)] truncate">
                   {device.os} · {t("pro.devices.lastSeen", {
                     time: formatProTime(device.lastSeenAt),
                   })}
@@ -3295,7 +3295,7 @@
               <button
                 type="button"
                 onclick={() => removeProDevice(device.id)}
-                class="text-rose-600 dark:text-rose-400 hover:underline shrink-0"
+                class="text-[var(--ca-danger)] hover:underline shrink-0"
                 >{t("pro.devices.remove")}</button
               >
             </li>

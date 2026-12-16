@@ -48,7 +48,7 @@
   <button
     type="button"
     onclick={() => (open = !open)}
-    class="p-1.5 rounded-lg border transition-colors flex items-center justify-center {open ? 'bg-sky-500/15 border-sky-500/40 text-sky-600 dark:text-sky-400' : 'bg-neutral-50 dark:bg-neutral-900 border-neutral-200 dark:border-neutral-800 text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-800/60'}"
+    class="p-1.5 rounded-lg border transition-colors flex items-center justify-center {open ? 'bg-[var(--ca-brand)]/15 border-[var(--ca-brand)]/40 text-[var(--ca-brand)]' : 'bg-[var(--ca-surface-elevated)] border-[var(--ca-border)] text-[var(--ca-text-secondary)] hover:text-[var(--ca-text-primary)] hover:bg-[var(--ca-surface-elevated)]'}"
     title={`Workspaces: ${activeWorkspace.name}`}
     aria-label={`Workspaces: ${activeWorkspace.name}`}
   >
@@ -61,11 +61,11 @@
     <div
       role="menu"
       aria-label="Workspaces Menu"
-      class="absolute right-0 top-full mt-2 z-50 w-64 rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#141414] shadow-2xl p-2 space-y-1 text-xs animate-in fade-in zoom-in-95 duration-100"
+      class="absolute right-0 top-full mt-2 z-50 w-64 rounded-2xl border border-[var(--ca-border)] bg-[var(--ca-surface)] shadow-2xl p-2 space-y-1 text-xs animate-in fade-in zoom-in-95 duration-100"
     >
-      <div class="px-2.5 py-1.5 border-b border-neutral-100 dark:border-neutral-800 flex items-center justify-between">
-        <span class="font-bold text-neutral-900 dark:text-white">Pilih Ruang Kerja</span>
-        <span class="text-[10px] text-neutral-400 font-mono">{workspaces.length} Ruang</span>
+      <div class="px-2.5 py-1.5 border-b border-[var(--ca-border)] flex items-center justify-between">
+        <span class="font-bold text-[var(--ca-text-primary)]">Pilih Ruang Kerja</span>
+        <span class="text-[10px] text-[var(--ca-text-muted)] font-mono">{workspaces.length} Ruang</span>
       </div>
 
       <div class="space-y-1 py-1">
@@ -74,15 +74,15 @@
             type="button"
             role="menuitem"
             onclick={() => selectWorkspace(ws)}
-            class="w-full flex items-center gap-2.5 p-2 rounded-xl text-left transition-colors {activeId === ws.id ? 'bg-sky-500/10 border border-sky-500/30 text-sky-700 dark:text-sky-300' : 'hover:bg-neutral-100 dark:hover:bg-neutral-800 text-neutral-700 dark:text-neutral-300 border border-transparent'}"
+            class="w-full flex items-center gap-2.5 p-2 rounded-xl text-left transition-colors {activeId === ws.id ? 'bg-[var(--ca-brand)]/10 border border-[var(--ca-brand)]/30 text-[var(--ca-brand)]' : 'hover:bg-[var(--ca-surface-elevated)] text-[var(--ca-text-secondary)] border border-transparent'}"
           >
             <span class="w-2.5 h-2.5 rounded-full shrink-0 shadow-xs" style="background-color: {ws.color}"></span>
             <div class="min-w-0 flex-1">
-              <span class="block font-semibold truncate text-neutral-900 dark:text-white">{ws.name}</span>
-              <span class="block text-[10px] text-neutral-500 truncate">{ws.description}</span>
+              <span class="block font-semibold truncate text-[var(--ca-text-primary)]">{ws.name}</span>
+              <span class="block text-[10px] text-[var(--ca-text-muted)] truncate">{ws.description}</span>
             </div>
             {#if activeId === ws.id}
-              <svg class="w-4 h-4 text-sky-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg class="w-4 h-4 text-[var(--ca-brand)] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
               </svg>
             {/if}

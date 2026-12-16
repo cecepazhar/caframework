@@ -2,14 +2,14 @@
   let { active }: { active: 'routing' | 'personas' | 'habits' | 'skills' | 'quick' } = $props();
 </script>
 
-<div class="border-b border-neutral-200 dark:border-neutral-800 flex gap-4 overflow-x-auto text-sm font-medium" role="tablist">
+<div class="border-b border-[var(--ca-border)] flex gap-4 overflow-x-auto text-sm font-medium" role="tablist">
   <a
     href="/settings/ai-routing"
     role="tab"
     aria-selected={active === 'routing'}
     class="pb-3 whitespace-nowrap transition-colors border-b-2 {active === 'routing'
-      ? 'border-sky-500 text-neutral-900 dark:text-white font-semibold'
-      : 'border-transparent text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-200'}"
+      ? 'border-[var(--ca-brand)] text-[var(--ca-text-primary)] font-semibold'
+      : 'border-transparent text-[var(--ca-text-muted)] hover:text-[var(--ca-text-primary)]'}"
   >
     Providers & Routing Matrix
   </a>
@@ -18,8 +18,8 @@
     role="tab"
     aria-selected={active === 'skills'}
     class="pb-3 whitespace-nowrap transition-colors border-b-2 {active === 'skills'
-      ? 'border-sky-500 text-neutral-900 dark:text-white font-semibold'
-      : 'border-transparent text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-200'}"
+      ? 'border-[var(--ca-brand)] text-[var(--ca-text-primary)] font-semibold'
+      : 'border-transparent text-[var(--ca-text-muted)] hover:text-[var(--ca-text-primary)]'}"
   >
     Custom Skills (@skills)
   </a>
@@ -28,8 +28,8 @@
     role="tab"
     aria-selected={active === 'personas'}
     class="pb-3 whitespace-nowrap transition-colors border-b-2 {active === 'personas'
-      ? 'border-sky-500 text-neutral-900 dark:text-white font-semibold'
-      : 'border-transparent text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-200'}"
+      ? 'border-[var(--ca-brand)] text-[var(--ca-text-primary)] font-semibold'
+      : 'border-transparent text-[var(--ca-text-muted)] hover:text-[var(--ca-text-primary)]'}"
   >
     Personas & Prompt Rules
   </a>
@@ -38,8 +38,8 @@
     role="tab"
     aria-selected={active === 'habits'}
     class="pb-3 whitespace-nowrap transition-colors border-b-2 {active === 'habits'
-      ? 'border-sky-500 text-neutral-900 dark:text-white font-semibold'
-      : 'border-transparent text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-200'}"
+      ? 'border-[var(--ca-brand)] text-[var(--ca-text-primary)] font-semibold'
+      : 'border-transparent text-[var(--ca-text-muted)] hover:text-[var(--ca-text-primary)]'}"
   >
     Persistent Habit Memory (FTS5)
   </a>
@@ -48,8 +48,8 @@
     role="tab"
     aria-selected={active === 'quick'}
     class="pb-3 whitespace-nowrap transition-colors border-b-2 {active === 'quick'
-      ? 'border-sky-500 text-neutral-900 dark:text-white font-semibold'
-      : 'border-transparent text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-200'}"
+      ? 'border-[var(--ca-brand)] text-[var(--ca-text-primary)] font-semibold'
+      : 'border-transparent text-[var(--ca-text-muted)] hover:text-[var(--ca-text-primary)]'}"
   >
     Quick AI Config
   </a>

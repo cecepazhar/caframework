@@ -12,10 +12,10 @@
     aiDeleteHabit
   } from '$lib/api/aiRouting';
 
-  const CARD = 'bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-lg p-6 shadow-sm dark:shadow-none text-neutral-900 dark:text-white';
-  const SUBCARD = 'border border-neutral-200 dark:border-neutral-800 rounded-lg p-5 bg-neutral-50 dark:bg-neutral-950';
-  const MUTED = 'text-neutral-500 dark:text-neutral-400';
-  const INPUT = 'w-full px-3 py-2 text-sm rounded-md border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-neutral-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500';
+  const CARD = 'bg-[var(--ca-surface)] border border-[var(--ca-border)] rounded-lg p-6 shadow-sm dark:shadow-none text-[var(--ca-text-primary)]';
+  const SUBCARD = 'border border-[var(--ca-border)] rounded-lg p-5 bg-[var(--ca-surface-elevated)]';
+  const MUTED = 'text-[var(--ca-text-muted)]';
+  const INPUT = 'w-full px-3 py-2 text-sm rounded-md border border-[var(--ca-border)] bg-[var(--ca-surface)] text-[var(--ca-text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--ca-brand)]';
 
   let habits = $state<HabitFact[]>([]);
   let searchQuery = $state('');
@@ -90,12 +90,12 @@
   <AiNavTabs active="habits" />
 
   <!-- Privacy & Zero-Knowledge Banner -->
-  <div class="p-4 rounded-lg bg-teal-500/10 border border-teal-500/30 flex items-start gap-3 text-teal-800 dark:text-teal-200 text-xs">
-    <svg class="w-5 h-5 text-teal-600 dark:text-teal-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+  <div class="p-4 rounded-lg bg-[var(--ca-success)]/10 border border-[var(--ca-success)]/30 flex items-start gap-3 text-[var(--ca-success)] text-xs">
+    <svg class="w-5 h-5 text-[var(--ca-success)] shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
     </svg>
     <div class="space-y-1">
-      <div class="font-semibold text-teal-900 dark:text-teal-100">100% On-Device Zero-Knowledge Architecture</div>
+      <div class="font-semibold text-[var(--ca-success)]">100% On-Device Zero-Knowledge Architecture</div>
       <p>
         Learned habits are indexed locally using SQLite FTS5 with Porter tokenization inside your encrypted SQLCipher database. They are dynamically injected at Stage 3 of prompt assembly when relevant to your prompt, and <strong>never synced to external telemetry</strong>.
       </p>
@@ -104,7 +104,7 @@
 
   {#if loading}
     <div class="{CARD} flex items-center justify-center py-12 text-sm {MUTED}">
-      <svg class="w-5 h-5 animate-spin mr-3 text-sky-500" fill="none" viewBox="0 0 24 24">
+      <svg class="w-5 h-5 animate-spin mr-3 text-[var(--ca-brand)]" fill="none" viewBox="0 0 24 24">
         <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
         <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
       </svg>
@@ -114,11 +114,11 @@
     <div class="{CARD} space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div class="flex items-center gap-3">
-          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
-            Total Habits: <strong class="text-neutral-900 dark:text-white">{habits.length}</strong>
+          <span class="text-xs font-semibold uppercase tracking-wider text-[var(--ca-text-muted)]">
+            Total Habits: <strong class="text-[var(--ca-text-primary)]">{habits.length}</strong>
           </span>
-          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
-            Pinned Priority: <strong class="text-amber-600 dark:text-amber-400">{pinnedCount}</strong>
+          <span class="text-xs font-semibold uppercase tracking-wider text-[var(--ca-text-muted)]">
+            Pinned Priority: <strong class="text-[var(--ca-warning)]">{pinnedCount}</strong>
           </span>
         </div>
 
@@ -134,14 +134,14 @@
           <button
             onclick={handleSearch}
             disabled={searching}
-            class="px-3 py-1.5 text-xs font-semibold rounded bg-teal-600 hover:bg-teal-500 disabled:opacity-50 text-white transition-colors"
+            class="px-3 py-1.5 text-xs font-semibold rounded bg-[var(--ca-success)] hover:bg-[var(--ca-success)]/90 disabled:opacity-50 text-white transition-colors"
           >
             {searching ? '...' : 'Search'}
           </button>
           {#if searchQuery}
             <button
               onclick={() => { searchQuery = ''; loadData(); }}
-              class="px-2.5 py-1.5 text-xs font-medium rounded border border-neutral-300 dark:border-neutral-700 text-neutral-600 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800"
+              class="px-2.5 py-1.5 text-xs font-medium rounded border border-[var(--ca-border)] text-[var(--ca-text-secondary)] hover:bg-[var(--ca-surface-elevated)]"
             >
               Clear
             </button>
@@ -150,7 +150,7 @@
       </div>
 
       {#if habits.length === 0}
-        <div class="{SUBCARD} text-center py-8 text-neutral-500 dark:text-neutral-400 text-xs">
+        <div class="{SUBCARD} text-center py-8 text-[var(--ca-text-muted)] text-xs">
           {#if searchQuery}
             No habits matched FTS5 query "{searchQuery}".
           {:else}
@@ -158,9 +158,9 @@
           {/if}
         </div>
       {:else}
-        <div class="overflow-x-auto border border-neutral-200 dark:border-neutral-800 rounded-lg">
+        <div class="overflow-x-auto border border-[var(--ca-border)] rounded-lg">
           <table class="w-full text-left text-xs">
-            <thead class="bg-neutral-100 dark:bg-neutral-800/60 text-neutral-700 dark:text-neutral-300 uppercase tracking-wider font-semibold border-b border-neutral-200 dark:border-neutral-800">
+            <thead class="bg-[var(--ca-surface-elevated)] text-[var(--ca-text-secondary)] uppercase tracking-wider font-semibold border-b border-[var(--ca-border)]">
               <tr>
                 <th class="px-4 py-3">Tag / Key</th>
                 <th class="px-4 py-3">Learned Habit Fact</th>
@@ -170,49 +170,49 @@
                 <th class="px-4 py-3 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-neutral-200 dark:divide-neutral-800">
+            <tbody class="divide-y divide-[var(--ca-border)]">
               {#each habits as h (h.id)}
-                <tr class="hover:bg-neutral-50 dark:hover:bg-neutral-800/30 transition-colors">
-                  <td class="px-4 py-3 font-mono font-medium text-neutral-900 dark:text-white flex items-center gap-1.5">
+                <tr class="hover:bg-[var(--ca-surface-elevated)] transition-colors">
+                  <td class="px-4 py-3 font-mono font-medium text-[var(--ca-text-primary)] flex items-center gap-1.5">
                     {#if h.is_pinned}
-                      <span class="text-amber-500 text-sm" title="Pinned to Top-K memory">★</span>
+                      <span class="text-[var(--ca-warning)] text-sm" title="Pinned to Top-K memory">★</span>
                     {/if}
                     {h.key_tag}
                   </td>
-                  <td class="px-4 py-3 text-neutral-800 dark:text-neutral-200 max-w-md">
+                  <td class="px-4 py-3 text-[var(--ca-text-primary)] max-w-md">
                     {h.fact_content}
                   </td>
                   <td class="px-4 py-3">
-                    <span class="px-2 py-0.5 rounded text-[10px] font-mono font-medium bg-neutral-200 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300">
+                    <span class="px-2 py-0.5 rounded text-[10px] font-mono font-medium bg-[var(--ca-surface-subtle)] text-[var(--ca-text-secondary)]">
                       {h.category}
                     </span>
                   </td>
                   <td class="px-4 py-3">
                     <div class="flex items-center gap-2">
-                      <div class="w-16 bg-neutral-200 dark:bg-neutral-700 h-1.5 rounded-full overflow-hidden">
+                      <div class="w-16 bg-[var(--ca-surface-subtle)] h-1.5 rounded-full overflow-hidden">
                         <div
-                          class="bg-teal-500 h-full rounded-full"
+                          class="bg-[var(--ca-success)] h-full rounded-full"
                           style="width: {Math.min(100, Math.round(h.confidence_score * 100))}%"
                         ></div>
                       </div>
-                      <span class="font-mono text-[11px] text-neutral-600 dark:text-neutral-400">
+                      <span class="font-mono text-[11px] text-[var(--ca-text-secondary)]">
                         {(h.confidence_score * 100).toFixed(0)}%
                       </span>
                     </div>
                   </td>
-                  <td class="px-4 py-3 font-mono text-neutral-600 dark:text-neutral-400">
+                  <td class="px-4 py-3 font-mono text-[var(--ca-text-secondary)]">
                     {h.occurrence_count}x
                   </td>
                   <td class="px-4 py-3 text-right space-x-2">
                     <button
                       onclick={() => handleTogglePin(h)}
-                      class="text-amber-600 dark:text-amber-400 hover:underline font-medium"
+                      class="text-[var(--ca-warning)] hover:underline font-medium"
                     >
                       {h.is_pinned ? 'Unpin' : 'Pin'}
                     </button>
                     <button
                       onclick={() => handleDeleteHabit(h)}
-                      class="text-rose-600 dark:text-rose-400 hover:underline font-medium"
+                      class="text-[var(--ca-danger)] hover:underline font-medium"
                     >
                       Delete
                     </button>

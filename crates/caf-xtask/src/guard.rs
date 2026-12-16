@@ -73,6 +73,11 @@ pub fn run_guard(only: Option<&str>) -> Result<(), Box<dyn std::error::Error>> {
         check_gated_commands(&root, &mut failures)?;
     }
 
+    // (j) Design tokens: pages use CAUI tokens, not fixed colours (ratchet)
+    if should_run("design_tokens", only) {
+        check_design_tokens(&root, &mut failures)?;
+    }
+
     if !failures.is_empty() {
         for f in &failures {
             eprintln!("{}", f);
@@ -850,5 +855,143 @@ fn check_gated_commands(
         }
     }
 
+    Ok(())
+}
+
+/// Tailwind palette names. `white`, `black`, `transparent` and `current` stay allowed.
+const PALETTES: &[&str] = &[
+    "slate", "gray", "zinc", "neutral", "stone", "red", "orange", "amber", "yellow", "lime",
+    "green", "emerald", "teal", "cyan", "sky", "blue", "indigo", "violet", "purple", "fuchsia",
+    "pink", "rose",
+];
+
+/// Colour utilities that must take their value from a CAUI token.
+const COLOR_UTILITIES: &[&str] = &[
+    "bg",
+    "text",
+    "border",
+    "border-t",
+    "border-b",
+    "border-l",
+    "border-r",
+    "border-x",
+    "border-y",
+    "ring",
+    "ring-offset",
+    "from",
+    "via",
+    "to",
+    "fill",
+    "stroke",
+    "divide",
+    "outline",
+    "shadow",
+    "decoration",
+    "accent",
+    "caret",
+    "placeholder",
+];
+
+/// Strips variant prefixes (`dark:`, `hover:`, `md:`…), ignoring colons inside `[...]`.
+fn strip_variants(token: &str) -> &str {
+    let mut depth = 0i32;
+    let mut cut = 0;
+    for (i, c) in token.char_indices() {
+        match c {
+            '[' => depth += 1,
+            ']' => depth -= 1,
+            ':' if depth == 0 => cut = i + 1,
+            _ => {}
+        }
+    }
+    token[cut..].trim_start_matches(['!', '-'])
+}
+
+/// True when a class token sets a colour from a fixed palette (`bg-sky-500`) or a hex
+/// literal (`bg-[#0e0e0e]`) instead of a design token (`bg-[var(--ca-surface)]`).
+pub fn is_fixed_color_class(token: &str) -> bool {
+    let base = strip_variants(token);
+    for util in COLOR_UTILITIES {
+        let Some(rest) = base.strip_prefix(util).and_then(|r| r.strip_prefix('-')) else {
+            continue;
+        };
+        if rest.starts_with("[#") {
+            return true;
+        }
+        let mut parts = rest.splitn(2, '-');
+        let (Some(name), Some(shade)) = (parts.next(), parts.next()) else {
+            continue;
+        };
+        let shade = shade.split('/').next().unwrap_or("");
+        if PALETTES.contains(&name)
+            && !shade.is_empty()
+            && shade.chars().all(|c| c.is_ascii_digit())
+        {
+            return true;
+        }
+    }
+    false
+}
+
+/// Counts fixed-colour classes in one file.
+pub fn count_fixed_colors(content: &str) -> usize {
+    content
+        .split(|c: char| c.is_whitespace() || matches!(c, '"' | '\'' | '`' | '{' | '}' | ','))
+        .filter(|t| !t.is_empty() && is_fixed_color_class(t))
+        .count()
+}
+
+fn check_design_tokens(
+    root: &Path,
+    failures: &mut Vec<String>,
+) -> Result<(), Box<dyn std::error::Error>> {
+    // Ratchet: a file listed in the baseline may keep at most its recorded count; every other
+    // file must be clean. The baseline is empty today: keep it that way.
+    let mut baseline: std::collections::HashMap<String, usize> = std::collections::HashMap::new();
+    if let Ok(content) = fs::read_to_string(root.join("guards/ratchet/design_tokens.txt")) {
+        for line in content.lines().map(str::trim) {
+            if line.is_empty() || line.starts_with('#') {
+                continue;
+            }
+            if let Some((path, count)) = line.rsplit_once(':')
+                && let Ok(n) = count.trim().parse::<usize>()
+            {
+                baseline.insert(path.trim().to_string(), n);
+            }
+        }
+    }
+
+    for dir in ["frontend/src/routes", "frontend/src/lib"] {
+        let base = root.join(dir);
+        if !base.exists() {
+            continue;
+        }
+        for entry in walkdir::WalkDir::new(&base).into_iter().flatten() {
+            let path = entry.path();
+            let name = path
+                .file_name()
+                .map(|n| n.to_string_lossy())
+                .unwrap_or_default();
+            if !(name.ends_with(".svelte") || name.ends_with(".ts")) || name.contains(".test.") {
+                continue;
+            }
+            let Ok(content) = fs::read_to_string(path) else {
+                continue;
+            };
+            let rel = path
+                .strip_prefix(root)
+                .unwrap_or(path)
+                .to_string_lossy()
+                .replace('\\', "/");
+            let count = count_fixed_colors(&content);
+            let allowed = baseline.get(&rel).copied().unwrap_or(0);
+            if count > allowed {
+                failures.push(format!(
+                    "design_tokens: {rel}: {count} fixed colour classes (allowed {allowed}). \
+                     Use CAUI tokens such as bg-[var(--ca-surface)] or text-[var(--ca-brand)]."
+                ));
+            }
+        }
+    }
     Ok(())
 }

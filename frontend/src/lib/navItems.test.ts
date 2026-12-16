@@ -86,3 +86,22 @@ describe('Bundled template pages are reachable', () => {
     expect(navItems().map((i) => i.key).sort()).toEqual(['docs', 'notes']);
   });
 });
+
+describe('Menu order and routes', () => {
+  beforeEach(() => {
+    resetSessionPermissions();
+  });
+
+  it('the primary action (dashboard) is the first menu entry', () => {
+    setSessionPermissionsForTest(['*']);
+    expect(navItems()[0]?.key).toBe(getNavigationConfig().primaryAction);
+    expect(navItems()[0]?.key).toBe('dashboard');
+  });
+
+  it('every entry routes to /<key>; no entry owns the root path', () => {
+    setSessionPermissionsForTest(['*']);
+    for (const item of navItems()) {
+      expect(item.href).toBe(`/${item.key}`);
+    }
+  });
+});

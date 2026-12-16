@@ -28,7 +28,8 @@ Legenda: **Terbukti** = ada bukti perintah dan output. **Sebagian** = sebagian k
 |---|---|---|
 | Svelte 5 runes, Tailwind 4 | Terbukti | `npm run check` 0 error, `npm run build` sukses (4 Okt). |
 | Vitest | Sebagian | Runner berjalan; satu tes adalah placeholder dan akan dihapus. |
-| Tema, aksen, shell, title bar | Belum | Tema terang dan aksen dinamis belum bekerja di shell. |
+| Tema, aksen, shell, title bar | Sebagian | `[app] accent` dipasang sebagai `data-accent` → `--ca-brand` (tes `accent.test.ts`). Shell dan semua halaman memakai token CAUI; guard `design_tokens` menolak warna tetap. Terang/gelap dicek di browser dengan backend tiruan (16 Des 2026), belum di aplikasi terpasang. |
+| Template halaman | Sebagian | Sembilan template berisi data tiruan, empat keadaan halaman, dan i18n en/id (`docs/19-bundled-templates.md`). Belum dicek di aplikasi terpasang. |
 | i18n | Sebagian | Banyak kunci dipakai di kode tetapi belum ada di kamus. |
 | Binding IPC | Belum | Puluhan command dipanggil frontend tanpa terdaftar di Rust. |
 

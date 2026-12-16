@@ -24,7 +24,7 @@ Contoh lengkap: [`docs/examples/app.example.toml`](examples/app.example.toml).
 | `slug` | ya | `^[a-z][a-z0-9-]{1,30}$`. Dipakai untuk nama paket, folder data, dan prefix kunci penyimpanan. |
 | `code` | ya | `^[A-Z]{2,6}$`. Prefix kode error, mis. `CNT-VAULT-001`. |
 | `identifier` | ya | Reverse-DNS, mis. `com.example.app`. |
-| `accent` | ya | Salah satu: `violet sky emerald amber rose cyan indigo teal orange pink`. |
+| `accent` | ya | Salah satu: `violet sky emerald amber rose cyan indigo teal orange pink`. Dipasang sebagai `data-accent` pada `<html>`; CAUI memetakannya ke `--ca-brand`. |
 | `locales` | ya | Himpunan bagian dari `{id, en}`. |
 | `default_locale` | ya | Harus termasuk dalam `locales`. |
 | `platforms` | ya | Himpunan bagian dari `{linux, windows, macos, android}`. |

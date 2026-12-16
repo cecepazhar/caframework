@@ -5,211 +5,216 @@
     Card,
     Button,
     Input,
-    NumberInput,
+    Select,
     Textarea,
     Switch,
-    Checkbox,
     RadioGroup,
     Slider,
-    RangeSlider,
-    PinInput,
-    ColorPicker,
     Stepper,
-    FileUpload,
-    Badge,
-    Alert
+    Alert,
+    Icon
   } from '@cecepazhar/caui';
+  import { t } from '$lib/i18n/index.svelte';
+  import { menuIcon, headerAccent } from '$lib/components/templates/page';
 
-  let currentStep = $state(0);
-  const steps = [
-    { label: 'Basic Info', description: 'Application naming & slug' },
-    { label: 'Security & Auth', description: 'PIN, Master Key & RBAC' },
-    { label: 'Customization', description: 'Branding accent & lighting' },
-    { label: 'Review', description: 'Confirm deployment slice' }
-  ];
+  type StepId = 'profile' | 'prefs' | 'review';
+  const ORDER: StepId[] = ['profile', 'prefs', 'review'];
 
-  // Step 1 state
-  let appName = $state('My Custom Node');
-  let appSlug = $state('my-custom-node');
-  let appCategory = $state('devops');
-  let description = $state('High-performance automated node running with CAFramework runtime.');
+  let step = $state<StepId>('profile');
+  let done = $state(false);
+  let tried = $state<Record<StepId, boolean>>({ profile: false, prefs: false, review: false });
 
-  // Step 2 state
-  let pinCode = $state('');
-  let e2eeEnabled = $state(true);
-  let rbacRole = $state('owner');
-  let rateLimit = $state(120);
+  const blank = () => ({
+    name: '',
+    email: '',
+    company: '',
+    role: '',
+    teamSize: 5,
+    plan: 'monthly',
+    notifications: true,
+    newsletter: false,
+    notes: ''
+  });
+  let data = $state(blank());
 
-  // Step 3 state
-  let accentColor = $state('#6366f1');
-  let ambientUnderglow = $state(true);
-  let memoryThreshold = $state([20, 80]);
+  const errors = $derived({
+    name: data.name.trim().length < 3 ? t('tpl.form.errName') : '',
+    email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email) ? '' : t('tpl.form.errEmail'),
+    role: data.role ? '' : t('tpl.form.errRole')
+  });
+  const stepValid = $derived<Record<StepId, boolean>>({
+    profile: !errors.name && !errors.email,
+    prefs: !errors.role,
+    review: true
+  });
 
-  // Submission state
-  let isSubmitting = $state(false);
-  let submitSuccess = $state(false);
+  const index = $derived(ORDER.indexOf(step));
+  const steps = $derived(
+    ORDER.map((id, i) => ({
+      id,
+      label: t(id === 'profile' ? 'tpl.form.stepProfile' : id === 'prefs' ? 'tpl.form.stepPrefs' : 'tpl.form.stepReview'),
+      description: t(
+        id === 'profile' ? 'tpl.form.stepProfileHint' : id === 'prefs' ? 'tpl.form.stepPrefsHint' : 'tpl.form.stepReviewHint'
+      ),
+      status: (i < index ? 'complete' : i === index ? 'current' : 'upcoming') as 'complete' | 'current' | 'upcoming'
+    }))
+  );
 
-  function handleNext() {
-    if (currentStep < steps.length - 1) {
-      currentStep += 1;
-    } else {
-      isSubmitting = true;
-      setTimeout(() => {
-        isSubmitting = false;
-        submitSuccess = true;
-      }, 1000);
-    }
+  const roleOptions = $derived([
+    { value: 'owner', label: t('tpl.form.roleOwner') },
+    { value: 'manager', label: t('tpl.form.roleManager') },
+    { value: 'staff', label: t('tpl.form.roleStaff') }
+  ]);
+  const planOptions = $derived([
+    { value: 'monthly', label: t('tpl.form.planMonthly') },
+    { value: 'yearly', label: t('tpl.form.planYearly') }
+  ]);
+
+  function next() {
+    tried[step] = true;
+    if (!stepValid[step]) return;
+    step = ORDER[index + 1];
   }
 
-  function handleBack() {
-    if (currentStep > 0) currentStep -= 1;
+  function back() {
+    step = ORDER[Math.max(0, index - 1)];
   }
+
+  function goTo(id: string) {
+    const target = ORDER.indexOf(id as StepId);
+    // Only completed steps can be revisited; going forward must pass validation.
+    if (target < index) step = id as StepId;
+  }
+
+  function submit() {
+    done = true;
+  }
+
+  function reset() {
+    data = blank();
+    tried = { profile: false, prefs: false, review: false };
+    step = 'profile';
+    done = false;
+  }
+
+  const show = (id: StepId, msg: string) => (tried[id] ? msg : '');
+  const roleLabel = $derived(roleOptions.find((o) => o.value === data.role)?.label ?? '—');
+  const planLabel = $derived(planOptions.find((o) => o.value === data.plan)?.label ?? '—');
 </script>
 
-<PageContainer class="p-6 space-y-6 max-w-4xl mx-auto">
+<PageContainer surface="none" width="normal" class="space-y-6">
   <PageHeader
-    title={'Form Archetype'}
-    subtitle={'Comprehensive form system featuring multi-step Stepper, PIN input, ColorPicker, Sliders, and validation.'}
-    accent="indigo"
+    title={t('tpl.form.title')}
+    subtitle={t('tpl.form.subtitle')}
+    icon={menuIcon('form')}
+    accent={headerAccent}
+    badge={t('tpl.common.demoData')}
   />
 
-  {#if submitSuccess}
-    <Alert variant="success" title={'Slice Configured Successfully!'}>
-      Configuration has been verified and saved to the local encrypted SQLite datastore.
-    </Alert>
-  {/if}
-
-  <!-- Stepper Indicator -->
-  <Card class="p-5">
-    <Stepper
-      steps={steps.map((s, i) => ({ id: String(i), ...s }))}
-      current={String(currentStep)}
-      onstepclick={(id) => (currentStep = Number(id))}
-    />
-  </Card>
-
-  <!-- Step Content Card -->
-  <Card class="p-6 space-y-6">
-    {#if currentStep === 0}
-      <div class="space-y-4">
-        <h3 class="text-sm font-bold text-[var(--ca-text-primary)]">Step 1: Application Identity</h3>
-        <p class="text-xs text-[var(--ca-text-muted)]">Define unique manifest parameters for this vertical slice.</p>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label for="step1-app-name" class="block text-xs font-semibold text-[var(--ca-text-secondary)] mb-1">Application Name</label>
-            <Input id="step1-app-name" bind:value={appName} placeholder={'e.g. My App'} />
-          </div>
-
-          <div>
-            <label for="step1-app-slug" class="block text-xs font-semibold text-[var(--ca-text-secondary)] mb-1">Bundle Slug</label>
-            <Input id="step1-app-slug" bind:value={appSlug} placeholder={'com.example.myapp'} />
-          </div>
-        </div>
-
-        <div>
-          <label for="step1-app-desc" class="block text-xs font-semibold text-[var(--ca-text-secondary)] mb-1">Description</label>
-          <Textarea id="step1-app-desc" bind:value={description} rows={3} placeholder={'Describe the purpose of this slice...'} />
-        </div>
+  {#if done}
+    <Card>
+      <div class="flex flex-col items-center gap-3 py-8 text-center">
+        <span class="inline-flex h-12 w-12 items-center justify-center rounded-full bg-[var(--ca-success)]/10 text-[var(--ca-success)]">
+          <Icon name="check-circle" size={24} />
+        </span>
+        <h2 class="text-lg font-semibold text-[var(--ca-text-primary)]">{t('tpl.form.successTitle')}</h2>
+        <p class="max-w-md text-sm text-[var(--ca-text-secondary)]">{t('tpl.form.successBody')}</p>
+        <Button variant="outline" onclick={reset}>{t('tpl.form.startOver')}</Button>
       </div>
-    {:else if currentStep === 1}
-      <div class="space-y-4">
-        <h3 class="text-sm font-bold text-[var(--ca-text-primary)]">Step 2: Security & Authentication</h3>
-        <p class="text-xs text-[var(--ca-text-muted)]">Configure zero-knowledge access controls and limits.</p>
+    </Card>
+  {:else}
+    <Card>
+      <Stepper {steps} current={step} onstepclick={goTo} class="mb-8" />
 
-        <div>
-          <label for="step2-pin" class="block text-xs font-semibold text-[var(--ca-text-secondary)] mb-2">6-Digit Profile PIN</label>
-          <PinInput length={6} bind:value={pinCode} />
-        </div>
-
-        <div class="pt-2">
-          <Switch bind:checked={e2eeEnabled} label="Enable End-to-End Vault Encryption" />
-        </div>
-
-        <div>
-          <label for="step2-ratelimit" class="block text-xs font-semibold text-[var(--ca-text-secondary)] mb-1">Request Rate Limit (req/min)</label>
-          <NumberInput id="step2-ratelimit" bind:value={rateLimit} min={10} max={1000} step={10} />
-        </div>
-      </div>
-    {:else if currentStep === 2}
-      <div class="space-y-5">
-        <h3 class="text-sm font-bold text-[var(--ca-text-primary)]">Step 3: Customization & Branding</h3>
-        <p class="text-xs text-[var(--ca-text-muted)]">Fine-tune the design system accent and hardware rim lighting.</p>
-
-        <div>
-          <label for="step3-accent" class="block text-xs font-semibold text-[var(--ca-text-secondary)] mb-2">Primary Accent Color</label>
-          <div class="flex items-center gap-3">
-            <ColorPicker bind:value={accentColor} />
-            <span class="font-mono text-xs">{accentColor}</span>
+      <form
+        class="space-y-5"
+        novalidate
+        onsubmit={(e) => {
+          e.preventDefault();
+          if (step === 'review') submit();
+          else next();
+        }}
+      >
+        {#if step === 'profile'}
+          <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+            <Input
+              id="f-name"
+              label={t('tpl.form.name')}
+              placeholder={t('tpl.form.namePlaceholder')}
+              bind:value={data.name}
+              error={show('profile', errors.name)}
+              required
+            />
+            <Input
+              id="f-email"
+              type="email"
+              label={t('tpl.form.email')}
+              placeholder={t('tpl.form.emailPlaceholder')}
+              bind:value={data.email}
+              error={show('profile', errors.email)}
+              required
+            />
           </div>
-        </div>
-
-        <div class="pt-2">
-          <Switch bind:checked={ambientUnderglow} label="Enable Ambient GPU Rim Lighting" />
-        </div>
-
-        <div>
-          <div class="flex justify-between text-xs mb-1">
-            <span class="text-[var(--ca-text-secondary)] font-medium">Memory Cache Range (% RAM)</span>
-            <span class="font-mono text-[var(--ca-text-muted)]">{memoryThreshold[0]}% — {memoryThreshold[1]}%</span>
-          </div>
-          <RangeSlider bind:minVal={memoryThreshold[0]} bind:maxVal={memoryThreshold[1]} min={0} max={100} step={5} />
-        </div>
-      </div>
-    {:else}
-      <div class="space-y-4">
-        <h3 class="text-sm font-bold text-[var(--ca-text-primary)]">Step 4: Review Configuration</h3>
-        <p class="text-xs text-[var(--ca-text-muted)]">Verify your settings before finalizing this application slice.</p>
-
-        <div class="divide-y divide-[var(--ca-border)] rounded-xl border border-[var(--ca-border)] p-4 bg-[var(--ca-surface-subtle)] space-y-2 text-xs">
-          <div class="flex justify-between py-1.5">
-            <span class="text-[var(--ca-text-muted)]">Application Name</span>
-            <span class="font-semibold">{appName}</span>
-          </div>
-          <div class="flex justify-between py-1.5">
-            <span class="text-[var(--ca-text-muted)]">Bundle Slug</span>
-            <span class="font-mono text-[var(--ca-brand)]">{appSlug}</span>
-          </div>
-          <div class="flex justify-between py-1.5">
-            <span class="text-[var(--ca-text-muted)]">E2EE Security</span>
-            <Badge variant={e2eeEnabled ? 'success' : 'neutral'}>{e2eeEnabled ? 'Active' : 'Disabled'}</Badge>
-          </div>
-          <div class="flex justify-between py-1.5">
-            <span class="text-[var(--ca-text-muted)]">Brand Accent</span>
-            <div class="flex items-center gap-1.5 font-mono">
-              <span class="w-3 h-3 rounded-full" style="background-color: {accentColor}"></span>
-              {accentColor}
+          <Input id="f-company" label={t('tpl.form.company')} placeholder={t('tpl.form.companyPlaceholder')} bind:value={data.company} />
+        {:else if step === 'prefs'}
+          <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+            <Select
+              id="f-role"
+              label={t('tpl.form.role')}
+              options={roleOptions}
+              placeholder={t('tpl.form.rolePlaceholder')}
+              bind:value={data.role}
+              error={show('prefs', errors.role)}
+            />
+            <div>
+              <p class="mb-2 text-sm font-medium text-[var(--ca-text-primary)]">
+                {t('tpl.form.teamSize')}: <span class="tabular-nums">{data.teamSize}</span>
+              </p>
+              <Slider min={1} max={50} bind:value={data.teamSize} ariaLabel={t('tpl.form.teamSize')} />
             </div>
           </div>
-        </div>
-      </div>
-    {/if}
-
-    <!-- Navigation Buttons -->
-    <div class="flex items-center justify-between pt-4 border-t border-[var(--ca-border)]">
-      <Button
-        variant="ghost"
-        size="md"
-        disabled={currentStep === 0}
-        onclick={handleBack}
-      >
-        Back
-      </Button>
-
-      <Button
-        variant="primary"
-        size="md"
-        disabled={isSubmitting}
-        onclick={handleNext}
-      >
-        {#if isSubmitting}
-          Saving...
-        {:else if currentStep === steps.length - 1}
-          Confirm & Save
+          <RadioGroup label={t('tpl.form.plan')} options={planOptions} bind:value={data.plan} name="plan" orientation="horizontal" />
+          <div class="space-y-4 rounded-[var(--ca-radius-lg)] border border-[var(--ca-border)] p-4">
+            <Switch bind:checked={data.notifications} label={t('tpl.form.notifications')} description={t('tpl.form.notificationsHint')} />
+            <Switch bind:checked={data.newsletter} label={t('tpl.form.newsletter')} description={t('tpl.form.newsletterHint')} />
+          </div>
+          <Textarea id="f-notes" label={t('tpl.form.notes')} placeholder={t('tpl.form.notesPlaceholder')} rows={3} bind:value={data.notes} />
         {:else}
-          Next Step →
+          <Alert variant="info" title={t('tpl.form.reviewTitle')} />
+          <dl class="divide-y divide-[var(--ca-border)] rounded-[var(--ca-radius-lg)] border border-[var(--ca-border)]">
+            {#each [
+              [t('tpl.form.name'), data.name, 'profile'],
+              [t('tpl.form.email'), data.email, 'profile'],
+              [t('tpl.form.company'), data.company || '—', 'profile'],
+              [t('tpl.form.role'), roleLabel, 'prefs'],
+              [t('tpl.form.teamSize'), String(data.teamSize), 'prefs'],
+              [t('tpl.form.plan'), planLabel, 'prefs'],
+              [t('tpl.form.notifications'), data.notifications ? t('tpl.form.yes') : t('tpl.form.no'), 'prefs'],
+              [t('tpl.form.newsletter'), data.newsletter ? t('tpl.form.yes') : t('tpl.form.no'), 'prefs']
+            ] as [label, value, owner] (label)}
+              <div class="flex items-center justify-between gap-4 px-4 py-3 text-sm">
+                <dt class="text-[var(--ca-text-muted)]">{label}</dt>
+                <dd class="flex items-center gap-3 text-right text-[var(--ca-text-primary)]">
+                  {value}
+                  <Button variant="ghost" size="sm" type="button" onclick={() => (step = owner as StepId)}>
+                    {t('tpl.form.edit')}
+                  </Button>
+                </dd>
+              </div>
+            {/each}
+          </dl>
         {/if}
-      </Button>
-    </div>
-  </Card>
+
+        <div class="flex items-center justify-between border-t border-[var(--ca-border)] pt-5">
+          <Button variant="ghost" type="button" onclick={back} disabled={index === 0}>
+            <Icon name="chevron-left" size={14} /> {t('tpl.form.back')}
+          </Button>
+          <Button variant="primary" type="submit">
+            {step === 'review' ? t('tpl.form.submit') : t('tpl.form.next')}
+            {#if step !== 'review'}<Icon name="chevron-right" size={14} />{/if}
+          </Button>
+        </div>
+      </form>
+    </Card>
+  {/if}
 </PageContainer>

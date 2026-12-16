@@ -1,0 +1,3 @@
+# design_tokens ratchet: `path: max fixed colour classes` for files not yet on CAUI tokens.
+# Empty on purpose: every page and component under frontend/src uses tokens. Do not add entries
+# to make a change pass; migrate the colours instead (see docs/19-bundled-templates.md).

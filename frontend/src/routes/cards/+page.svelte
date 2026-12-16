@@ -7,184 +7,147 @@
     Button,
     Avatar,
     AvatarGroup,
-    Tooltip,
-    HoverCard,
-    TotpBadge,
-    SearchInput
+    SearchInput,
+    Tabs,
+    EmptyState,
+    Icon,
+    type IconName
   } from '@cecepazhar/caui';
+  import { t } from '$lib/i18n/index.svelte';
+  import StateSwitch from '$lib/components/templates/StateSwitch.svelte';
+  import StateView from '$lib/components/templates/StateView.svelte';
+  import type { ViewState } from '$lib/components/templates/states';
+  import { menuIcon, headerAccent } from '$lib/components/templates/page';
 
-  interface ProjectCard {
-    id: string;
+  type Team = 'design' | 'engineering' | 'sales';
+  interface Member {
+    name: string;
     title: string;
-    description: string;
-    category: string;
-    status: 'ACTIVE' | 'BUILDING' | 'STABLE';
-    accent: string;
-    stars: number;
-    members: Array<{ name: string; avatar?: string }>;
-    totpCode?: string;
+    team: Team;
+    online: boolean;
+    projects: number;
+    skills: string[];
   }
 
-  const projects: ProjectCard[] = [
-    {
-      id: 'proj-notes',
-      title: 'Notes',
-      description: 'Sample module: encrypted notes with search, tags, and export.',
-      category: 'Sample',
-      status: 'STABLE',
-      accent: '#ef4444',
-      stars: 48,
-      members: [{ name: 'Cecep' }, { name: 'Harun' }, { name: 'Fatih' }],
-      totpCode: '492 108'
-    },
-    {
-      id: 'proj-camark',
-      title: 'CAMark',
-      description: 'Distraction-free markdown editor & personal knowledge base with bi-directional wikilinks.',
-      category: 'Productivity',
-      status: 'ACTIVE',
-      accent: '#06b6d4',
-      stars: 29,
-      members: [{ name: 'Cecep' }, { name: 'Rini' }]
-    },
-    {
-      id: 'proj-catable',
-      title: 'CATable',
-      description: 'Modern offline-first spreadsheet and reactive database client with formula computation.',
-      category: 'Data',
-      status: 'BUILDING',
-      accent: '#3b82f6',
-      stars: 14,
-      members: [{ name: 'Cecep' }, { name: 'Ibrahim' }]
-    },
-    {
-      id: 'proj-cagames',
-      title: 'CAGames',
-      description: 'Retro game engine & emulator launcher built with WebAssembly and local ROM library.',
-      category: 'Entertainment',
-      status: 'BUILDING',
-      accent: '#10b981',
-      stars: 9,
-      members: [{ name: 'Fatih' }, { name: 'Harun' }]
-    },
-    {
-      id: 'proj-cabook',
-      title: 'CABook',
-      description: 'Digital reading companion, PDF annotator, and EPUB synchronizer with local TTS.',
-      category: 'Reader',
-      status: 'ACTIVE',
-      accent: '#f59e0b',
-      stars: 33,
-      members: [{ name: 'Cecep' }, { name: 'Khadijah' }]
-    },
-    {
-      id: 'proj-caui',
-      title: 'CAUI Design System',
-      description: 'Unified Svelte 5 component suite, iconography, and design tokens for the entire CA ecosystem.',
-      category: 'Foundation',
-      status: 'STABLE',
-      accent: '#6366f1',
-      stars: 120,
-      members: [{ name: 'Cecep' }, { name: 'Abdul Hamid' }, { name: 'Coach Tom' }]
-    }
+  const members: Member[] = [
+    { name: 'Sari Wulandari', title: 'Product Designer', team: 'design', online: true, projects: 12, skills: ['Figma', 'UX'] },
+    { name: 'Budi Santoso', title: 'Backend Engineer', team: 'engineering', online: true, projects: 9, skills: ['Rust', 'SQL'] },
+    { name: 'Maya Lestari', title: 'Account Executive', team: 'sales', online: false, projects: 21, skills: ['B2B', 'CRM'] },
+    { name: 'Andi Pratama', title: 'Frontend Engineer', team: 'engineering', online: true, projects: 14, skills: ['Svelte', 'CSS'] },
+    { name: 'Rina Kusuma', title: 'Brand Designer', team: 'design', online: false, projects: 7, skills: ['Brand', 'Motion'] },
+    { name: 'Dimas Saputra', title: 'Mobile Engineer', team: 'engineering', online: false, projects: 6, skills: ['Android', 'Kotlin'] },
+    { name: 'Lina Hidayat', title: 'Sales Manager', team: 'sales', online: true, projects: 18, skills: ['Pipeline', 'Coaching'] },
+    { name: 'Agus Rahman', title: 'Platform Engineer', team: 'engineering', online: true, projects: 11, skills: ['Linux', 'CI'] }
   ];
 
-  let selectedCategory = $state('ALL');
-  let searchQuery = $state('');
+  let viewState = $state<ViewState>('data');
+  let query = $state('');
+  let team = $state('all');
 
-  let filtered = $derived(
-    projects.filter((p) => {
-      const matchCat = selectedCategory === 'ALL' || p.category.toUpperCase() === selectedCategory;
-      const matchQ = !searchQuery || p.title.toLowerCase().includes(searchQuery.toLowerCase()) || p.description.toLowerCase().includes(searchQuery.toLowerCase());
-      return matchCat && matchQ;
-    })
+  const tabs = $derived([
+    { id: 'all', label: t('tpl.cards.tabAll'), badge: members.length },
+    { id: 'design', label: t('tpl.cards.tabDesign') },
+    { id: 'engineering', label: t('tpl.cards.tabEngineering') },
+    { id: 'sales', label: t('tpl.cards.tabSales') }
+  ]);
+
+  const visible = $derived(
+    members.filter(
+      (m) =>
+        (team === 'all' || m.team === team) &&
+        (!query.trim() || `${m.name} ${m.title}`.toLowerCase().includes(query.trim().toLowerCase()))
+    )
   );
+
+  const initials = (name: string) =>
+    name
+      .split(' ')
+      .map((p) => p[0])
+      .join('')
+      .slice(0, 2);
+
+  const features = $derived<{ icon: IconName; title: string; body: string }[]>([
+    { icon: 'shield', title: t('tpl.cards.featSecure'), body: t('tpl.cards.featSecureBody') },
+    { icon: 'zap', title: t('tpl.cards.featFast'), body: t('tpl.cards.featFastBody') },
+    { icon: 'layers', title: t('tpl.cards.featExtend'), body: t('tpl.cards.featExtendBody') }
+  ]);
 </script>
 
-<PageContainer class="p-6 space-y-6 max-w-7xl mx-auto">
+<PageContainer surface="none" width="wide" class="space-y-6">
   <PageHeader
-    title={'Cards & Catalog Archetype'}
-    subtitle={'Entity cards grid featuring badge status, avatar stacks, category filters, and quick action buttons.'}
-    accent="indigo"
+    title={t('tpl.cards.title')}
+    subtitle={t('tpl.cards.subtitle')}
+    icon={menuIcon('cards')}
+    accent={headerAccent}
+    badge={t('tpl.common.demoData')}
   >
     {#snippet actions()}
-      <Button variant="primary" size="sm">+ New Project</Button>
+      <StateSwitch bind:value={viewState} />
     {/snippet}
   </PageHeader>
 
-  <!-- Filter & Search Bar -->
-  <div class="flex flex-col sm:flex-row gap-3 justify-between items-center">
-    <div class="flex items-center gap-1.5 overflow-x-auto w-full sm:w-auto pb-1 sm:pb-0">
-      {#each ['ALL', 'TERMINAL', 'PRODUCTIVITY', 'DATA', 'FOUNDATION'] as cat}
-        <button
-          type="button"
-          onclick={() => (selectedCategory = cat)}
-          class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer {selectedCategory === cat ? 'bg-[var(--ca-brand)] text-white shadow-xs' : 'bg-[var(--ca-surface-subtle)] text-[var(--ca-text-muted)] hover:text-[var(--ca-text-primary)]'}"
-        >
-          {cat}
-        </button>
-      {/each}
-    </div>
-
-    <div class="w-full sm:w-64">
-      <SearchInput bind:value={searchQuery} placeholder={'Search projects...'} />
-    </div>
-  </div>
-
-  <!-- Cards Grid -->
-  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-    {#each filtered as card (card.id)}
-      <Card class="p-5 flex flex-col justify-between space-y-4 hover:border-[var(--ca-border-strong)] transition-all group">
-        <!-- Top Row -->
-        <div class="space-y-3">
-          <div class="flex items-start justify-between gap-3">
-            <div class="flex items-center gap-2.5">
-              <span class="w-3.5 h-3.5 rounded-full shrink-0 shadow-xs" style="background-color: {card.accent}"></span>
-              <h3 class="font-bold text-sm text-[var(--ca-text-primary)] group-hover:text-[var(--ca-brand)] transition-colors">
-                {card.title}
-              </h3>
-            </div>
-            <Badge
-              variant={card.status === 'STABLE' ? 'success' : card.status === 'ACTIVE' ? 'primary' : 'neutral'}
-              class="text-[10px] font-mono"
-            >
-              {card.status}
-            </Badge>
-          </div>
-
-          <p class="text-xs text-[var(--ca-text-muted)] line-clamp-2 leading-relaxed">
-            {card.description}
-          </p>
-
-          {#if card.totpCode}
-            <div class="pt-1">
-              <TotpBadge token={card.totpCode} label="2FA Auth Key" remainingSeconds={24} />
-            </div>
-          {/if}
-        </div>
-
-        <!-- Card Footer -->
-        <div class="pt-3 border-t border-[var(--ca-border)] flex items-center justify-between">
-          <!-- Member Avatars -->
-          <div class="flex -space-x-1.5 overflow-hidden">
-            {#each card.members as member}
-              <div
-                class="w-6 h-6 rounded-full bg-[var(--ca-surface-subtle)] border border-[var(--ca-surface)] flex items-center justify-center text-[10px] font-bold text-[var(--ca-text-secondary)]"
-                title={member.name}
-              >
-                {member.name.slice(0, 1)}
-              </div>
-            {/each}
-          </div>
-
-          <div class="flex items-center gap-2">
-            <span class="text-xs font-mono text-[var(--ca-text-muted)]">★ {card.stars}</span>
-            <Button variant="ghost" size="sm" class="text-xs">
-              Manage →
-            </Button>
-          </div>
-        </div>
+  <section class="grid grid-cols-1 gap-4 md:grid-cols-3" aria-label={t('tpl.cards.featuresTitle')}>
+    {#each features as f (f.title)}
+      <Card>
+        <span class="inline-flex h-10 w-10 items-center justify-center rounded-[var(--ca-radius-md)] bg-[var(--ca-brand)]/10 text-[var(--ca-brand)]">
+          <Icon name={f.icon} size={20} />
+        </span>
+        <h3 class="mt-4 text-sm font-semibold text-[var(--ca-text-primary)]">{f.title}</h3>
+        <p class="mt-1 text-sm text-[var(--ca-text-secondary)]">{f.body}</p>
       </Card>
     {/each}
+  </section>
+
+  <div class="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+    <Tabs items={tabs} bind:value={team} variant="pills" size="sm" />
+    <SearchInput bind:value={query} placeholder={t('tpl.cards.searchPlaceholder')} class="md:w-72" />
   </div>
+
+  <StateView
+    state={viewState}
+    rows={3}
+    emptyTitle={t('tpl.cards.emptyTitle')}
+    emptyBody={t('tpl.cards.emptyBody')}
+    onretry={() => (viewState = 'data')}
+  >
+    {#if visible.length === 0}
+      <EmptyState icon="search" title={t('tpl.cards.emptyTitle')} description={t('tpl.cards.emptyBody')} />
+    {:else}
+      <section class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        {#each visible as m (m.name)}
+          <Card class="flex flex-col">
+            <div class="flex items-start justify-between">
+              <Avatar size="lg" fallback={initials(m.name)} />
+              <Badge variant={m.online ? 'success' : 'neutral'} size="xs">
+                {m.online ? t('tpl.cards.online') : t('tpl.cards.away')}
+              </Badge>
+            </div>
+            <h3 class="mt-4 font-semibold text-[var(--ca-text-primary)]">{m.name}</h3>
+            <p class="text-sm text-[var(--ca-text-secondary)]">{m.title}</p>
+            <div class="mt-3 flex flex-wrap gap-1.5">
+              {#each m.skills as skill (skill)}
+                <Badge variant="outline" size="xs">{skill}</Badge>
+              {/each}
+            </div>
+            <p class="mt-3 flex items-center gap-1.5 text-xs text-[var(--ca-text-muted)]">
+              <Icon name="folder" size={13} />
+              {t('tpl.cards.projects', { count: m.projects })}
+            </p>
+            <div class="mt-auto grid grid-cols-2 gap-2 pt-5">
+              <Button variant="outline" size="sm"><Icon name="message" size={14} /> {t('tpl.cards.message')}</Button>
+              <Button variant="secondary" size="sm">{t('tpl.cards.profile')}</Button>
+            </div>
+          </Card>
+        {/each}
+      </section>
+      <div class="flex items-center gap-3 text-xs text-[var(--ca-text-muted)]">
+        <AvatarGroup size="sm" count={visible.length} max={5}>
+          {#each visible.slice(0, 5) as m (m.name)}
+            <Avatar size="sm" fallback={initials(m.name)} alt={m.name} />
+          {/each}
+        </AvatarGroup>
+        <span>{visible.length} / {members.length}</span>
+      </div>
+    {/if}
+  </StateView>
 </PageContainer>

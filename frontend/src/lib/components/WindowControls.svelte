@@ -70,7 +70,7 @@
   <button
     type="button"
     onclick={handleMinimize}
-    class="p-1.5 rounded text-neutral-400 hover:text-white hover:bg-neutral-800 transition-colors cursor-pointer"
+    class="p-1.5 rounded text-[var(--ca-text-muted)] hover:text-white hover:opacity-90 transition-colors cursor-pointer"
     title={t('lock.minimize') || 'Minimize'}
     aria-label={t('lock.minimize') || 'Minimize'}
   >
@@ -82,7 +82,7 @@
   <button
     type="button"
     onclick={handleMaximize}
-    class="p-1.5 rounded text-neutral-400 hover:text-white hover:bg-neutral-800 transition-colors cursor-pointer"
+    class="p-1.5 rounded text-[var(--ca-text-muted)] hover:text-white hover:opacity-90 transition-colors cursor-pointer"
     title={t('lock.maximize') || 'Maximize'}
     aria-label={t('lock.maximize') || 'Maximize'}
   >
@@ -101,7 +101,7 @@
   <button
     type="button"
     onclick={handleClose}
-    class="p-1.5 rounded text-neutral-400 hover:text-white hover:bg-rose-600 transition-colors cursor-pointer"
+    class="p-1.5 rounded text-[var(--ca-text-muted)] hover:text-white hover:bg-[var(--ca-danger)]/90 transition-colors cursor-pointer"
     title={t('lock.close') || 'Close'}
     aria-label={t('lock.close') || 'Close'}
   >

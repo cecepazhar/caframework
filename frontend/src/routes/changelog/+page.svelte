@@ -1,121 +1,120 @@
 <script lang="ts">
+  import { PageContainer, PageHeader, Card, Badge, Button, Tabs, Icon } from '@cecepazhar/caui';
+  import { t, intlLocale } from '$lib/i18n/index.svelte';
   import { openExternalUrl } from '$lib/utils/url';
-  import {
-    PageContainer,
-    PageHeader,
-    Card,
-    Badge,
-    Button,
-    Breadcrumb
-  } from '@cecepazhar/caui';
+  import { REPO_URL } from '$lib/appInfo';
+  import { menuIcon, headerAccent } from '$lib/components/templates/page';
 
-  interface ReleaseEntry {
+  type Kind = 'added' | 'improved' | 'fixed';
+  interface Release {
     version: string;
-    date: string;
-    isLatest?: boolean;
-    codename?: string;
-    changes: Array<{
-      type: 'added' | 'changed' | 'fixed' | 'security';
-      description: string;
-    }>;
+    date: Date;
+    changes: { kind: Kind; key: string }[];
   }
 
-  const releases: ReleaseEntry[] = [
+  // Sample releases; a product fills this from its own release notes.
+  const releases: Release[] = [
     {
-      version: 'v1.3.0',
-      date: 'October 16, 2026',
-      isLatest: true,
-      codename: 'Platinum Sovereign',
+      version: '0.1.1',
+      date: new Date(2026, 11, 16),
       changes: [
-        { type: 'added', description: '19 new sovereign UI components in @cecepazhar/caui (EmptyState, LoadingState, ErrorState, TitleBar, WindowControls, PaneHeader, GlobalSplitControls, DualSplitViewport, TabGroupStrip, WorkspaceMenu, etc.).' },
-        { type: 'added', description: '5 Core Archetype screens for future apps: Table, Form, Cards, Analytics/Bars, and Dashboard.' },
-        { type: 'added', description: 'Web & Documentation portal routes: Landing, Blog, Changelog, and Docs.' },
-        { type: 'changed', description: 'Full 1:1 component synchronization between CAFramework and CAUI design system.' },
-        { type: 'security', description: 'Hardened zero-knowledge lock screen with 5-minute lockout on 5 consecutive failed attempts.' }
+        { kind: 'added', key: 'c1' },
+        { kind: 'added', key: 'c2' },
+        { kind: 'improved', key: 'c3' },
+        { kind: 'fixed', key: 'c4' },
+        { kind: 'fixed', key: 'c6' }
       ]
     },
     {
-      version: 'v1.2.0',
-      date: 'October 11, 2026',
-      codename: 'CAUI Bridge',
+      version: '0.1.0',
+      date: new Date(2026, 11, 14),
       changes: [
-        { type: 'added', description: 'Mobile bottom navigation & all-menus overlay sheet.' },
-        { type: 'added', description: 'Feedback modal and about dialog primitives.' },
-        { type: 'changed', description: 'Unified CSS color tokens across 17 apps in the CA family.' },
-        { type: 'fixed', description: 'Focus-visible ring outline styling in input controls.' }
+        { kind: 'added', key: 'c5' },
+        { kind: 'added', key: 'c7' },
+        { kind: 'improved', key: 'c8' },
+        { kind: 'fixed', key: 'c9' }
       ]
     },
     {
-      version: 'v1.1.0',
-      date: 'October 5, 2026',
-      codename: 'Runes Awakening',
+      version: '0.0.9',
+      date: new Date(2026, 10, 28),
       changes: [
-        { type: 'added', description: 'Svelte 5 runes migration ($state, $derived, $effect) across all core widgets.' },
-        { type: 'added', description: 'Dual split viewport with in-pane and global layout modes.' },
-        { type: 'security', description: 'Argon2id password hashing upgrade for AES-256-GCM vault.' }
+        { kind: 'added', key: 'c10' },
+        { kind: 'added', key: 'c11' },
+        { kind: 'added', key: 'c12' }
       ]
     }
   ];
 
-  function badgeVariant(type: string): 'success' | 'primary' | 'warning' | 'danger' {
-    switch (type) {
-      case 'added': return 'success';
-      case 'changed': return 'primary';
-      case 'fixed': return 'warning';
-      case 'security': return 'danger';
-      default: return 'primary';
-    }
-  }
+  const KIND: Record<Kind, { key: string; variant: 'success' | 'info' | 'warning'; icon: 'plus' | 'zap' | 'check' }> = {
+    added: { key: 'tpl.changelog.added', variant: 'success', icon: 'plus' },
+    improved: { key: 'tpl.changelog.improved', variant: 'info', icon: 'zap' },
+    fixed: { key: 'tpl.changelog.fixed', variant: 'warning', icon: 'check' }
+  };
+
+  let filter = $state('all');
+  const tabs = $derived([
+    { id: 'all', label: t('tpl.changelog.filterAll') },
+    { id: 'added', label: t('tpl.changelog.filterAdded') },
+    { id: 'improved', label: t('tpl.changelog.filterImproved') },
+    { id: 'fixed', label: t('tpl.changelog.filterFixed') }
+  ]);
+
+  const visible = $derived(
+    releases
+      .map((r) => ({ ...r, changes: r.changes.filter((c) => filter === 'all' || c.kind === filter) }))
+      .filter((r) => r.changes.length > 0)
+  );
+
+  const date = (d: Date) => new Intl.DateTimeFormat(intlLocale(), { dateStyle: 'long' }).format(d);
 </script>
 
-<PageContainer class="p-6 space-y-6 max-w-4xl mx-auto">
+<PageContainer surface="none" width="normal" class="space-y-6">
   <PageHeader
-    title={'Changelog & Release Notes'}
-    subtitle={'Chronological audit of new features, performance enhancements, and security updates.'}
-    accent="indigo"
+    title={t('tpl.changelog.title')}
+    subtitle={t('tpl.changelog.subtitle')}
+    icon={menuIcon('changelog')}
+    accent={headerAccent}
+    badge={t('tpl.common.demoData')}
   >
     {#snippet actions()}
-      <Button variant="outline" size="sm" onclick={() => openExternalUrl('https://github.com/cecepazhar')}>
-        GitHub Releases ↗
+      <Button variant="outline" size="sm" onclick={() => openExternalUrl(`${REPO_URL}/releases`)}>
+        <Icon name="external-link" size={14} /> {t('tpl.changelog.subscribe')}
       </Button>
     {/snippet}
   </PageHeader>
 
-  <Breadcrumb items={[{ label: 'Home' }, { label: 'Changelog' }]} />
+  <Tabs items={tabs} bind:value={filter} variant="underline" size="sm" />
 
-  <!-- Timeline container -->
-  <div class="relative pl-6 space-y-8 before:absolute before:left-2 before:top-3 before:bottom-3 before:w-0.5 before:bg-[var(--ca-border)]">
-    {#each releases as rel}
-      <div class="relative space-y-3">
-        <!-- Dot marker -->
-        <span class="absolute -left-6 top-1.5 w-3.5 h-3.5 rounded-full border-2 border-[var(--ca-surface-base)] {rel.isLatest ? 'bg-[var(--ca-brand)] ring-4 ring-indigo-500/20' : 'bg-[var(--ca-border)]'}"></span>
-
-        <!-- Version Header -->
-        <div class="flex items-center gap-3">
-          <h3 class="text-xl font-black font-mono tracking-tight text-[var(--ca-text-primary)]">{rel.version}</h3>
-          {#if rel.isLatest}
-            <Badge variant="primary" class="font-mono text-[10px]">LATEST</Badge>
+  <ol class="relative space-y-8 border-l border-[var(--ca-border)] pl-6">
+    {#each visible as r, i (r.version)}
+      <li class="relative">
+        <span
+          class="absolute -left-[31px] top-1 h-3.5 w-3.5 rounded-full border-2 border-[var(--ca-surface)] {i === 0 && filter === 'all'
+            ? 'bg-[var(--ca-brand)]'
+            : 'bg-[var(--ca-border-strong)]'}"
+          aria-hidden="true"
+        ></span>
+        <div class="mb-3 flex flex-wrap items-center gap-2">
+          <h2 class="font-mono text-lg font-semibold text-[var(--ca-text-primary)]">v{r.version}</h2>
+          {#if r.version === releases[0].version}
+            <Badge variant="brand" size="xs">{t('tpl.changelog.latest')}</Badge>
           {/if}
-          {#if rel.codename}
-            <span class="text-xs text-[var(--ca-brand)] font-medium">"{rel.codename}"</span>
-          {/if}
-          <span class="text-xs text-[var(--ca-text-muted)] ml-auto font-mono">{rel.date}</span>
+          <time class="text-sm text-[var(--ca-text-muted)]">{date(r.date)}</time>
         </div>
-
-        <!-- Release Notes Card -->
-        <Card class="p-5 space-y-3">
-          <ul class="space-y-2.5">
-            {#each rel.changes as change}
-              <li class="flex items-start gap-2.5 text-xs text-[var(--ca-text-secondary)]">
-                <Badge variant={badgeVariant(change.type)} class="text-[9px] font-mono uppercase mt-0.5 shrink-0 w-16 text-center justify-center">
-                  {change.type}
+        <Card>
+          <ul class="space-y-3">
+            {#each r.changes as c (c.key)}
+              <li class="flex items-start gap-3 text-sm">
+                <Badge variant={KIND[c.kind].variant} size="xs" class="mt-0.5 w-24 shrink-0 justify-center">
+                  {t(KIND[c.kind].key)}
                 </Badge>
-                <span class="leading-relaxed flex-1">{change.description}</span>
+                <span class="text-[var(--ca-text-primary)]">{t(`tpl.changelog.${c.key}`)}</span>
               </li>
             {/each}
           </ul>
         </Card>
-      </div>
+      </li>
     {/each}
-  </div>
+  </ol>
 </PageContainer>

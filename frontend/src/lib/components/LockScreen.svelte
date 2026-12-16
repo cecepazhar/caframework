@@ -300,7 +300,7 @@
 <div
   role="presentation"
   data-tauri-drag-region
-  class="fixed inset-0 z-50 flex bg-neutral-50 dark:bg-[#0a0a0a] text-neutral-900 dark:text-white select-none cursor-default"
+  class="fixed inset-0 z-50 flex bg-[var(--ca-surface-elevated)] text-[var(--ca-text-primary)] select-none cursor-default"
   onmousedown={startDragging}
   ondblclick={(e) => {
     const target = e.target as HTMLElement | null;
@@ -312,11 +312,11 @@
   <div class="absolute top-0 right-0 z-20 flex items-center gap-1.5 p-3 sm:p-4 no-drag">
     <LanguageSwitcher />
 
-    <div class="flex items-center p-0.5 rounded-lg border border-neutral-200 dark:border-neutral-800" role="group" aria-label={t('shell.theme')}>
+    <div class="flex items-center p-0.5 rounded-lg border border-[var(--ca-border)]" role="group" aria-label={t('shell.theme')}>
       <button
         onclick={() => setTheme('light')}
         aria-pressed={theme.name !== 'dark'}
-        class="p-1 rounded-md transition-colors {theme.name !== 'dark' ? 'bg-white text-amber-500 shadow-sm' : 'hover:text-neutral-900 dark:hover:text-white'}"
+        class="p-1 rounded-md transition-colors {theme.name !== 'dark' ? 'bg-white text-[var(--ca-warning)] shadow-sm' : 'hover:text-[var(--ca-text-primary)]'}"
         title={t('shell.lightTheme')}
         aria-label={t('shell.lightTheme')}
       >
@@ -325,7 +325,7 @@
       <button
         onclick={() => setTheme('dark')}
         aria-pressed={theme.name === 'dark'}
-        class="p-1 rounded-md transition-colors {theme.name === 'dark' ? 'bg-neutral-800 text-white' : 'hover:text-neutral-900'}"
+        class="p-1 rounded-md transition-colors {theme.name === 'dark' ? 'bg-[var(--ca-text-primary)] text-[var(--ca-canvas)]' : 'hover:text-[var(--ca-text-primary)]'}"
         title={t('shell.darkTheme')}
         aria-label={t('shell.darkTheme')}
       >
@@ -333,10 +333,10 @@
       </button>
     </div>
 
-    <div class="flex items-center gap-0.5 ml-1 border-l border-neutral-200 dark:border-neutral-800 pl-2">
+    <div class="flex items-center gap-0.5 ml-1 border-l border-[var(--ca-border)] pl-2">
       <button
         onclick={() => minimizeWindow()}
-        class="p-1.5 hover:bg-neutral-200 dark:hover:bg-neutral-800 text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white transition-colors cursor-pointer rounded"
+        class="p-1.5 hover:bg-[var(--ca-surface-subtle)] text-[var(--ca-text-muted)] hover:text-[var(--ca-text-primary)] transition-colors cursor-pointer rounded"
         title={t('lock.minimize')}
         aria-label={t('lock.minimize')}
       >
@@ -344,7 +344,7 @@
       </button>
       <button
         onclick={() => maximizeWindow()}
-        class="p-1.5 hover:bg-neutral-200 dark:hover:bg-neutral-800 text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white transition-colors cursor-pointer rounded"
+        class="p-1.5 hover:bg-[var(--ca-surface-subtle)] text-[var(--ca-text-muted)] hover:text-[var(--ca-text-primary)] transition-colors cursor-pointer rounded"
         title={t('lock.maximize')}
         aria-label={t('lock.maximize')}
       >
@@ -352,7 +352,7 @@
       </button>
       <button
         onclick={() => closeWindow()}
-        class="p-1.5 hover:bg-rose-600 hover:text-white text-neutral-500 dark:text-neutral-400 transition-colors cursor-pointer rounded"
+        class="p-1.5 hover:bg-[var(--ca-danger)]/90 hover:text-white text-[var(--ca-text-muted)] transition-colors cursor-pointer rounded"
         title={t('lock.close')}
         aria-label={t('lock.close')}
       >
@@ -364,7 +364,7 @@
   <!-- Left Panel: Brand Quote (2 Columns: w-2/3) -->
   <div
     data-tauri-drag-region
-    class="hidden lg:flex w-2/3 flex-col justify-between p-12 lg:p-16 xl:p-20 bg-white dark:bg-neutral-950 border-r border-neutral-200 dark:border-neutral-800/60 relative overflow-hidden shrink-0"
+    class="hidden lg:flex w-2/3 flex-col justify-between p-12 lg:p-16 xl:p-20 bg-[var(--ca-surface)] border-r border-[var(--ca-border)] relative overflow-hidden shrink-0"
     onmousedown={startDragging}
   >
     <!-- Sky Blue Grid Flow Animation to app logo -->
@@ -373,23 +373,23 @@
     <div class="relative z-10 flex items-center gap-3">
       <Logo size={40} mode="brand" />
       <div>
-        <h1 class="text-xl font-bold tracking-wider text-neutral-900 dark:text-white">{APP_NAME} <span class="text-xs px-2 py-0.5 rounded bg-sky-500/10 dark:bg-sky-500/20 text-sky-700 dark:text-sky-400 border border-sky-500/30">v{APP_VERSION}</span></h1>
-        <p class="text-xs text-neutral-500 dark:text-neutral-400">{t('lock.tagline')}</p>
+        <h1 class="text-xl font-bold tracking-wider text-[var(--ca-text-primary)]">{APP_NAME} <span class="text-xs px-2 py-0.5 rounded bg-[var(--ca-brand)]/10 text-[var(--ca-brand)] border border-[var(--ca-brand)]/30">v{APP_VERSION}</span></h1>
+        <p class="text-xs text-[var(--ca-text-muted)]">{t('lock.tagline')}</p>
       </div>
     </div>
 
     <!-- Quote Container -->
     <div class="relative z-10 my-auto max-w-2xl xl:max-w-3xl">
-      <div class="mb-4 text-sky-500 dark:text-sky-400">
+      <div class="mb-4 text-[var(--ca-brand)]">
         <svg class="w-8 h-8 opacity-60" fill="currentColor" viewBox="0 0 24 24"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
       </div>
-      <blockquote class="text-2xl xl:text-3xl font-light text-neutral-700 dark:text-neutral-200 leading-relaxed italic">
+      <blockquote class="text-2xl xl:text-3xl font-light text-[var(--ca-text-secondary)] leading-relaxed italic">
         "{t(`lock.quotes.${currentQuote.key}`)}"
       </blockquote>
-      <p class="mt-4 text-sm font-semibold text-sky-600 dark:text-sky-400">— {currentQuote.author}</p>
+      <p class="mt-4 text-sm font-semibold text-[var(--ca-brand)]">— {currentQuote.author}</p>
 
-      <div class="mt-8 p-5 rounded-xl bg-neutral-50/90 dark:bg-neutral-900/80 border border-neutral-200 dark:border-neutral-800 text-xs text-neutral-600 dark:text-neutral-400 space-y-2">
-        <div class="flex items-center gap-2 text-emerald-600 dark:text-emerald-400 font-medium">
+      <div class="mt-8 p-5 rounded-xl bg-[var(--ca-surface-elevated)]/90 border border-[var(--ca-border)] text-xs text-[var(--ca-text-secondary)] space-y-2">
+        <div class="flex items-center gap-2 text-[var(--ca-success)] font-medium">
           <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
           {t('lock.zkTitle')}
         </div>
@@ -398,16 +398,16 @@
     </div>
 
     <!-- Left Panel Footer -->
-    <div class="relative z-10 flex items-center justify-between text-xs text-neutral-500">
+    <div class="relative z-10 flex items-center justify-between text-xs text-[var(--ca-text-muted)]">
       <span>{t('lock.zkIdentity')}</span>
-      <span class="font-mono text-neutral-400 dark:text-neutral-600">v{APP_VERSION}</span>
+      <span class="font-mono text-[var(--ca-text-muted)]">v{APP_VERSION}</span>
     </div>
   </div>
 
   <!-- Right Panel: Master Password Input Form (1 Column: w-1/3) -->
   <div
     data-tauri-drag-region
-    class="w-full lg:w-1/3 flex flex-col justify-center items-center p-6 sm:p-10 xl:p-12 bg-neutral-50 dark:bg-[#0a0a0a] relative z-10 shrink-0"
+    class="w-full lg:w-1/3 flex flex-col justify-center items-center p-6 sm:p-10 xl:p-12 bg-[var(--ca-surface-elevated)] relative z-10 shrink-0"
     onmousedown={startDragging}
   >
     <div class="w-full max-w-sm space-y-8 no-drag">
@@ -416,47 +416,47 @@
           <div class="flex justify-center mb-4">
             <AvatarPicker bind:value={setupAvatar} size={64} centered />
           </div>
-          <h2 class="text-2xl font-bold text-neutral-900 dark:text-white">{t('lock.setupTitle', { app: APP_NAME })}</h2>
+          <h2 class="text-2xl font-bold text-[var(--ca-text-primary)]">{t('lock.setupTitle', { app: APP_NAME })}</h2>
         {:else}
           <div class="flex justify-center mb-4">
             <ProfileAvatar avatar={profile.avatar} name={profile.name} size={68} pro={isProUser} />
           </div>
           <div class="flex items-center justify-center gap-2">
-            <h2 class="text-2xl font-bold text-neutral-900 dark:text-white">{t('lock.welcomeBack', { name: profile.name })}</h2>
+            <h2 class="text-2xl font-bold text-[var(--ca-text-primary)]">{t('lock.welcomeBack', { name: profile.name })}</h2>
             {#if isProUser}
-              <span class="px-2 py-0.5 rounded-full text-[10px] font-black tracking-wider bg-amber-400 dark:bg-amber-500 text-neutral-950 shadow-xs border border-white dark:border-neutral-900">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-black tracking-wider bg-[var(--ca-warning)] text-[var(--ca-text-primary)] shadow-xs border border-white">
                 PRO
               </span>
             {/if}
           </div>
         {/if}
-        <p class="text-sm text-neutral-500 dark:text-neutral-400 mt-1">
+        <p class="text-sm text-[var(--ca-text-muted)] mt-1">
           {#if isProUser}
-            <span class="text-sky-600 dark:text-sky-400 font-semibold">Founder Lifetime Edition</span> · 
+            <span class="text-[var(--ca-brand)] font-semibold">Founder Lifetime Edition</span> · 
           {/if}
-          {t('lock.localIdentity')} <span class="text-emerald-600 dark:text-emerald-400 font-mono">{t('lock.encrypted')}</span>
+          {t('lock.localIdentity')} <span class="text-[var(--ca-success)] font-mono">{t('lock.encrypted')}</span>
         </p>
       </div>
 
-      <div class="grid grid-cols-2 p-1 rounded-lg bg-neutral-200/60 dark:bg-neutral-900 text-xs font-semibold" role="tablist">
+      <div class="grid grid-cols-2 p-1 rounded-lg bg-[var(--ca-surface-subtle)]/60 text-xs font-semibold" role="tablist">
         <button
           type="button"
           role="tab"
           aria-selected={loginMode === 'vault'}
           onclick={() => (loginMode = 'vault')}
-          class="py-1.5 rounded-md transition-colors {loginMode === 'vault' ? 'bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white shadow-sm' : 'text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white'}"
+          class="py-1.5 rounded-md transition-colors {loginMode === 'vault' ? 'bg-[var(--ca-surface)] text-[var(--ca-text-primary)] shadow-sm' : 'text-[var(--ca-text-muted)] hover:text-[var(--ca-text-primary)]'}"
         >{t('pro.lock.vaultTab')}</button>
         <button
           type="button"
           role="tab"
           aria-selected={loginMode === 'pro'}
           onclick={() => (loginMode = 'pro')}
-          class="py-1.5 rounded-md transition-colors {loginMode === 'pro' ? 'bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white shadow-sm' : 'text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white'}"
+          class="py-1.5 rounded-md transition-colors {loginMode === 'pro' ? 'bg-[var(--ca-surface)] text-[var(--ca-text-primary)] shadow-sm' : 'text-[var(--ca-text-muted)] hover:text-[var(--ca-text-primary)]'}"
         >{t('pro.lock.proTab')}</button>
       </div>
 
       {#if proAccount && loginMode === 'vault'}
-        <div class="p-3 text-xs rounded-lg bg-sky-500/10 border border-sky-500/30 text-sky-800 dark:text-sky-300 text-center">
+        <div class="p-3 text-xs rounded-lg bg-[var(--ca-brand)]/10 border border-[var(--ca-brand)]/30 text-[var(--ca-brand)] text-center">
           {t('pro.lock.signedInAs', { email: proAccount.email })}
         </div>
       {/if}
@@ -464,18 +464,18 @@
       {#if loginMode === 'vault'}
         <!-- Lockout Banner if 5x Failed Attempts -->
         {#if isLockedOut}
-          <div class="p-5 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-center space-y-3 animate-in fade-in zoom-in-95 duration-200 shadow-xl">
-            <div class="w-12 h-12 rounded-full bg-rose-500/20 text-rose-500 flex items-center justify-center mx-auto shadow-[0_0_15px_rgba(244,63,94,0.4)] animate-pulse">
+          <div class="p-5 rounded-2xl bg-[var(--ca-danger)]/10 border border-[var(--ca-danger)]/30 text-center space-y-3 animate-in fade-in zoom-in-95 duration-200 shadow-xl">
+            <div class="w-12 h-12 rounded-full bg-[var(--ca-danger)]/20 text-[var(--ca-danger)] flex items-center justify-center mx-auto shadow-[0_0_15px_rgba(244,63,94,0.4)] animate-pulse">
               <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
               </svg>
             </div>
             <div>
-              <h3 class="text-base font-bold text-rose-600 dark:text-rose-400">{t('lock.tooManyAttemptsTitle')}</h3>
-              <p class="text-xs text-neutral-600 dark:text-neutral-400 mt-1">{t('lock.tooManyAttemptsBody')}</p>
+              <h3 class="text-base font-bold text-[var(--ca-danger)]">{t('lock.tooManyAttemptsTitle')}</h3>
+              <p class="text-xs text-[var(--ca-text-secondary)] mt-1">{t('lock.tooManyAttemptsBody')}</p>
             </div>
-            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-rose-500/20 text-rose-600 dark:text-rose-300 font-mono text-xl font-bold tracking-widest shadow-inner">
-              <svg class="w-4 h-4 animate-spin text-rose-500" fill="none" viewBox="0 0 24 24">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[var(--ca-danger)]/20 text-[var(--ca-danger)] font-mono text-xl font-bold tracking-widest shadow-inner">
+              <svg class="w-4 h-4 animate-spin text-[var(--ca-danger)]" fill="none" viewBox="0 0 24 24">
                 <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                 <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
               </svg>
@@ -485,13 +485,13 @@
         {/if}
 
         {#if successMsg}
-          <div class="p-3 text-xs rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-400 text-center">
+          <div class="p-3 text-xs rounded-lg bg-[var(--ca-success)]/10 border border-[var(--ca-success)]/30 text-[var(--ca-success)] text-center">
             {successMsg}
           </div>
         {/if}
 
         {#if errorMsg && !isLockedOut}
-          <div class="p-3 text-xs rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-700 dark:text-rose-400 text-center">
+          <div class="p-3 text-xs rounded-lg bg-[var(--ca-danger)]/10 border border-[var(--ca-danger)]/30 text-[var(--ca-danger)] text-center">
             {errorMsg}
           </div>
         {/if}
@@ -499,19 +499,19 @@
         <div class="space-y-4">
           {#if isSetup}
             <div>
-              <label for="profile-name" class="block text-xs font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400 mb-2">{t('lock.yourName')}</label>
+              <label for="profile-name" class="block text-xs font-semibold uppercase tracking-wider text-[var(--ca-text-muted)] mb-2">{t('lock.yourName')}</label>
               <input
                 id="profile-name"
                 type="text"
                 bind:value={setupName}
                 maxlength="48"
                 placeholder={"User"}
-                class="w-full px-4 py-3 bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-800 rounded-lg text-neutral-900 dark:text-white placeholder-neutral-400 dark:placeholder-neutral-600 focus:outline-none focus:border-sky-500 transition-colors"
+                class="w-full px-4 py-3 bg-[var(--ca-surface)] border border-[var(--ca-border)] rounded-lg text-[var(--ca-text-primary)] placeholder-[var(--ca-text-muted)] focus:outline-none focus:border-[var(--ca-brand)] transition-colors"
               />
             </div>
           {/if}
           <div>
-            <label for="master-password" class="block text-xs font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400 mb-2">{isSetup ? t('lock.createMasterPassword') : t('lock.masterPassword')}</label>
+            <label for="master-password" class="block text-xs font-semibold uppercase tracking-wider text-[var(--ca-text-muted)] mb-2">{isSetup ? t('lock.createMasterPassword') : t('lock.masterPassword')}</label>
             <div class="relative">
               <input
                 id="master-password"
@@ -520,13 +520,13 @@
                 onkeydown={handleKeydown}
                 disabled={isLockedOut}
                 placeholder={"••••••••••••"}
-                class="w-full pl-4 pr-11 py-3 bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-800 rounded-lg text-neutral-900 dark:text-white placeholder-neutral-400 dark:placeholder-neutral-600 focus:outline-none focus:border-sky-500 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                class="w-full pl-4 pr-11 py-3 bg-[var(--ca-surface)] border border-[var(--ca-border)] rounded-lg text-[var(--ca-text-primary)] placeholder-[var(--ca-text-muted)] focus:outline-none focus:border-[var(--ca-brand)] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
               />
               <button
                 type="button"
                 onclick={() => (showPassword = !showPassword)}
                 disabled={isLockedOut}
-                class="absolute right-3 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-neutral-900 dark:hover:text-white transition-colors p-1 disabled:opacity-30"
+                class="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--ca-text-muted)] hover:text-[var(--ca-text-primary)] transition-colors p-1 disabled:opacity-30"
                 aria-label={showPassword ? t('lock.hidePassword') : t('lock.showPassword')}
                 title={showPassword ? t('lock.hidePassword') : t('lock.showPassword')}
               >
@@ -547,7 +547,7 @@
           <button
             onclick={handleUnlock}
             disabled={isLoading || isLockedOut}
-            class="w-full py-3 bg-sky-600 hover:bg-sky-500 disabled:opacity-50 disabled:cursor-not-allowed text-white font-medium rounded-lg shadow-lg shadow-sky-600/20 transition-all flex items-center justify-center gap-2 text-sm cursor-pointer"
+            class="w-full py-3 bg-[var(--ca-brand)] hover:bg-[var(--ca-brand)]/90 disabled:opacity-50 disabled:cursor-not-allowed text-[var(--ca-brand-contrast)] font-medium rounded-lg shadow-lg shadow-[color:var(--ca-brand)]/20 transition-all flex items-center justify-center gap-2 text-sm cursor-pointer"
           >
             {#if isLoading}
               <svg class="w-4 h-4 animate-spin text-white" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
@@ -563,9 +563,9 @@
         <ProLoginForm onSignedIn={handleProSignedIn} />
       {/if}
 
-      <div class="flex items-center justify-between text-xs text-neutral-500 pt-4 border-t border-neutral-200 dark:border-neutral-900">
+      <div class="flex items-center justify-between text-xs text-[var(--ca-text-muted)] pt-4 border-t border-[var(--ca-border)]">
         {#if !isSetup}
-          <button onclick={handleReset} class="hover:text-rose-600 dark:hover:text-rose-400 transition-colors cursor-pointer">
+          <button onclick={handleReset} class="hover:text-[var(--ca-danger)] transition-colors cursor-pointer">
             {t('lock.resetVault')}
           </button>
         {:else}
@@ -575,7 +575,7 @@
       </div>
 
       {#if BRAND_CONFIG.showOnLockScreen}
-        <footer class="text-center text-xs text-neutral-400 dark:text-neutral-500 pt-3 flex flex-col items-center gap-0.5 select-none">
+        <footer class="text-center text-xs text-[var(--ca-text-muted)] pt-3 flex flex-col items-center gap-0.5 select-none">
           <p>{BRAND_CONFIG.developer}{BRAND_CONFIG.company ? ` • ${BRAND_CONFIG.company}` : ''}</p>
           <p class="space-x-2">
             <a href={BRAND_CONFIG.website} target="_blank" rel="noreferrer" class="hover:underline">{BRAND_CONFIG.website}</a>

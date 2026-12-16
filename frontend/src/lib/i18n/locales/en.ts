@@ -2,7 +2,10 @@
 // shape (`Dictionary` in `../index.svelte.ts`), so a missing key is a compile error, not a
 // silent fallback discovered by a user. Add a new language by adding one file here shaped like
 // this one, then registering it in `../index.svelte.ts`'s `LOCALES` list.
+import tplEn from './templates.en';
+
 const en = {
+  tpl: tplEn,
   boot: {
     prefs: 'Loading preferences…',
     fonts: 'Loading fonts…',

@@ -11,10 +11,10 @@
   import PageHeader from '$lib/components/PageHeader.svelte';
   import AiNavTabs from '$lib/components/AiNavTabs.svelte';
 
-  const CARD = 'bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl p-5 shadow-sm text-neutral-900 dark:text-white';
-  const LABEL = 'block text-xs font-semibold text-neutral-600 dark:text-neutral-400 uppercase tracking-wide mb-1.5';
-  const INPUT = 'w-full px-3 py-2 bg-neutral-50 dark:bg-neutral-950 border border-neutral-300 dark:border-neutral-800 rounded-lg text-xs text-neutral-900 dark:text-white focus:outline-none focus:border-sky-500 transition';
-  const TEXTAREA = 'w-full px-3 py-2 bg-neutral-50 dark:bg-neutral-950 border border-neutral-300 dark:border-neutral-800 rounded-lg text-xs text-neutral-900 dark:text-white font-mono focus:outline-none focus:border-sky-500 transition';
+  const CARD = 'bg-[var(--ca-surface)] border border-[var(--ca-border)] rounded-xl p-5 shadow-sm text-[var(--ca-text-primary)]';
+  const LABEL = 'block text-xs font-semibold text-[var(--ca-text-secondary)] uppercase tracking-wide mb-1.5';
+  const INPUT = 'w-full px-3 py-2 bg-[var(--ca-surface-elevated)] border border-[var(--ca-border)] rounded-lg text-xs text-[var(--ca-text-primary)] focus:outline-none focus:border-[var(--ca-brand)] transition';
+  const TEXTAREA = 'w-full px-3 py-2 bg-[var(--ca-surface-elevated)] border border-[var(--ca-border)] rounded-lg text-xs text-[var(--ca-text-primary)] font-mono focus:outline-none focus:border-[var(--ca-brand)] transition';
 
   let skills = $state<CustomSkill[]>([]);
   let isLoading = $state(true);
@@ -152,21 +152,21 @@
 
   <div class="flex items-center justify-between">
     <div>
-      <h3 class="text-sm font-bold text-neutral-900 dark:text-white">Active Skills ({skills.length})</h3>
-      <p class="text-xs text-neutral-500">Panggil skill langsung dengan mengetik prefix <code class="text-sky-500 font-mono">@nama-skill</code>.</p>
+      <h3 class="text-sm font-bold text-[var(--ca-text-primary)]">Active Skills ({skills.length})</h3>
+      <p class="text-xs text-[var(--ca-text-muted)]">Panggil skill langsung dengan mengetik prefix <code class="text-[var(--ca-brand)] font-mono">@nama-skill</code>.</p>
     </div>
     <button
       onclick={openCreate}
-      class="px-4 py-2 bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold rounded-xl shadow-sm transition flex items-center gap-1.5"
+      class="px-4 py-2 bg-[var(--ca-brand)] hover:bg-[var(--ca-brand)]/90 text-[var(--ca-brand-contrast)] text-xs font-semibold rounded-xl shadow-sm transition flex items-center gap-1.5"
     >
       <span>+ Tambah Skill Baru</span>
     </button>
   </div>
 
   {#if isLoading}
-    <div class="p-12 text-center text-xs text-neutral-400">Memuat katalog skills...</div>
+    <div class="p-12 text-center text-xs text-[var(--ca-text-muted)]">Memuat katalog skills...</div>
   {:else if skills.length === 0}
-    <div class="p-12 text-center text-xs text-neutral-400 border border-neutral-200 dark:border-neutral-800 rounded-xl bg-neutral-50 dark:bg-neutral-900/40">
+    <div class="p-12 text-center text-xs text-[var(--ca-text-muted)] border border-[var(--ca-border)] rounded-xl bg-[var(--ca-surface-elevated)]">
       Belum ada skill terdaftar. Klik "+ Tambah Skill Baru" untuk membuat skill pertama.
     </div>
   {:else}
@@ -177,20 +177,20 @@
             <div class="flex items-start justify-between gap-2">
               <div>
                 <div class="flex items-center gap-2">
-                  <span class="text-sm font-bold text-sky-600 dark:text-sky-400 font-mono">@{s.name}</span>
+                  <span class="text-sm font-bold text-[var(--ca-brand)] font-mono">@{s.name}</span>
                   {#if s.is_builtin}
-                    <span class="text-[9px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-500 uppercase font-bold">BUILTIN</span>
+                    <span class="text-[9px] px-1.5 py-0.5 rounded bg-[var(--ca-warning)]/20 text-[var(--ca-warning)] uppercase font-bold">BUILTIN</span>
                   {/if}
-                  <span class="text-[9px] px-1.5 py-0.5 rounded bg-neutral-100 dark:bg-neutral-800 text-neutral-400 uppercase font-semibold">{s.category}</span>
+                  <span class="text-[9px] px-1.5 py-0.5 rounded bg-[var(--ca-surface-elevated)] text-[var(--ca-text-muted)] uppercase font-semibold">{s.category}</span>
                 </div>
-                <h4 class="text-xs font-semibold text-neutral-900 dark:text-white mt-1">{s.title}</h4>
+                <h4 class="text-xs font-semibold text-[var(--ca-text-primary)] mt-1">{s.title}</h4>
               </div>
 
               <div class="flex items-center gap-1 shrink-0">
                 <button
                   type="button"
                   onclick={() => openEdit(s)}
-                  class="p-1.5 text-neutral-400 hover:text-sky-500 transition"
+                  class="p-1.5 text-[var(--ca-text-muted)] hover:text-[var(--ca-brand)] transition"
                   title={"Edit Skill"}
                 >
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
@@ -199,7 +199,7 @@
                   <button
                     type="button"
                     onclick={() => handleDelete(s)}
-                    class="p-1.5 text-neutral-400 hover:text-rose-500 transition"
+                    class="p-1.5 text-[var(--ca-text-muted)] hover:text-[var(--ca-danger)] transition"
                     title={"Hapus Skill"}
                   >
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
@@ -208,20 +208,20 @@
               </div>
             </div>
 
-            <p class="text-xs text-neutral-500 mt-2 line-clamp-2">{s.description}</p>
+            <p class="text-xs text-[var(--ca-text-muted)] mt-2 line-clamp-2">{s.description}</p>
           </div>
 
-          <div class="pt-3 border-t border-neutral-100 dark:border-neutral-800 text-[11px] space-y-1">
+          <div class="pt-3 border-t border-[var(--ca-border)] text-[11px] space-y-1">
             <div class="flex flex-wrap items-center gap-1">
-              <span class="text-neutral-400 text-[10px] uppercase font-bold">Triggers:</span>
+              <span class="text-[var(--ca-text-muted)] text-[10px] uppercase font-bold">Triggers:</span>
               {#each s.triggers as t}
-                <span class="px-1.5 py-0.2 rounded bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300 font-mono text-[10px]">{t}</span>
+                <span class="px-1.5 py-0.2 rounded bg-[var(--ca-surface-elevated)] text-[var(--ca-text-secondary)] font-mono text-[10px]">{t}</span>
               {/each}
             </div>
             <div class="flex flex-wrap items-center gap-1">
-              <span class="text-neutral-400 text-[10px] uppercase font-bold">Tools:</span>
+              <span class="text-[var(--ca-text-muted)] text-[10px] uppercase font-bold">Tools:</span>
               {#each s.allowed_tools as tool}
-                <span class="px-1.5 py-0.2 rounded bg-emerald-500/10 text-emerald-500 font-mono text-[10px]">{tool}</span>
+                <span class="px-1.5 py-0.2 rounded bg-[var(--ca-success)]/10 text-[var(--ca-success)] font-mono text-[10px]">{tool}</span>
               {/each}
             </div>
           </div>
@@ -234,12 +234,12 @@
 <!-- MODAL FORM -->
 {#if showModal}
   <div class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl w-full max-w-xl max-h-[90vh] overflow-y-auto p-6 space-y-4 shadow-2xl">
-      <div class="flex items-center justify-between pb-3 border-b border-neutral-200 dark:border-neutral-800">
-        <h3 class="text-sm font-bold text-neutral-900 dark:text-white">
+    <div class="bg-[var(--ca-surface)] border border-[var(--ca-border)] rounded-2xl w-full max-w-xl max-h-[90vh] overflow-y-auto p-6 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between pb-3 border-b border-[var(--ca-border)]">
+        <h3 class="text-sm font-bold text-[var(--ca-text-primary)]">
           {formId ? 'Edit Custom Skill' : 'Buat Custom Skill Baru'}
         </h3>
-        <button onclick={() => (showModal = false)} class="text-neutral-400 hover:text-neutral-200">✕</button>
+        <button onclick={() => (showModal = false)} class="text-[var(--ca-text-muted)] hover:text-[var(--ca-text-muted)]">✕</button>
       </div>
 
       <div class="space-y-3 text-xs">
@@ -280,17 +280,17 @@
         </div>
       </div>
 
-      <div class="flex justify-end gap-2 pt-3 border-t border-neutral-200 dark:border-neutral-800">
+      <div class="flex justify-end gap-2 pt-3 border-t border-[var(--ca-border)]">
         <button
           onclick={() => (showModal = false)}
-          class="px-4 py-2 rounded-xl text-xs text-neutral-600 dark:text-neutral-400 hover:bg-neutral-100 dark:hover:bg-neutral-800"
+          class="px-4 py-2 rounded-xl text-xs text-[var(--ca-text-secondary)] hover:bg-[var(--ca-surface-elevated)]"
         >
           Batal
         </button>
         <button
           onclick={handleSave}
           disabled={isSaving}
-          class="px-4 py-2 bg-sky-600 hover:bg-sky-500 text-white rounded-xl text-xs font-semibold disabled:opacity-50"
+          class="px-4 py-2 bg-[var(--ca-brand)] hover:bg-[var(--ca-brand)]/90 text-[var(--ca-brand-contrast)] rounded-xl text-xs font-semibold disabled:opacity-50"
         >
           {isSaving ? 'Menyimpan...' : 'Simpan Skill'}
         </button>

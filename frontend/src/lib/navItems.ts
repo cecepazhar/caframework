@@ -31,7 +31,7 @@ export function navItems(): NavItem[] {
 
   const filtered = GENERATED_NAV_ITEMS.filter((item) => can(item.permission)).map((item) => ({
     key: item.key,
-    href: item.key === 'notes' ? '/' : `/${item.key}`,
+    href: `/${item.key}`,
     label: t(`nav.${item.key}`),
     path: item.icon,
     permission: item.permission,

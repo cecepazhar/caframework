@@ -16,20 +16,11 @@ export interface NavigationConfig {
 }
 
 export const NAVIGATION_CONFIG: NavigationConfig = {
-  primaryAction: "notes",
+  primaryAction: "dashboard",
   collapsedDefault: false,
 };
 
 export const GENERATED_NAV_ITEMS: GeneratedNavItem[] = [
-  {
-    key: "notes",
-    labelEn: "Notes",
-    labelId: "Catatan",
-    icon: "M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z",
-    accent: "",
-    group: "daily",
-    permission: "notes:view"
-  },
   {
     key: "dashboard",
     labelEn: "Dashboard",
@@ -38,6 +29,15 @@ export const GENERATED_NAV_ITEMS: GeneratedNavItem[] = [
     accent: "",
     group: "templates",
     permission: "dashboard:view"
+  },
+  {
+    key: "notes",
+    labelEn: "Notes",
+    labelId: "Catatan",
+    icon: "M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z",
+    accent: "",
+    group: "daily",
+    permission: "notes:view"
   },
   {
     key: "table",

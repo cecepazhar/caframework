@@ -54,7 +54,7 @@ support_page = false
 lock_screen = false
 
 [navigation]
-primary_action = "notes"
+primary_action = "dashboard"
 collapsed_default = false
 
 [rbac]
@@ -129,6 +129,18 @@ label_id = "Catatan"
 natural_key = []
 formats = ["csv", "xlsx", "json"]
 
+# Urutan [[menus]] = urutan sidebar. Dashboard dan entri `group = "templates"` adalah halaman
+# template bawaan (data tiruan, tanpa akses backend). Izin implisitnya `<key>:view`
+# (mis. `dashboard:view`); peran di atas sudah memilikinya. Hapus entri yang tidak dipakai
+# produk; lihat docs/19-bundled-templates.md.
+[[menus]]
+key = "dashboard"
+label_en = "Dashboard"
+label_id = "Dasbor"
+icon = "M4 5a1 1 0 011-1h4a1 1 0 011 1v5a1 1 0 01-1 1H5a1 1 0 01-1-1V5zm10 0a1 1 0 011-1h4a1 1 0 011 1v2a1 1 0 01-1 1h-4a1 1 0 01-1-1V5zM4 15a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1v-4zm10-3a1 1 0 011-1h4a1 1 0 011 1v7a1 1 0 01-1 1h-4a1 1 0 01-1-1v-7z"
+accent = ""
+group = "templates"
+
 [[menus]]
 key = "notes"
 label_en = "Notes"
@@ -137,18 +149,6 @@ icon = "M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-
 accent = ""
 group = "daily"
 permission = "notes:view"
-
-# Halaman template bawaan CAFramework (data tiruan, tanpa akses backend). Izin implisitnya
-# `<key>:view` (mis. `dashboard:view`); peran di atas sudah memilikinya. Hapus entri yang tidak
-# dipakai produk; lihat docs/19-bundled-templates.md.
-
-[[menus]]
-key = "dashboard"
-label_en = "Dashboard"
-label_id = "Dasbor"
-icon = "M4 5a1 1 0 011-1h4a1 1 0 011 1v5a1 1 0 01-1 1H5a1 1 0 01-1-1V5zm10 0a1 1 0 011-1h4a1 1 0 011 1v2a1 1 0 01-1 1h-4a1 1 0 01-1-1V5zM4 15a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1v-4zm10-3a1 1 0 011-1h4a1 1 0 011 1v7a1 1 0 01-1 1h-4a1 1 0 01-1-1v-7z"
-accent = ""
-group = "templates"
 
 [[menus]]
 key = "table"

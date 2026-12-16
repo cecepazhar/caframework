@@ -306,3 +306,71 @@ feedback = false
         "Must detect leaked submit_feedback: {stderr}"
     );
 }
+
+#[test]
+fn test_design_tokens_fails_on_fixed_colors() {
+    let temp_root =
+        std::env::temp_dir().join(format!("caf_tokens_guard_test_{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&temp_root);
+    let routes = temp_root.join("frontend/src/routes/demo");
+    std::fs::create_dir_all(&routes).expect("create temp fixture dir");
+
+    struct Cleanup(PathBuf);
+    impl Drop for Cleanup {
+        fn drop(&mut self) {
+            let _ = std::fs::remove_dir_all(&self.0);
+        }
+    }
+    let _cleanup = Cleanup(temp_root.clone());
+
+    let run = || {
+        Command::new(bin_path())
+            .args(["guard", "--only", "design_tokens"])
+            .env("CAF_GUARD_ROOT", &temp_root)
+            .current_dir(&temp_root)
+            .output()
+            .expect("Failed to run caf-xtask guard")
+    };
+
+    // Token-only page passes.
+    std::fs::write(
+        routes.join("+page.svelte"),
+        "<div class=\"bg-[var(--ca-surface)] text-white hover:bg-[var(--ca-brand)]/90\"></div>",
+    )
+    .expect("write clean fixture");
+    assert!(run().status.success(), "token classes must pass");
+
+    // A palette class and a hex literal fail, also behind variants.
+    std::fs::write(
+        routes.join("+page.svelte"),
+        "<div class=\"dark:hover:bg-sky-500/10 {x ? 'text-neutral-400' : ''} bg-[#0e0e0e]\"></div>",
+    )
+    .expect("write bad fixture");
+    let output = run();
+    assert!(
+        !output.status.success(),
+        "fixed colours must fail the guard"
+    );
+    let stderr = String::from_utf8_lossy(&output.stderr);
+    assert!(
+        stderr.contains(
+            "design_tokens: frontend/src/routes/demo/+page.svelte: 3 fixed colour classes"
+        ),
+        "must report all three classes: {stderr}"
+    );
+
+    // A ratchet entry allows exactly the recorded count, not more.
+    std::fs::create_dir_all(temp_root.join("guards/ratchet")).unwrap();
+    std::fs::write(
+        temp_root.join("guards/ratchet/design_tokens.txt"),
+        "frontend/src/routes/demo/+page.svelte: 3\n",
+    )
+    .unwrap();
+    assert!(run().status.success(), "baseline count must be allowed");
+    std::fs::write(
+        temp_root.join("guards/ratchet/design_tokens.txt"),
+        "frontend/src/routes/demo/+page.svelte: 2\n",
+    )
+    .unwrap();
+    assert!(!run().status.success(), "exceeding the baseline must fail");
+}

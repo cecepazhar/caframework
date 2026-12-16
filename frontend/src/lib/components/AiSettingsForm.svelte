@@ -76,14 +76,14 @@
 
 <form onsubmit={handleSave} class="space-y-4">
   <div>
-    <label for="ai-provider-select" class="block text-xs font-semibold text-neutral-700 dark:text-neutral-300 mb-1">
+    <label for="ai-provider-select" class="block text-xs font-semibold text-[var(--ca-text-secondary)] mb-1">
       {t('aiSettings.provider')}
     </label>
     <select
       id="ai-provider-select"
       bind:value={settings.provider}
       disabled={isLoading}
-      class="w-full bg-neutral-50 dark:bg-neutral-950 border border-neutral-300 dark:border-neutral-800 rounded-lg px-3 py-2 text-sm text-neutral-900 dark:text-white focus:outline-none focus:border-violet-500 transition-colors"
+      class="w-full bg-[var(--ca-surface-elevated)] border border-[var(--ca-border)] rounded-lg px-3 py-2 text-sm text-[var(--ca-text-primary)] focus:outline-none focus:border-[var(--ca-brand)] transition-colors"
     >
       <option value="custom">{t('aiSettings.providerCustom')}</option>
       <option value="openai">{t('aiSettings.providerOpenai')}</option>
@@ -93,7 +93,7 @@
   </div>
 
   <div>
-    <label for="ai-base-url-input" class="block text-xs font-semibold text-neutral-700 dark:text-neutral-300 mb-1">
+    <label for="ai-base-url-input" class="block text-xs font-semibold text-[var(--ca-text-secondary)] mb-1">
       {t('aiSettings.baseUrl')}
     </label>
     <input
@@ -102,15 +102,15 @@
       bind:value={settings.base_url}
       disabled={isLoading}
       placeholder="http://100.76.150.46:3007/v1"
-      class="w-full font-mono bg-neutral-50 dark:bg-neutral-950 border border-neutral-300 dark:border-neutral-800 rounded-lg px-3 py-2 text-xs md:text-sm text-neutral-900 dark:text-white focus:outline-none focus:border-violet-500 transition-colors"
+      class="w-full font-mono bg-[var(--ca-surface-elevated)] border border-[var(--ca-border)] rounded-lg px-3 py-2 text-xs md:text-sm text-[var(--ca-text-primary)] focus:outline-none focus:border-[var(--ca-brand)] transition-colors"
     />
-    <p class="text-[11px] text-neutral-500 mt-1">
+    <p class="text-[11px] text-[var(--ca-text-muted)] mt-1">
       {t('aiSettings.baseUrlHintBefore')} <span class="font-mono">/chat/completions</span>.
     </p>
   </div>
 
   <div>
-    <label for="ai-api-key-input" class="block text-xs font-semibold text-neutral-700 dark:text-neutral-300 mb-1">
+    <label for="ai-api-key-input" class="block text-xs font-semibold text-[var(--ca-text-secondary)] mb-1">
       {t('aiSettings.apiKey')}
     </label>
     <div class="relative">
@@ -120,12 +120,12 @@
         bind:value={settings.api_key}
         disabled={isLoading}
         placeholder="sk-..."
-        class="w-full font-mono bg-neutral-50 dark:bg-neutral-950 border border-neutral-300 dark:border-neutral-800 rounded-lg px-3 py-2 text-xs md:text-sm text-neutral-900 dark:text-white focus:outline-none focus:border-violet-500 transition-colors pr-10"
+        class="w-full font-mono bg-[var(--ca-surface-elevated)] border border-[var(--ca-border)] rounded-lg px-3 py-2 text-xs md:text-sm text-[var(--ca-text-primary)] focus:outline-none focus:border-[var(--ca-brand)] transition-colors pr-10"
       />
       <button
         type="button"
         onclick={() => (showApiKey = !showApiKey)}
-        class="absolute right-2.5 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-neutral-600 dark:hover:text-neutral-200"
+        class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[var(--ca-text-muted)] hover:text-[var(--ca-text-secondary)]"
         aria-label={showApiKey ? t('aiSettings.hideApiKey') : t('aiSettings.showApiKey')}
       >
         {#if showApiKey}
@@ -140,13 +140,13 @@
         {/if}
       </button>
     </div>
-    <p class="text-[11px] text-neutral-500 mt-1">
+    <p class="text-[11px] text-[var(--ca-text-muted)] mt-1">
       {t('aiSettings.apiKeyHint')}
     </p>
   </div>
 
   <div>
-    <label for="ai-model-input" class="block text-xs font-semibold text-neutral-700 dark:text-neutral-300 mb-1">
+    <label for="ai-model-input" class="block text-xs font-semibold text-[var(--ca-text-secondary)] mb-1">
       {t('aiSettings.model')}
     </label>
     <input
@@ -155,26 +155,26 @@
       bind:value={settings.model}
       disabled={isLoading}
       placeholder="claude-3-5-sonnet"
-      class="w-full font-mono bg-neutral-50 dark:bg-neutral-950 border border-neutral-300 dark:border-neutral-800 rounded-lg px-3 py-2 text-xs md:text-sm text-neutral-900 dark:text-white focus:outline-none focus:border-violet-500 transition-colors"
+      class="w-full font-mono bg-[var(--ca-surface-elevated)] border border-[var(--ca-border)] rounded-lg px-3 py-2 text-xs md:text-sm text-[var(--ca-text-primary)] focus:outline-none focus:border-[var(--ca-brand)] transition-colors"
     />
   </div>
 
   {#if testResult}
     <div
       class="p-3 rounded-lg text-xs border {testResult.ok
-        ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-900 text-emerald-700 dark:text-emerald-300'
-        : 'bg-rose-50 dark:bg-rose-950/40 border-rose-200 dark:border-rose-900 text-rose-700 dark:text-rose-300'}"
+        ? 'bg-[var(--ca-success)] border-[var(--ca-success)] text-[var(--ca-success)]'
+        : 'bg-[var(--ca-danger)] border-[var(--ca-danger)] text-[var(--ca-danger)]'}"
     >
       <p class="font-semibold mb-0.5">{testResult.ok ? t('aiSettings.connectionOk') : t('aiSettings.connectionFailed')}</p>
       <p class="break-words">{testResult.text}</p>
     </div>
   {/if}
 
-  <div class="flex items-center justify-between pt-3 border-t border-neutral-200 dark:border-neutral-800 gap-2">
+  <div class="flex items-center justify-between pt-3 border-t border-[var(--ca-border)] gap-2">
     <button
       type="button"
       onclick={handleReset}
-      class="text-xs text-neutral-500 hover:text-neutral-700 dark:hover:text-neutral-300 transition-colors shrink-0"
+      class="text-xs text-[var(--ca-text-muted)] hover:text-[var(--ca-text-secondary)] transition-colors shrink-0"
     >
       {t('aiSettings.resetDefault')}
     </button>
@@ -183,14 +183,14 @@
         type="button"
         onclick={handleTest}
         disabled={isTesting || isLoading}
-        class="px-4 py-2 rounded-lg text-xs font-semibold border border-neutral-300 dark:border-neutral-700 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800 disabled:opacity-50 transition-colors"
+        class="px-4 py-2 rounded-lg text-xs font-semibold border border-[var(--ca-border)] text-[var(--ca-text-secondary)] hover:bg-[var(--ca-surface-elevated)] disabled:opacity-50 transition-colors"
       >
         {isTesting ? t('aiSettings.testing') : t('aiSettings.testConnection')}
       </button>
       <button
         type="submit"
         disabled={isSaving || isLoading}
-        class="px-5 py-2 rounded-lg text-xs font-semibold bg-violet-600 hover:bg-violet-500 disabled:opacity-50 text-white shadow transition-colors"
+        class="px-5 py-2 rounded-lg text-xs font-semibold bg-[var(--ca-brand)] hover:bg-[var(--ca-brand)]/90 disabled:opacity-50 text-[var(--ca-brand-contrast)] shadow transition-colors"
       >
         {isSaving ? t('aiSettings.saving') : t('aiSettings.saveSettings')}
       </button>
