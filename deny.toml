@@ -18,6 +18,42 @@ ignore = [
     "RUSTSEC-2025-0080",
     "RUSTSEC-2025-0100",
     "RUSTSEC-2025-0098",
+
+    # --- Reviewed 2026-12-16. No compatible fix exists yet; each entry names why the
+    # --- code path is not reachable and what removes the exception. Re-check on every
+    # --- dependency update and delete an entry as soon as its blocker is gone.
+
+    # zip 4.6.1 (6 advisories). caf-core only reads xlsx files with `ZipArchive::new`
+    # (crates/caf-core/src/data_io/xlsx.rs). It never calls `extract()` or
+    # `ZipStreamReader`, and enables no zip feature, so AES entries are off. Fixes are in
+    # zip 9.x, but tauri-plugin-updater also pins `^4.6.1`, so a bump here alone would
+    # not drop zip 4.x from the tree. Updater archives are signature-checked before use.
+    # Remove when: tauri-plugin-updater moves to a patched zip, then bump caf-core.
+    { id = "RUSTSEC-2026-0367", reason = "zip extract() SUID/SGID: extract() is never called" },
+    { id = "RUSTSEC-2026-0368", reason = "zip extract() symlink escape: extract() is never called" },
+    { id = "RUSTSEC-2026-0369", reason = "zip extract()/ZipStreamReader permissions via symlink: neither is used" },
+    { id = "RUSTSEC-2026-0429", reason = "zip extract() abort on symlink entry: extract() is never called" },
+    { id = "RUSTSEC-2026-0545", reason = "zip AES entries unchecked: no aes-crypto feature, no decrypt calls" },
+    { id = "RUSTSEC-2026-0548", reason = "ZipStreamReader name mismatch: ZipStreamReader is not used" },
+
+    # libsqlite3-sys 0.30.1 (SQLite before 3.54.0 reads uninitialised page cache when a
+    # database is opened with a crafted sibling -wal of a different page size). The fix
+    # needs rusqlite 0.41, a major jump across the SQLCipher layer. We open only our own
+    # databases in the 0700 app data dir, so an attacker would first need write access
+    # there. Not confirmed unaffected: we build `bundled-sqlcipher`, not plain `bundled`.
+    # Remove when: rusqlite is upgraded to 0.41+ (own task, needs migration tests).
+    { id = "RUSTSEC-2026-0459", reason = "bundled SQLite < 3.54; needs rusqlite 0.41; exposure requires write access to the app data dir" },
+
+    # chrono 0.4.45: unmaintained notice only, no vulnerability. No safe upgrade exists.
+    # Remove when: caf-core and caf-xtask move to jiff or time.
+    { id = "RUSTSEC-2026-0543", reason = "unmaintained, not a vulnerability; no replacement adopted yet" },
+
+    # curve25519-dalek 4.1.3 (via ed25519-dalek 2, used to verify Pro licences). The bug
+    # is only in the AVX-512 backend, which on 4.0 to 4.1.3 needs a nightly compiler.
+    # rust-toolchain.toml pins stable 1.98.1, so that backend is never built. The fixed
+    # 5.1.0 is already in the tree for the other consumer.
+    # Remove when: ed25519-dalek 3 (curve25519-dalek 5.x) is adopted.
+    { id = "RUSTSEC-2026-0620", reason = "AVX-512 backend needs nightly; toolchain is pinned to stable" },
 ]
 
 [licenses]

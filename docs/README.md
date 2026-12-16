@@ -23,6 +23,8 @@ Indeks semua dokumen, diurutkan sesuai alur baca: konsep, cara pakai, referensi,
 | 15 | [`15-adding-an-integration.md`](15-adding-an-integration.md) | Integrasi API **(draf desain, fitur belum ada)** |
 | 16 | [`16-adding-a-job.md`](16-adding-a-job.md) | Job terjadwal **(draf desain, fitur belum ada)** |
 | 17 | [`17-wizard.md`](17-wizard.md) | Wizard dan App Builder **(draf desain, fitur belum ada)** |
+| 18 | [`18-variants-and-modules.md`](18-variants-and-modules.md) | Varian dan modul |
+| 19 | [`19-bundled-templates.md`](19-bundled-templates.md) | Sembilan halaman template bawaan dan cara memilihnya |
 
 Folder pendukung (tidak diberi nomor):
 - [`examples/`](examples/) — contoh siap salin, mis. `app.example.toml`

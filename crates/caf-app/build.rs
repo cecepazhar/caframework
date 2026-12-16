@@ -18,6 +18,7 @@ const COMMANDS: &[&str] = &[
     // Vault & Security
     "is_vault_initialized",
     "auto_unlock_vault",
+    "ensure_session",
     "validate_vault_password",
     "lock_vault",
     "change_master_password",

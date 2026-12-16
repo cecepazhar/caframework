@@ -167,6 +167,61 @@ pub fn profile_lock() -> Result<(), CafError> {
     clear_current_session()
 }
 
+/// Serializes `ensure_default_session`: two callers must not both create the first profile.
+static DEFAULT_SESSION_GUARD: parking_lot::Mutex<()> = parking_lot::Mutex::new(());
+
+/// Name of the profile created on first run.
+pub const DEFAULT_PROFILE_NAME: &str = "Owner";
+
+/// Starts a session for this device's local profile once the vault is open.
+///
+/// The vault password (or the per-device key when `[modules] lock_screen = false`) is the
+/// only login: there is no profile picker or PIN prompt yet. Without a session every
+/// permission check fails, so nothing in the shell would be usable.
+///
+/// - A session is already active: returns it unchanged.
+/// - No profile exists (first run): creates `DEFAULT_PROFILE_NAME` with the super role.
+/// - Otherwise: uses the oldest profile that has no PIN.
+/// - Every profile has a PIN: returns `Ok(None)`. A PIN must never be skipped, and the
+///   PIN flow is not built yet (see STATUS.md).
+///
+/// Fails with `VaultError::Locked` while the vault is locked.
+pub fn ensure_default_session() -> Result<Option<SessionInfo>, CafError> {
+    let _serial = DEFAULT_SESSION_GUARD.lock();
+    if !crate::vault::is_unlocked().unwrap_or(false) {
+        return Err(CafError::Vault(VaultError::Locked));
+    }
+    if let Ok(existing) = get_current_session() {
+        return Ok(Some(existing.to_info()));
+    }
+
+    #[cfg(feature = "mod-profiles")]
+    let session = {
+        let profiles = crate::profiles::list_profiles()?;
+        let profile = if profiles.is_empty() {
+            crate::profiles::save_profile(crate::profiles::ProfileInput {
+                id: None,
+                name: DEFAULT_PROFILE_NAME.into(),
+                role: crate::rbac::SUPER_ROLE_KEY.into(),
+                avatar: None,
+                pin: None,
+            })?
+        } else if let Some(open) = profiles.into_iter().find(|p| !p.has_pin) {
+            open
+        } else {
+            return Ok(None);
+        };
+        let perms = crate::rbac::get_role_permissions(&profile.role)?;
+        Session::with_details(&profile.id, &profile.name, &profile.role, perms)
+    };
+    #[cfg(not(feature = "mod-profiles"))]
+    let session = Session::new("local", crate::rbac::SUPER_ROLE_KEY);
+
+    let info = session.to_info();
+    set_current_session(session)?;
+    Ok(Some(info))
+}
+
 /// Returns info about the active session, or unauthorized if no session exists.
 pub fn session_info() -> Result<SessionInfo, CafError> {
     get_current_session().map(|s| s.to_info())

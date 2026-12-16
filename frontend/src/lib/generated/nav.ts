@@ -30,4 +30,85 @@ export const GENERATED_NAV_ITEMS: GeneratedNavItem[] = [
     group: "daily",
     permission: "notes:view"
   },
+  {
+    key: "dashboard",
+    labelEn: "Dashboard",
+    labelId: "Dasbor",
+    icon: "M4 5a1 1 0 011-1h4a1 1 0 011 1v5a1 1 0 01-1 1H5a1 1 0 01-1-1V5zm10 0a1 1 0 011-1h4a1 1 0 011 1v2a1 1 0 01-1 1h-4a1 1 0 01-1-1V5zM4 15a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1v-4zm10-3a1 1 0 011-1h4a1 1 0 011 1v7a1 1 0 01-1 1h-4a1 1 0 01-1-1v-7z",
+    accent: "",
+    group: "templates",
+    permission: "dashboard:view"
+  },
+  {
+    key: "table",
+    labelEn: "Table",
+    labelId: "Tabel",
+    icon: "M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z",
+    accent: "",
+    group: "templates",
+    permission: "table:view"
+  },
+  {
+    key: "form",
+    labelEn: "Form",
+    labelId: "Formulir",
+    icon: "M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z",
+    accent: "",
+    group: "templates",
+    permission: "form:view"
+  },
+  {
+    key: "cards",
+    labelEn: "Cards",
+    labelId: "Kartu",
+    icon: "M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z",
+    accent: "",
+    group: "templates",
+    permission: "cards:view"
+  },
+  {
+    key: "analytics",
+    labelEn: "Analytics",
+    labelId: "Analitik",
+    icon: "M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z",
+    accent: "",
+    group: "templates",
+    permission: "analytics:view"
+  },
+  {
+    key: "landing",
+    labelEn: "Landing",
+    labelId: "Beranda Web",
+    icon: "M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6",
+    accent: "",
+    group: "templates",
+    permission: "landing:view"
+  },
+  {
+    key: "blog",
+    labelEn: "Blog",
+    labelId: "Blog",
+    icon: "M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z",
+    accent: "",
+    group: "templates",
+    permission: "blog:view"
+  },
+  {
+    key: "changelog",
+    labelEn: "Changelog",
+    labelId: "Catatan Rilis",
+    icon: "M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z",
+    accent: "",
+    group: "templates",
+    permission: "changelog:view"
+  },
+  {
+    key: "docs",
+    labelEn: "Docs",
+    labelId: "Dokumentasi",
+    icon: "M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253",
+    accent: "",
+    group: "templates",
+    permission: "docs:view"
+  },
 ];

@@ -13,7 +13,7 @@
   import ProfileMenu from '$lib/components/ProfileMenu.svelte';
   import { getFeedbackPromptState } from '$lib/stores/feedbackStore.svelte';
   import { checkForUpdates } from '$lib/stores/updater.svelte';
-  import { lockVault, autoUnlockVault, isVaultUnlocked as checkVaultUnlocked } from '$lib/api/vault';
+  import { lockVault, autoUnlockVault, ensureSession, isVaultUnlocked as checkVaultUnlocked } from '$lib/api/vault';
   import { ENABLED_MODULES } from '$lib/generated/modules';
   import { APP_VERSION, APP_NAME } from '$lib/appInfo';
   import { onMount } from 'svelte';
@@ -80,7 +80,8 @@
   }
 
   const currentSection = $derived(
-    [...navItems, settingsItem].find((item) => isActive(item.href)) ?? navItems[0]
+    // Never undefined: an empty menu (no session, every item gated) must not crash the shell.
+    [...navItems, settingsItem].find((item) => isActive(item.href)) ?? navItems[0] ?? settingsItem
   );
 
   onMount(() => {
@@ -88,11 +89,10 @@
     void finishBoot();
     checkVaultUnlocked()
       .then(async (unlocked) => (unlocked ? true : await autoUnlockVault()))
-      .then((unlocked) => {
+      .then(async (unlocked) => {
+        // Permissions come from the profile session, which must exist before the shell renders.
+        if (unlocked) await openSession();
         isVaultUnlocked = unlocked;
-        if (unlocked) {
-          refreshSessionPermissions().catch(() => {});
-        }
       })
       .catch(() => {
         isVaultUnlocked = false;
@@ -109,6 +109,17 @@
 
     checkForUpdates().catch(() => {});
   });
+
+  /** Starts the profile session and loads its permissions; the menu is gated on them. */
+  async function openSession() {
+    await ensureSession();
+    await refreshSessionPermissions();
+  }
+
+  async function handleUnlocked() {
+    await openSession();
+    isVaultUnlocked = true;
+  }
 
   async function handleLock() {
     await lockVault();
@@ -159,7 +170,7 @@
 {#if !vaultChecked}
   <div class="h-screen bg-neutral-100 dark:bg-[#0e0e0e]"></div>
 {:else if !isVaultUnlocked}
-  <LockScreen onUnlocked={() => (isVaultUnlocked = true)} />
+  <LockScreen onUnlocked={handleUnlocked} />
 {:else}
   <!-- Shell: Unified seamless background (Title bar and sidebar share the background with no dividing line cut) -->
   <div class="flex flex-col h-screen bg-neutral-100 dark:bg-[#0e0e0e] text-neutral-800 dark:text-neutral-300 font-sans transition-colors duration-150 pb-[env(safe-area-inset-bottom,0px)] select-none">

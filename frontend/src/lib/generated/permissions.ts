@@ -21,18 +21,18 @@ export const ROLES: readonly RoleDefinition[] = [
     key: "admin",
     labelEn: "Admin",
     labelId: "Admin",
-    permissions: ["notes:*", "users:view", "backup:export", "data:export", "scheduler:view"]
+    permissions: ["notes:*", "users:view", "backup:export", "data:export", "scheduler:view", "dashboard:view", "table:view", "form:view", "cards:view", "analytics:view", "landing:view", "blog:view", "changelog:view", "docs:view"]
   },
   {
     key: "member",
     labelEn: "Member",
     labelId: "Anggota",
-    permissions: ["notes:view", "notes:create", "notes:update", "notes:delete"]
+    permissions: ["notes:view", "notes:create", "notes:update", "notes:delete", "dashboard:view", "table:view", "form:view", "cards:view", "analytics:view", "landing:view", "blog:view", "changelog:view", "docs:view"]
   },
   {
     key: "viewer",
     labelEn: "Viewer",
     labelId: "Pengamat",
-    permissions: ["notes:view"]
+    permissions: ["notes:view", "dashboard:view", "table:view", "form:view", "cards:view", "analytics:view", "landing:view", "blog:view", "changelog:view", "docs:view"]
   },
 ] as const;

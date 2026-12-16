@@ -15,6 +15,7 @@
     "allow-splash-step",
     "allow-is-vault-initialized",
     "allow-auto-unlock-vault",
+    "allow-ensure-session",
     "allow-validate-vault-password",
     "allow-lock-vault",
     "allow-change-master-password",

@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-ensure-session"
+description = "Enables the ensure_session command without any pre-configured scope."
+commands.allow = ["ensure_session"]
+
+[[permission]]
+identifier = "deny-ensure-session"
+description = "Denies the ensure_session command without any pre-configured scope."
+commands.deny = ["ensure_session"]

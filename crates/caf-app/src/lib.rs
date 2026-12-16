@@ -134,6 +134,7 @@ pub fn run_with_start(start: std::time::Instant) {
             commands::splash_step,
             commands::is_vault_initialized,
             commands::auto_unlock_vault,
+            commands::ensure_session,
             commands::validate_vault_password,
             commands::lock_vault,
             commands::change_master_password,

@@ -2,4 +2,13 @@
 
 export const MENU_LABELS: Record<string, { en: string; id: string }> = {
   "notes": { en: "Notes", id: "Catatan" },
+  "dashboard": { en: "Dashboard", id: "Dasbor" },
+  "table": { en: "Table", id: "Tabel" },
+  "form": { en: "Form", id: "Formulir" },
+  "cards": { en: "Cards", id: "Kartu" },
+  "analytics": { en: "Analytics", id: "Analitik" },
+  "landing": { en: "Landing", id: "Beranda Web" },
+  "blog": { en: "Blog", id: "Blog" },
+  "changelog": { en: "Changelog", id: "Catatan Rilis" },
+  "docs": { en: "Docs", id: "Dokumentasi" },
 };

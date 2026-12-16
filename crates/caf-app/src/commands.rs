@@ -118,9 +118,16 @@ pub async fn validate_vault_password(password: String) -> Result<bool, CafError>
 pub async fn lock_vault() -> Result<(), CafError> {
     run_guarded("lock_vault", move || {
         vault::lock();
-        Ok(())
+        // A locked vault must not leave a live profile session behind.
+        session::profile_lock()
     })
     .await
+}
+
+/// Starts the local profile session once the vault is open (see `session::ensure_default_session`).
+#[tauri::command]
+pub async fn ensure_session() -> Result<Option<session::SessionInfo>, CafError> {
+    run_guarded("ensure_session", session::ensure_default_session).await
 }
 
 #[tauri::command]

@@ -89,6 +89,10 @@ export async function cmdSessionInfo(): Promise<any> {
   return await invoke('session_info');
 }
 
+export async function cmdEnsureSession(): Promise<any | null> {
+  return await invoke<any | null>('ensure_session');
+}
+
 export async function cmdSessionPermissions(): Promise<string[]> {
   return await invoke('session_permissions');
 }

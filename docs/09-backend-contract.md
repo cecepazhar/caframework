@@ -23,7 +23,7 @@ Pemeriksaan dilakukan di **core**. Frontend tidak pernah mengirim identitas atau
 
 | Kebijakan | Command |
 |---|---|
-| `Public` (11) | `window_minimize`, `window_maximize`, `window_close`, `window_start_dragging`, `is_vault_initialized`, `auto_unlock_vault`, `validate_vault_password`, `lock_vault`, `submit_feedback`, `get_pending_crash_report`, `dismiss_crash_report` |
+| `Public` (12) | `window_minimize`, `window_maximize`, `window_close`, `window_start_dragging`, `is_vault_initialized`, `auto_unlock_vault`, `ensure_session`, `validate_vault_password`, `lock_vault`, `submit_feedback`, `get_pending_crash_report`, `dismiss_crash_report` |
 | `Unlocked` (2) | `list_profiles`, `verify_pin` |
 | `Session` (19) | `save_profile`, `list_notes`, `save_note`, `delete_note`, `get_ai_settings`, `ai_preview_context`, `ai_chat`, `ai_get_providers`, `ai_get_routing_matrix`, `ai_get_personas`, `ai_get_habits`, `ai_search_habits`, `ai_toggle_habit_pin`, `ai_delete_habit`, `ai_get_skills`, `ai_dispatch_task`, `ai_dispatch_task_with_skill`, `get_performance_prefs`, `set_performance_prefs` |
 | `Requires("security:manage")` (2) | `change_master_password`, `reset_vault` |

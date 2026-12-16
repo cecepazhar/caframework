@@ -102,6 +102,10 @@ export async function invoke_lockVault(): Promise<any> {
   return invoke('lock_vault');
 }
 
+export async function invoke_ensureSession(): Promise<any | null> {
+  return invoke('ensure_session');
+}
+
 export async function invoke_changeMasterPassword(oldPassword: string, newPassword: string): Promise<any> {
   return invoke('change_master_password', { oldPassword: oldPassword, newPassword: newPassword });
 }

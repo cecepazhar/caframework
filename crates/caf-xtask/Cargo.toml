@@ -16,7 +16,7 @@ name = "caf-xtask"
 path = "src/main.rs"
 
 [dependencies]
-caf-template = { path = "../caf-template" }
+caf-template = { path = "../caf-template", version = "=0.1.0-dev" }
 clap = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }

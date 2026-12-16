@@ -1,6 +1,7 @@
 import {
   cmdIsVaultInitialized,
   cmdAutoUnlockVault,
+  cmdEnsureSession,
   cmdValidateVaultPassword,
   cmdLockVault,
   cmdChangeMasterPassword,
@@ -34,6 +35,19 @@ export function isVaultInitialized(): Promise<boolean> {
 export async function autoUnlockVault(): Promise<boolean> {
   try {
     return await cmdAutoUnlockVault();
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Starts the local profile session after the vault opens. Without a session every permission
+ * check fails and the navigation is empty. Resolves `false` when no session could start
+ * (the vault is locked, or every profile is PIN-protected).
+ */
+export async function ensureSession(): Promise<boolean> {
+  try {
+    return (await cmdEnsureSession()) !== null;
   } catch {
     return false;
   }

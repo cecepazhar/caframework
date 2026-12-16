@@ -41,3 +41,48 @@ describe('Navigation permissions filtering (P16.2)', () => {
     }
   });
 });
+
+describe('Bundled template pages are reachable', () => {
+  const TEMPLATE_KEYS = [
+    'dashboard',
+    'table',
+    'form',
+    'cards',
+    'analytics',
+    'landing',
+    'blog',
+    'changelog',
+    'docs'
+  ];
+
+  beforeEach(() => {
+    resetSessionPermissions();
+  });
+
+  it('every bundled template has a menu entry that points at its route', () => {
+    setSessionPermissionsForTest(['*']);
+    const byKey = new Map(navItems().map((i) => [i.key, i]));
+    for (const key of TEMPLATE_KEYS) {
+      expect(byKey.get(key)?.href, `missing menu entry for "${key}"`).toBe(`/${key}`);
+    }
+  });
+
+  it('a menu label is translated, not shown as a raw nav.<key> id', () => {
+    setSessionPermissionsForTest(['*']);
+    for (const item of navItems()) {
+      expect(item.label, item.key).not.toMatch(/^nav\./);
+    }
+  });
+
+  it('each template route exists on disk', async () => {
+    const pages = import.meta.glob('/src/routes/*/+page.svelte');
+    for (const key of TEMPLATE_KEYS) {
+      expect(pages[`/src/routes/${key}/+page.svelte`], `no route for "${key}"`).toBeTruthy();
+    }
+  });
+
+  it('a viewer sees the templates but not restricted entries', () => {
+    setSessionPermissionsForTest(['notes:view', 'docs:view']);
+    expect(navItems().map((i) => i.key).sort()).toEqual(['docs', 'notes']);
+  });
+});
